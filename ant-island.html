@@ -1218,7 +1218,9 @@ var VH_TALL = 1200;
 /* session device layout: 'auto' = the classic width rule; the NOW
    LOADING chooser sets 'phone' or 'computer' and that pick wins over
    the window width for the whole session (resize included) */
-var layoutMode = 'auto';
+/* arcade launch: the homepage passes ?mode=pc|mobile — honor it and never ask twice */
+var arcadeMode = (function(){ try{ var m=(/[?&]mode=(mobile|phone|pc|computer)\b/i.exec(location.search)||[])[1]; if(!m) return null; m=m.toLowerCase(); return (m==='mobile'||m==='phone') ? 'phone' : 'computer'; }catch(e){ return null; } })();
+var layoutMode = arcadeMode || 'auto';
 function layoutIsPhone(){
   if(layoutMode === 'phone') return true;
   if(layoutMode === 'computer') return false;
@@ -9008,6 +9010,7 @@ function skipVideo(){
 var chooserShown = false;
 function showChooser(){
   if(frontDone || chooserShown || bootStage === 'chooser') return;
+  if(arcadeMode){ chooserShown = true; bootStage = 'chooser'; pickDevice(arcadeMode); return; }
   chooserShown = true;
   bootStage = 'chooser';
   if(prodTimer){ clearTimeout(prodTimer); prodTimer = null; }

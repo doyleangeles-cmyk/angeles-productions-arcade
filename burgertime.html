@@ -144,6 +144,34 @@
 </style>
 </head>
 <body>
+<!-- ===== AP house presents card (standard boot step 1) ===== -->
+<style>
+#apPresents{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:1;transition:opacity .6s ease;-webkit-tap-highlight-color:transparent}
+#apPresents.out{opacity:0;pointer-events:none}
+#apPresents .apn-in{text-align:center;padding:24px;opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease}
+#apPresents.show .apn-in{opacity:1;transform:none}
+#apPresents .apn-name{font-family:Cinzel,Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(26px,7vw,64px);letter-spacing:.14em;line-height:1.05;color:#e8c766;text-shadow:0 2px 0 #6d5312,0 0 34px rgba(232,199,102,.28);text-transform:uppercase}
+#apPresents .apn-rule{width:min(420px,68vw);height:1px;background:linear-gradient(90deg,transparent,#e8c766,transparent);margin:18px auto 14px}
+#apPresents .apn-pres{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(18px,3.4vw,28px);letter-spacing:.28em;color:#f3ead0}
+#apPresents .apn-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));border:1px solid rgba(243,234,208,.45);background:rgba(12,12,10,.72);color:#f3ead0;border-radius:999px;padding:10px 16px;font:800 14px system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion: reduce){#apPresents,#apPresents .apn-in{transition-duration:.2s}}
+</style>
+<div id="apPresents" role="dialog" aria-label="Angeles Productions presents">
+  <div class="apn-in"><div class="apn-name">Angeles<br>Productions</div><div class="apn-rule" aria-hidden="true"></div><div class="apn-pres">presents</div></div>
+  <button class="apn-skip" type="button">Skip ›</button>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('apPresents'); if(!el) return;
+  var gone=false;
+  function close(e){ if(e){ e.preventDefault(); e.stopPropagation(); } if(gone) return; gone=true; el.classList.add('out'); setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },650); }
+  el.addEventListener('click',close); el.addEventListener('touchend',close,{passive:false});
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('show'); }); });
+  setTimeout(close,2800);
+})();
+</script>
+<!-- ===== /AP house presents card ===== -->
+
 <div class="wrap">
 
   <div class="game-stage">
@@ -1620,7 +1648,7 @@ window.__btDebug = function(){ return { state: state, gTime: gTime, px: player ?
     <div class="ap-title">&#9208; PAUSED</div>
     <button type="button" class="ap-btn ap-primary" id="apResume">&#9654; Resume</button>
     <button type="button" class="ap-btn" id="apTitle">&#127968; Return to Title</button>
-    <a class="ap-btn" id="apArcade" href="https://angeles-productions-arcade.onrender.com">&#128377; Back to Arcade</a>
+    <a class="ap-btn" id="apArcade" href="https://angeles-productions-arcade.onrender.com">&#128377; RETURN TO ARCADE</a>
   </div>
 </div>
 

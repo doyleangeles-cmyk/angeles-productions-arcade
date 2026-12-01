@@ -402,7 +402,7 @@ const GUARDS=[
  {id:'newguy',name:'New Guy',skin:'#e6b98f',h:.82,w:1.05,arm:.68,hair:'short',hairCol:'#1d1410',line:"Short arms, big heart. Can't reach the top shelf, CAN catch you."},
  {id:'bubblo',name:'Bubblo',skin:'#f1c9a5',h:1,w:1.05,hair:'curly',hairCol:'#3a2210',glasses:'black',line:"These glasses aren't for style. Okay, they're a LITTLE for style."},
  {id:'skoot',name:'Skoot',skin:'#f1c9a5',h:1.26,w:1.02,hair:'short',hairCol:'#7a5a3a',glasses:'thin',line:"Long legs. Big strides. Skoot skoots."},
- {id:'pigeon',name:'Pigeon',skin:'#c98d5e',h:.95,w:1.22,belly:1,hair:'curly',hairCol:'#141414',line:"Pigeon has never lost a chase. Pigeon has lost a lot of sandwiches."},
+ {id:'pigeon',name:'pé-jôn',skin:'#c98d5e',h:.95,w:1.22,belly:1,hair:'curly',hairCol:'#141414',line:"pé-jôn has never lost a chase. pé-jôn has lost a lot of sandwiches."},
  {id:'dayman',name:'Dayman',skin:'#e8b48f',h:1.08,w:1.25,hair:'short',hairCol:'#3a2210',cape:1,mask:1,line:"DAYMAN! Fighter of the night shift!"},
  {id:'nightman',name:'Nightman',skin:'#c98d5e',h:.86,w:1.05,hair:'edgar',hairCol:'#141414',glasses:'thin',line:"NIGHTMAN! Sneaky and mean! Also very good at cardio."},
  {id:'gurty',name:'Gurty',skin:'#f1c9a5',h:1.15,w:1.55,hair:'short',hairCol:'#1d1410',beard:1,line:"Faster than a speeding gurney."}];
@@ -414,10 +414,10 @@ renderPicks();
 const L={
  start:["Dispatch: runner out of Bay 6! Gown, no pants, full moon. Go go go!","Dispatch: he's heading for the exit and his backside is OUT. Pursue!","Dispatch: all units, patient eloped from the ER. Visual is... a lot."],
  taunt:["You'll never catch me, rent-a-cop!","The breeze back here is AMAZING!","I'm not paying this bill!","Tell the doctor I said thanks for the jello!","Eat my dust! And my... other stuff!","I've got an IV in and I'm STILL faster than you!","Nobody look at my butt! EVERYBODY looks at my butt!","I'm free! FREEEEE! *gown flaps*"],
- radio:["Dispatch: he just mooned the gift shop.","Dispatch: housekeeping reports a 'disturbing sighting' near radiology.","Dispatch: he's leaving a trail of hospital socks.","Dispatch: a nurse fainted. Not from blood. From the view.","Dispatch: be advised, he ate a whole tray of jello on the way out.","Dispatch: Sarge says if you don't catch him, you're on nights forever.","Dispatch: he farted in an elevator and rode it to the top. Crime scene.","Dispatch: someone call EVS for the hallway. Don't ask why."],
- slip:["Whoa! Watch your step!","Ya almost ate it!","Sarge is right behind you!","Keep your feet, rookie!"],
+ radio:["Dispatch: he just mooned the gift shop.","Dispatch: housekeeping reports a 'disturbing sighting' near radiology.","Dispatch: he's leaving a trail of hospital socks.","Dispatch: a nurse fainted. Not from blood. From the view.","Dispatch: be advised, he ate a whole tray of jello on the way out.","Dispatch: Lincoln says if you don't catch him, you're on nights forever.","Dispatch: he farted in an elevator and rode it to the top. Crime scene.","Dispatch: someone call EVS for the hallway. Don't ask why."],
+ slip:["Whoa! Watch your step!","Ya almost ate it!","Lincoln is right behind you!","Keep your feet, rookie!"],
  power:["NIGHT SHIFT ENERGY! Heart rate: yes.","Caffeine overdrive! Nothing can stop you!"],
- crash:{gurney:"You ran face-first into a gurney. The patient on it rated you one star.",cart:"You body-slammed a crash cart. Ironically, now you need it.",wheel:"Run over by a runaway wheelchair. The guy in it said 'beep beep'.",xray:"You hugged the portable X-ray machine. Now everyone has seen your skeleton.",patient:"You collided with a wandering patient. You both went down. His gown went up.",beam:"Clotheslined by a LOW CLEARANCE sign. It literally told you.",wall:"You sprinted straight into a wall. The runner stopped to laugh.",caught:"Sarge caught up while you were tripping over everything. Written up."}
+ crash:{gurney:"You ran face-first into a gurney. The patient on it rated you one star.",cart:"You body-slammed a crash cart. Ironically, now you need it.",wheel:"Run over by a runaway wheelchair. The guy in it said 'beep beep'.",xray:"You hugged the portable X-ray machine. Now everyone has seen your skeleton.",patient:"You collided with a wandering patient. You both went down. His gown went up.",beam:"Clotheslined by a LOW CLEARANCE sign. It literally told you.",wall:"You sprinted straight into a wall. The runner stopped to laugh.",caught:"Lincoln caught up while you were tripping over everything. Written up."}
 };
 
 /* ---------- world ---------- */
@@ -640,7 +640,7 @@ function render(){
  g.restore();g.globalAlpha=1;
  drawGuard();
  if(G.stumbleT>0){const a=Math.min(.5,G.stumbleT/6*.6);const gr=g.createRadialGradient(480,300,200,480,300,600);gr.addColorStop(0,'rgba(200,40,30,0)');gr.addColorStop(1,`rgba(200,40,30,${a})`);g.fillStyle=gr;g.fillRect(0,0,960,540);
-  g.fillStyle='#1b1b1b';g.beginPath();g.arc(70,560,90,0,7);g.fill();g.fillStyle='#c98d5e';circ(70,470,34);g.fillStyle='#1b1b1b';g.fillRect(36,436,68,14);txt('SARGE',70,520,18,'#f2c230','center',1)}
+  g.fillStyle='#1b1b1b';g.beginPath();g.arc(70,560,90,0,7);g.fill();g.fillStyle='#c98d5e';circ(70,470,34);g.fillStyle='#1b1b1b';g.fillRect(36,436,68,14);txt('LINCOLN',70,520,18,'#f2c230','center',1)}
  if(G.flash>0){g.fillStyle=`rgba(255,255,255,${G.flash*2})`;g.fillRect(0,0,960,540)}
  for(const p of G.parts){g.fillStyle=p.c;g.fillRect(p.x,p.y,8,8)}
  g.fillStyle='rgba(20,20,20,.8)';g.beginPath();g.roundRect(12,12,300,46,10);g.fill();
@@ -649,7 +649,7 @@ function render(){
  const rem=G.seg.len-G.d,ok=G.seg.turn;
  if(rem<22&&rem>0&&G.alive){const msg=ok==='T'?'← TURN →':ok==='L'?'← TURN LEFT':'TURN RIGHT →';txt(msg,480,118,Math.round(30+Math.sin(G.t*12)*3),G.queued?'#3ccf4e':'#c8281e','center',1)}
  if(G.inv>0)txt('NIGHT SHIFT ENERGY! '+G.inv.toFixed(1)+'s',480,90,22,'#3ccf4e','center',1);
- if(G.msgT>0){const who=G.who==='runner'?'Runner':G.who==='sarge'?'Sarge':G.who==='guard'?guard.name:'Radio',col=G.who==='runner'?'#bfe0ee':G.who==='radio'?'#141414':'#f2c230';bubble(480,470,who+': '+G.msg,col)}
+ if(G.msgT>0){const who=G.who==='runner'?'Runner':G.who==='sarge'?'Lincoln':G.who==='guard'?guard.name:'Radio',col=G.who==='runner'?'#bfe0ee':G.who==='radio'?'#141414':'#f2c230';bubble(480,470,who+': '+G.msg,col)}
 }
 let last=performance.now();
 function loop(now){const dt=Math.min(.04,(now-last)/1000);last=now;try{update(dt);render()}catch(e){console.error(e)}requestAnimationFrame(loop)}

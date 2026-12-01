@@ -124,6 +124,34 @@ body.arranging #questBox *,body.arranging #hud *,body.arranging #topbar *,body.a
 </style>
 </head>
 <body>
+<!-- ===== AP house presents card (standard boot step 1) ===== -->
+<style>
+#apPresents{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:1;transition:opacity .6s ease;-webkit-tap-highlight-color:transparent}
+#apPresents.out{opacity:0;pointer-events:none}
+#apPresents .apn-in{text-align:center;padding:24px;opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease}
+#apPresents.show .apn-in{opacity:1;transform:none}
+#apPresents .apn-name{font-family:Cinzel,Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(26px,7vw,64px);letter-spacing:.14em;line-height:1.05;color:#e8c766;text-shadow:0 2px 0 #6d5312,0 0 34px rgba(232,199,102,.28);text-transform:uppercase}
+#apPresents .apn-rule{width:min(420px,68vw);height:1px;background:linear-gradient(90deg,transparent,#e8c766,transparent);margin:18px auto 14px}
+#apPresents .apn-pres{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(18px,3.4vw,28px);letter-spacing:.28em;color:#f3ead0}
+#apPresents .apn-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));border:1px solid rgba(243,234,208,.45);background:rgba(12,12,10,.72);color:#f3ead0;border-radius:999px;padding:10px 16px;font:800 14px system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion: reduce){#apPresents,#apPresents .apn-in{transition-duration:.2s}}
+</style>
+<div id="apPresents" role="dialog" aria-label="Angeles Productions presents">
+  <div class="apn-in"><div class="apn-name">Angeles<br>Productions</div><div class="apn-rule" aria-hidden="true"></div><div class="apn-pres">presents</div></div>
+  <button class="apn-skip" type="button">Skip ›</button>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('apPresents'); if(!el) return;
+  var gone=false;
+  function close(e){ if(e){ e.preventDefault(); e.stopPropagation(); } if(gone) return; gone=true; el.classList.add('out'); setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },650); }
+  el.addEventListener('click',close); el.addEventListener('touchend',close,{passive:false});
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('show'); }); });
+  setTimeout(close,2800);
+})();
+</script>
+<!-- ===== /AP house presents card ===== -->
+
 <div id="gameWrap">
 <canvas id="game"></canvas>
 
@@ -214,7 +242,7 @@ body.arranging #questBox *,body.arranging #hud *,body.arranging #topbar *,body.a
   <p class="mechanicsNote" style="font-size:13px;max-width:560px">Full mechanics inside: stamina, blocking, crushing blow, life/mana leech, magic find, resistances, elite packs with auras, summons like Lady Prism & ghost friends, gambling with Trader Goose, identifying with Chip & repairing at the Butterscotch Kingdom forge.</p>
   <p id="tipLine" style="font-size:13.5px;max-width:560px;background:#102a43;border:1px solid #2ec4b6;border-radius:999px;padding:8px 16px">💡 Hero Tip: Pancakes are not a weapon. We checked. Twice.</p>
   </div>
-  <div class="titleFooter"><button onclick="startGame()" class="btn primary" style="font-size:18px;padding:14px 28px;border-radius:999px">▶ START QUEST — WHAT TIME IS IT? QUEST TIME!</button> <button id="p2TitleBtn" onclick="toggle2P()" class="btn" style="font-size:16px;padding:12px 20px;border-radius:999px">👥 2 PLAYER: OFF</button> <button onclick="location.href='https://angeles-productions-arcade.onrender.com'" class="btn" style="font-size:16px;padding:12px 20px;border-radius:999px">🕹️ Back to Arcade</button></div>
+  <div class="titleFooter"><button onclick="startGame()" class="btn primary" style="font-size:18px;padding:14px 28px;border-radius:999px">▶ START QUEST — WHAT TIME IS IT? QUEST TIME!</button> <button id="p2TitleBtn" onclick="toggle2P()" class="btn" style="font-size:16px;padding:12px 20px;border-radius:999px">👥 2 PLAYER: OFF</button> <button onclick="location.href='https://angeles-productions-arcade.onrender.com'" class="btn" style="font-size:16px;padding:12px 20px;border-radius:999px">🕹️ RETURN TO ARCADE</button></div>
 </div>
 
 <!-- LEVEL UP PANEL -->
@@ -235,7 +263,7 @@ body.arranging #questBox *,body.arranging #hud *,body.arranging #topbar *,body.a
 
 <!-- Death / Victory -->
 <div id="endScreen" style="position:absolute;inset:0;z-index:25;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;text-align:center;padding:20px"><div><h2 id="endTitle" style="font-family:Fredoka,sans-serif;font-size:42px;color:#f5d78a;margin:0">YOU DIED</h2><p id="endText" style="color:#d6c7a3;max-width:520px;line-height:1.5"></p><button class="btn primary" onclick="respawn()">Resurrect in the Butterscotch Kingdom</button> <button class="btn" onclick="location.reload()">New Hero</button></div></div>
-<div id="pauseMenu" style="position:absolute;inset:0;z-index:26;background:rgba(10,6,24,.72);display:none;align-items:center;justify-content:center;text-align:center;padding:20px"><div style="background:linear-gradient(180deg,#2b1d5e,#141033);border:3px solid #facc15;border-radius:18px;padding:26px 30px;box-shadow:0 0 60px rgba(250,204,21,.35);max-width:min(440px,92vw)"><h2 style="font-family:Fredoka,sans-serif;font-size:38px;color:#f5d78a;margin:0 0 6px">⏸ PAUSED</h2><p style="color:#d6c7a3;margin:0 0 16px">Grooo waits for no one. Except now. Now it waits.</p><div style="margin:0 0 18px"><label for="speedSlider" style="color:#f5d78a;font-weight:700;display:block;margin-bottom:6px">⏩ Game Speed / FPS: <span id="speedVal">100%</span></label><input type="range" id="speedSlider" min="50" max="200" step="5" value="100" oninput="setGameSpeed(this.value)" style="width:min(320px,80vw);accent-color:#facc15"><div style="display:flex;justify-content:space-between;color:#a89a7d;font-size:12px;width:min(320px,80vw);margin:2px auto 0"><span>50% — slower</span><span>200% — faster</span></div></div><div style="margin:0 0 18px"><label for="zoomRange" style="color:#f5d78a;font-weight:700;display:block;margin-bottom:6px">🗺️ Screen Zoom: <span id="zoomPct">100%</span></label><input type="range" id="zoomRange" min="50" max="150" step="5" value="100" oninput="setZoom(this.value/100)" style="width:min(320px,80vw);accent-color:#facc15"><div style="display:flex;justify-content:space-between;color:#a89a7d;font-size:12px;width:min(320px,80vw);margin:2px auto 0"><span>50% — zoomed OUT</span><span>150% — zoomed in</span></div><div style="color:#a89a7d;font-size:12px;margin-top:4px">Mouse wheel zooms too · + / – keys · 0 resets</div></div><button class="btn primary" onclick="togglePause(false)">▶ Resume</button> <button class="btn" onclick="backToMenu()">🏠 Restart at Menu Screen</button> <button class="btn" onclick="location.href='https://angeles-productions-arcade.onrender.com'">🕹️ Back to Arcade</button><div style="margin-top:12px"><button class="btn" onclick="toggle2P()">👥 Toggle 2 Player</button> <button class="btn" onclick="enterArrange()">🧩 Arrange HUD</button> <button class="btn" id="modeBtn" onclick="toggleMode()">📱 Mobile Version: OFF</button></div><p style="color:#a89a7d;font-size:12.5px;margin:14px 0 0">Tip: Esc or P pauses, too.</p></div></div>
+<div id="pauseMenu" style="position:absolute;inset:0;z-index:26;background:rgba(10,6,24,.72);display:none;align-items:center;justify-content:center;text-align:center;padding:20px"><div style="background:linear-gradient(180deg,#2b1d5e,#141033);border:3px solid #facc15;border-radius:18px;padding:26px 30px;box-shadow:0 0 60px rgba(250,204,21,.35);max-width:min(440px,92vw)"><h2 style="font-family:Fredoka,sans-serif;font-size:38px;color:#f5d78a;margin:0 0 6px">⏸ PAUSED</h2><p style="color:#d6c7a3;margin:0 0 16px">Grooo waits for no one. Except now. Now it waits.</p><div style="margin:0 0 18px"><label for="speedSlider" style="color:#f5d78a;font-weight:700;display:block;margin-bottom:6px">⏩ Game Speed / FPS: <span id="speedVal">100%</span></label><input type="range" id="speedSlider" min="50" max="200" step="5" value="100" oninput="setGameSpeed(this.value)" style="width:min(320px,80vw);accent-color:#facc15"><div style="display:flex;justify-content:space-between;color:#a89a7d;font-size:12px;width:min(320px,80vw);margin:2px auto 0"><span>50% — slower</span><span>200% — faster</span></div></div><div style="margin:0 0 18px"><label for="zoomRange" style="color:#f5d78a;font-weight:700;display:block;margin-bottom:6px">🗺️ Screen Zoom: <span id="zoomPct">100%</span></label><input type="range" id="zoomRange" min="50" max="150" step="5" value="100" oninput="setZoom(this.value/100)" style="width:min(320px,80vw);accent-color:#facc15"><div style="display:flex;justify-content:space-between;color:#a89a7d;font-size:12px;width:min(320px,80vw);margin:2px auto 0"><span>50% — zoomed OUT</span><span>150% — zoomed in</span></div><div style="color:#a89a7d;font-size:12px;margin-top:4px">Mouse wheel zooms too · + / – keys · 0 resets</div></div><button class="btn primary" onclick="togglePause(false)">▶ Resume</button> <button class="btn" onclick="backToMenu()">🏠 Restart at Menu Screen</button> <button class="btn" onclick="location.href='https://angeles-productions-arcade.onrender.com'">🕹️ RETURN TO ARCADE</button><div style="margin-top:12px"><button class="btn" onclick="toggle2P()">👥 Toggle 2 Player</button> <button class="btn" onclick="enterArrange()">🧩 Arrange HUD</button> <button class="btn" id="modeBtn" onclick="toggleMode()">📱 Mobile Version: OFF</button></div><p style="color:#a89a7d;font-size:12.5px;margin:14px 0 0">Tip: Esc or P pauses, too.</p></div></div>
 <div id="itemTip"></div>
 <div id="arrangeBar" style="position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:27;display:none;background:linear-gradient(180deg,#2b1d5e,#141033);border:2px solid #facc15;border-radius:999px;padding:8px 14px;color:#f5d78a;font-weight:700;box-shadow:0 4px 24px rgba(0,0,0,.5);align-items:center;gap:10px;white-space:nowrap"><span>🧩 ARRANGE MODE — drag anything!</span><button class="btn primary" onclick="exitArrange()">✓ Done</button><button class="btn" onclick="resetHudLayout()">↺ Reset layout</button></div>
 
@@ -721,9 +749,10 @@ function renderAll(){ if(!G) return; const p=G.player; const s=totalStats(); con
  if(document.getElementById('shopModal').style.display==='flex') renderShop();
 }
 /* ===== PLATFORM MODE: PC = hover pop-up info cards; Mobile = clean screen, NO pop-up cards, touch controls on ===== */
-let platformMode=localStorage.getItem('qg_mode')||(('ontouchstart' in window&&innerWidth<820)?'mobile':'pc');
+function qgGet(k){try{return localStorage.getItem(k)}catch(e){return null}} function qgSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+let platformMode=qgGet('qg_mode')||(('ontouchstart' in window&&innerWidth<820)?'mobile':'pc');
 function applyMode(){ const m=platformMode==='mobile'; document.body.classList.toggle('mode-mobile',m); const tip=document.getElementById('itemTip'); if(m&&tip) tip.style.display='none'; if(m){ const tui=document.getElementById('touchUI'), tb=document.getElementById('touchBtns'), sb=document.getElementById('skillBtns'); if(tui) tui.style.display='flex'; if(tb) tb.style.display='flex'; if(sb) sb.style.display='flex' } const b=document.getElementById('modeBtn'); if(b) b.textContent= m?'📱 Mobile Version: ON':'📱 Mobile Version: OFF' }
-function toggleMode(){ platformMode= platformMode==='mobile'?'pc':'mobile'; localStorage.setItem('qg_mode',platformMode); applyMode(); toast(platformMode==='mobile'?'📱 Mobile version — pop-up info cards OFF, touch controls ON':'💻 PC version — hover pop-up info cards ON') }
+function toggleMode(){ platformMode= platformMode==='mobile'?'pc':'mobile'; qgSet('qg_mode',platformMode); applyMode(); toast(platformMode==='mobile'?'📱 Mobile version — pop-up info cards OFF, touch controls ON':'💻 PC version — hover pop-up info cards ON') }
 applyMode();
 function itemTipHTML(it){ if(!it) return ''; if(it.identified===false) return `<b style="color:#93c5fd">❓ Unidentified ${it.base||it.name}</b><div style="font-size:12.5px;color:#cbbfa3;margin-top:4px">Chip hasn't scanned this one yet. Click it and ask Chip to reveal its secrets!</div>`;
  const stats=it.stats?Object.entries(it.stats).filter(([k,v])=>v).map(([k,v])=>`+${v} ${k.toUpperCase()}`).join(' • '):'';
@@ -1207,9 +1236,9 @@ draw = function(){ ctx.imageSmoothingEnabled=false; const z=G.style||ZONES[G.zon
  const boss=G.enemies.find(e=>e.boss); if(boss){ ctx.fillStyle='rgba(0,0,0,0.7)'; ctx.fillRect(viewW()/2-220,54,440,22); ctx.fillStyle='#4c1d95'; ctx.fillRect(viewW()/2-218,56,436*(boss.hp/boss.maxHp),18); ctx.fillStyle='#fff'; ctx.font='bold 12px Fredoka,sans-serif'; ctx.textAlign='center'; ctx.fillText('THE HOLLOW KING — DOWN YOU GO, LITTLE HERO',viewW()/2,69) } };
 
 /* ===== SCREEN ZOOM: the camera view scales around the hero — zoom out to see more of Grooo ===== */
-let camZoom=parseFloat(localStorage.getItem('qg_zoom')||'1'); if(!(camZoom>=0.5&&camZoom<=1.5)) camZoom=1;
+let camZoom=parseFloat(qgGet('qg_zoom')||'1'); if(!(camZoom>=0.5&&camZoom<=1.5)) camZoom=1;
 function viewW(){ return innerWidth/camZoom } function viewH(){ return innerHeight/camZoom }
-function setZoom(z){ camZoom=Math.max(0.5,Math.min(1.5,Math.round(z*20)/20)); localStorage.setItem('qg_zoom',String(camZoom)); const r=document.getElementById('zoomRange'); if(r) r.value=Math.round(camZoom*100); const l=document.getElementById('zoomPct'); if(l) l.textContent=Math.round(camZoom*100)+'%' }
+function setZoom(z){ camZoom=Math.max(0.5,Math.min(1.5,Math.round(z*20)/20)); qgSet('qg_zoom',String(camZoom)); const r=document.getElementById('zoomRange'); if(r) r.value=Math.round(camZoom*100); const l=document.getElementById('zoomPct'); if(l) l.textContent=Math.round(camZoom*100)+'%' }
 const _drawForZoom=draw;
 draw=function(){ ctx.save(); ctx.scale(camZoom,camZoom); _drawForZoom(); ctx.restore() };
 canvas.addEventListener('wheel',e=>{ if(!G||!G.running) return; e.preventDefault(); setZoom(camZoom+(e.deltaY<0?0.1:-0.1)) },{passive:false});
@@ -1254,7 +1283,7 @@ setInterval(()=>{ const tsEl=document.getElementById('titleScreen'); if(!tsEl||t
  const sxC=Math.max(0,Math.min(Math.max(0,innerWidth-vwC), pxS-vwC/2)), syC=Math.max(0,Math.min(Math.max(0,innerHeight-vhC), pyS-vhC/2));
  try{ pc.drawImage(canvas, sxC*ratio, syC*ratio, vwC*ratio, vhC*ratio, 0, 0, pw, ph) }catch(e){} },120);
 /* ===== LAUNCH MODE from the arcade loading screen: ?mode=pc opens default; ?mode=mobile opens in Mobile version at 50% zoom. The pause menu can still change both afterwards. ===== */
-(function(){ try{ const m=new URLSearchParams(location.search).get('mode'); if(m==='mobile'||m==='phone'){ platformMode='mobile'; localStorage.setItem('qg_mode','mobile'); camZoom=0.5; localStorage.setItem('qg_zoom','0.5'); applyMode() } else if(m==='pc'||m==='computer'){ platformMode='pc'; localStorage.setItem('qg_mode','pc'); applyMode() } }catch(e){} })();
+(function(){ try{ const m=new URLSearchParams(location.search).get('mode'); if(m==='mobile'||m==='phone'){ platformMode='mobile'; qgSet('qg_mode','mobile'); camZoom=0.5; qgSet('qg_zoom','0.5'); applyMode() } else if(m==='pc'||m==='computer'){ platformMode='pc'; qgSet('qg_mode','pc'); applyMode() } }catch(e){} })();
 </script>
 </body>
 </html>
