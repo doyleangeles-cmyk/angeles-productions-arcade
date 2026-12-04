@@ -220,6 +220,26 @@ body.touch #mini{top:20cqh;bottom:auto;left:2.2cqw;width:21cqh;height:21cqh}
 body.touch #spd{right:auto;left:50%;transform:translateX(-50%);bottom:2cqh}
 #rot{display:none;position:fixed;top:8px;left:0;right:0;text-align:center;font:800 14px Nunito,sans-serif;color:var(--gold)}
 @media (orientation:portrait) and (max-width:700px){body:not(.touch) #rot{display:block}}
+/* portrait phones: the stage fills the whole screen so menus are big and every button is reachable;
+   the race picture stays 16:9, letterboxed in the middle (owner report 2026-12-04: screen too small, could not tap to continue) */
+@media (orientation:portrait){
+  #stage{width:100vw;height:100dvh;aspect-ratio:auto}
+  #game{height:auto;aspect-ratio:16/9;top:calc(50dvh - 28.125vw);bottom:auto}
+  .logo h1{font-size:16cqw}
+  #pos{font-size:10cqh}
+  .tbar{flex-wrap:wrap;row-gap:8px}
+  .seg button{font-size:11px;min-height:32px;padding:0 8px}
+  .card{font-size:10px}
+  #cgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .hd h2{font-size:9.5cqw}
+  .stagebox{flex:none;height:13.5cqh}
+  .scr{gap:1.2cqh}
+  .stagebox canvas{width:13.5cqh;height:13.5cqh;aspect-ratio:auto}
+  #itemwrap{width:9cqh;height:9cqh}
+  #msg{top:44cqh;font-size:11cqh}
+  body.touch #spd{top:calc(50dvh + 28.125vw + 1cqh);bottom:auto}
+  body.touch #mini{width:32cqw;height:32cqw;top:19cqh}
+}
 @media(max-width:640px){.onlobby,.roomgrid,.scgrid{grid-template-columns:minmax(0,1fr)}.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.selwrap{grid-template-columns:minmax(0,1fr)}.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{display:none}}
 @media(prefers-reduced-motion:reduce){#game.shake,#speedfx.on,.logo h1,.stagebox canvas,#intro .tap{animation:none}#intro *{animation-duration:.01s!important;animation-delay:0s!important}.scr.on,#msg.on{animation:none}}
 </style></head><body>
