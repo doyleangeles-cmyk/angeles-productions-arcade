@@ -586,6 +586,7 @@ body.touch:not(.nopad) #cb{bottom:25cqh}
    <button class="btn" id="bSet2" type="button">Settings</button>
    <div class="psize"><span id="scrL1">Screen size</span><div class="seg scrSeg" role="group" aria-labelledby="scrL1"><button type="button" data-v="1">100%</button><button type="button" data-v="0.9">90%</button><button type="button" data-v="0.8">80%</button><button type="button" data-v="0.7">70%</button></div><button class="btn sm bFull" type="button">Full screen</button></div>
    <button class="btn" id="bQuit2" type="button">Quit to menu</button>
+   <button class="btn" id="bArcade" type="button">Return to Arcade</button>
   </div>
  </section>
 </div>
@@ -3011,6 +3012,7 @@ function openTracks(){$('#trackSel h2').textContent='Pick a course';$('#trkCtx')
  $('#tgrid').onclick=e=>{const b=e.target.closest('.tcard');if(!b)return;cup=newCup([evR(+b.dataset.i)],{name:'Single race'});loadRace()};document.querySelector('.tcard').focus()}
 function togglePause(){if(state==='menu'||!W||ATTRACT)return;paused=!paused;document.body.classList.toggle('pz',paused);for(const k in touch)if(k!=='lastGas'&&k!=='nitroQ')touch[k]=0;document.querySelectorAll('.pb.down').forEach(b=>b.classList.remove('down'));$('#knob').style.transform='';if(paused){show('pause');$('#bRestart').hidden=!!NET.match;if(AC)engG.gain.value=0;$('#pInfo').textContent=cup&&cup.ev.length>1?`${cup.meta.name}, round ${cup.i+1} of ${cup.ev.length}: ${W.T.derby?DERBY[DA].name:W.T.koth?KAR[KA].name:W.T.name}`:W.T.derby?'Demolition Derby: '+DERBY[DA].name:W.T.koth?'King of the Hill: '+KAR[KA].name:cup&&cup.ev.length>1?`${cup.meta.name}, round ${cup.i+1} of ${cup.ev.length}`:W.T.name;$('#bResume').focus()}else{show(null);last=performance.now()}}
 $('#pauseB').onclick=togglePause;$('#padPause').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();togglePause()});$('#bResume').onclick=togglePause;$('#bRestart').onclick=()=>{paused=false;loadRace()};$('#bQuit2').onclick=()=>{if(NET.match&&player){player.out=true;player.outT=raceT;netGameSend({k:'s',d:netSnap(player)});NET.match=false}toTitle()};
+$('#bArcade').onclick=()=>{if(NET.match&&player){player.out=true;player.outT=raceT;try{netGameSend({k:'s',d:netSnap(player)})}catch(e){}NET.match=false}location.href='https://angeles-productions-arcade.onrender.com/'};
 document.addEventListener('visibilitychange',()=>{if(bgm){if(document.hidden)bgm.pause();else if(bgmKey&&bgmTarget()>0)bgm.play().catch(()=>{})}if(document.hidden&&!paused&&(state==='race'||state==='count'||state==='post'))togglePause()});
 function menuNav(scr,e){const ae=document.activeElement;
  if(e.code==='Escape'){const bk={trackSel:'#bBack2',cups:'#bBack3',career:'#bBack4',garage:'#bBack6',controls:'#bCtlDone',online:NET.code?null:'#bBack5'}[scr.id];if(bk){$(bk).click();e.preventDefault();return true}return false}
