@@ -223,7 +223,8 @@ body.touch #spd{right:auto;left:50%;transform:translateX(-50%);bottom:2cqh}
 /* portrait phones: the stage fills the whole screen so menus are big and every button is reachable;
    the race picture stays 16:9, letterboxed in the middle (owner report 2026-12-04: screen too small, could not tap to continue) */
 @media (orientation:portrait){
-  #stage{width:100vw;height:100dvh;aspect-ratio:auto}
+  #stage{width:100vw;height:100dvh;height:100svh;aspect-ratio:auto}
+  .scr{touch-action:pan-y}
   #game{height:auto;aspect-ratio:16/9;top:calc(50dvh - 28.125vw);bottom:auto}
   .logo h1{font-size:16cqw}
   #pos{font-size:10cqh}
@@ -239,6 +240,17 @@ body.touch #spd{right:auto;left:50%;transform:translateX(-50%);bottom:2cqh}
   #msg{top:44cqh;font-size:11cqh}
   body.touch #spd{top:calc(50dvh + 28.125vw + 1cqh);bottom:auto}
   body.touch #mini{width:32cqw;height:32cqw;top:19cqh}
+}
+/* short portrait screens (in-app browser chrome eats height): compact tier so the select screen fits without scrolling */
+@media (orientation:portrait) and (max-height:780px){
+  .hd h2{font-size:8cqw}
+  #cgrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .card{font-size:9px}
+  .stagebox{height:10cqh}
+  .stagebox canvas{width:10cqh;height:10cqh}
+  .bars{font-size:10px}
+  .bar{height:8px}
+  .det{padding:8px;gap:4px}
 }
 @media(max-width:640px){.onlobby,.roomgrid,.scgrid{grid-template-columns:minmax(0,1fr)}.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.selwrap{grid-template-columns:minmax(0,1fr)}.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{display:none}}
 @media(prefers-reduced-motion:reduce){#game.shake,#speedfx.on,.logo h1,.stagebox canvas,#intro .tap{animation:none}#intro *{animation-duration:.01s!important;animation-delay:0s!important}.scr.on,#msg.on{animation:none}}
