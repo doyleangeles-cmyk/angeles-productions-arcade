@@ -965,7 +965,7 @@ const TRACKS=[
   rigs:5,tanks:6,pumps:40,wtrucks:24,wcrush:1,music:{bpm:156,root:42},intro:"Midway-Sunset! Pumpjacks, pipelines and a whole fleet of white work trucks. Supervisor says crush 'em all!"}
 ];
 TRACKS.forEach(T=>{if(T.rally)for(const k of['jumps','hills','rollers','mud','water','crush'])T[k]=T[k]||[]});const RALLY_IDS=TRACKS.map((t,i)=>t.rally?i:-1).filter(i=>i>=0);
-let KH=26,KA=0,KCX=0,KCZ=0;const KT=14,KR=12.75,KGOAL=20,DKH=34,DHX=55,DHZ=38;
+let KH=26,KA=0,KCX=0,KCZ=0;const KT=14,KR=12.75,KGOAL=20,DKH=34,DHX=55,DHZ=38;const krNow=()=>W&&W.T&&W.T.koth===7?KR*3:KR;
 const KOTH_T={name:'King of the Hill',koth:1,sub:'One pyramid, one circle, eight trucks. First to hold the circle for 20 seconds wins.',seed:9.1,amp:0,
  pts:[[-178,-178],[0,-188],[178,-178],[188,0],[178,178],[0,188],[-178,178],[-188,0]],jumps:[],hills:[],rollers:[],mud:[],water:[],crush:[],
  off:'#7a5f40',off2:'#6b5236',dirt:'#7a5a3b',dirt2:'#684b30',mudc:'#3d2c1c',skyT:'#2d2a66',skyH:'#f09a64',fog:'#d68c66',fogR:[260,900],amb:[.56,.48,.5],sun:[.95,.68,.48],mount:'#5c4660',sunset:1,sunDir:[.55,.42,-.5],
@@ -1017,12 +1017,12 @@ const KOTH6_T={name:'Code Blue',koth:6,sub:'The Kern Medical rooftop. Climb the 
  off:'#3e3f45',off2:'#36373c',dirt:'#56575c',dirt2:'#4a4b50',mudc:'#3d2c1c',skyT:'#1d2a55',skyH:'#e0875a',fog:'#5d4a63',fogR:[340,1100],amb:[.62,.58,.66],sun:[1,.72,.55],mount:'#3a3350',sunset:1,sunDir:[.55,.38,-.5],
  bushes:0,boulders:0,music:{bpm:152,root:39},intro:"Code Blue on the roof! Get up those ramps, grab the helipad, and when the chopper comes in, HOLD ON TO SOMETHING!"};
 // ---- Tilt-A-Whirl: Kern County Fair turntable ----
-const TTR=46,TTH=1.6;
-function ttH(x,z){const r=Math.hypot(x,z);let h=r<TTR?TTH:r<TTR+6?TTH*(1-(r-TTR)/6):0;if(r>225)h+=Math.pow((r-225)/45,2)*30;return h}
-KAR.push({name:'Tilt-A-Whirl',h:TTH,top:(x,z)=>Math.hypot(x,z)<TTR,fine:[0,0],wall:225,map:420,ramps:KAR[2].ramps});
+const TTR=138,TTH=1.6;
+function ttH(x,z){const r=Math.hypot(x,z);let h=r<TTR?TTH:r<TTR+18?TTH*(1-(r-TTR)/18):0;if(r>675)h+=Math.pow((r-675)/135,2)*30;return h}
+KAR.push({name:'Tilt-A-Whirl',h:TTH,top:(x,z)=>Math.hypot(x,z)<TTR,fine:[0,0],wall:675,map:1260,ramps:KAR[2].ramps});
 const KOTH7_T={name:'Tilt-A-Whirl',koth:7,sub:'Kern County Fair at night. The circle is the middle of a giant turntable that keeps speeding up and slinging trucks off the edge, then stops, rings the bell, and spins the other way.',seed:8.2,amp:0,
- pts:[[-180,-180],[0,-195],[180,-180],[195,0],[180,180],[0,195],[-180,180],[-195,0]],jumps:[],hills:[],rollers:[],mud:[],water:[],crush:[],
- off:'#4b4536',off2:'#433d30',dirt:'#5e5240',dirt2:'#524636',mudc:'#3d2c1c',skyT:'#0b0f2a',skyH:'#3a2a5a',fog:'#1e1a33',fogR:[260,900],amb:[.42,.4,.5],sun:[.6,.6,.75],mount:'#1a1830',night:1,
+ pts:[[-540,-540],[0,-585],[540,-540],[585,0],[540,540],[0,585],[-540,540],[-585,0]],jumps:[],hills:[],rollers:[],mud:[],water:[],crush:[],
+ off:'#4b4536',off2:'#433d30',dirt:'#5e5240',dirt2:'#524636',mudc:'#3d2c1c',skyT:'#0b0f2a',skyH:'#3a2a5a',fog:'#1e1a33',fogR:[550,1650],amb:[.42,.4,.5],sun:[.6,.6,.75],mount:'#1a1830',night:1,
  bushes:0,boulders:0,music:{bpm:158,root:43},intro:"Welcome to the Kern County Fair! The Tilt-A-Whirl is spinning up. Fight for the middle, and do NOT get flung into the corn dogs!"};
 const KOTH_TS=()=>[KOTH_T,KOTH2_T,KOTH3_T,KOTH4_T,KOTH5_T,KOTH6_T,KOTH7_T][KA];
 /* ================= Demolition Derby ================= */
@@ -1248,7 +1248,7 @@ function buildWorld(T){
   if(RCo)for(let q=0;q<RCo.cps.length;q++){const c=RCo.cps[q],dc=Math.hypot(x-c[0],z-c[1]);if(dc<RR+28){const u=clamp((dc-RR*.72)/(RR*.28+28),0,1),st=u*u*(3-2*u);h=RCo.cpY[q]*(1-st)+h*st}}
   H[k]=h;D[k]=d;NI[k]=bj;SF[k]=d<HW+4&&bj>=0&&wat[bj]?(wat[bj]===2?5:3):d<HW?(mud[bj]?2:ice[bj]?4:1):0;if(T.lake&&Math.hypot(x-T.lake[0],z-T.lake[1])<T.lake[2])SF[k]=3;
   if(T.derby){const din=derbyIn(T.dA,x,z);H[k]=din>-3?derbyFloor(T,x,z):Math.min(26,(-din-3)*.32)+(T.bank||0)+b*.15;D[k]=din>0?0:999;SF[k]=din>0?(T.surf||(T.mudP.some(([mx,mz,mr])=>Math.hypot(x-mx,z-mz)<mr)?2:1)):0}
-  if(T.koth){const F=KAR[KA].fine;H[k]=Math.abs(x)<F[0]-6&&Math.abs(z)<F[1]-6?Math.min(b,-.8):b;const rr2=Math.max(Math.abs(x),Math.abs(z));if(KA>=3){const rh=Math.hypot(x,z),lim=KA===4?295:KA===5?265:KA===6?228:305;D[k]=rh<lim?0:999;SF[k]=rh<lim?1:0}else if(KA===2){const rh=Math.hypot(x,z);D[k]=rh<475?0:999;SF[k]=rh<475?1:0}else if(KA===0){if(rr2<206){D[k]=0;SF[k]=1}else{D[k]=999;SF[k]=0}}else{SF[k]=rr2<330?1:0;D[k]=(Math.abs(x)<DHX+80&&Math.abs(z)<DHZ+45)?0:rr2<320?60:999}}}
+  if(T.koth){const F=KAR[KA].fine;H[k]=Math.abs(x)<F[0]-6&&Math.abs(z)<F[1]-6?Math.min(b,-.8):b;const rr2=Math.max(Math.abs(x),Math.abs(z));if(KA>=3){const rh=Math.hypot(x,z),lim=KA===4?295:KA===5?265:KA===6?684:305;D[k]=rh<lim?0:999;SF[k]=rh<lim?1:0}else if(KA===2){const rh=Math.hypot(x,z);D[k]=rh<475?0:999;SF[k]=rh<475?1:0}else if(KA===0){if(rr2<206){D[k]=0;SF[k]=1}else{D[k]=999;SF[k]=0}}else{SF[k]=rr2<330?1:0;D[k]=(Math.abs(x)<DHX+80&&Math.abs(z)<DHZ+45)?0:rr2<320?60:999}}}
  const w={T,S,N,ang,tH,H,D,NI,SF,mud,base,R,rc:RCo,falls:RCo?RCo.falls:[],cars:[],pads:[],circles:[],boxes:[],beams:[],signs:[],gates:[],spin:[],glows:[]};
  {const wg=new GB();for(let i=0;i<N;i++){const j=(i+1)%N;if(!wat[i]||!wat[j])continue;const P=(q,s2)=>[S[q][0]+Math.cos(ang[q])*(HW+16)*s2,wl[q],S[q][1]-Math.sin(ang[q])*(HW+16)*s2];wg.quad(P(i,-1),P(i,1),P(j,1),P(j,-1),[.16,.36,.46])}w.water=wg.a.length?wg.up():null}
  W=w;
@@ -1257,7 +1257,7 @@ function buildWorld(T){
  const vcol=k=>{const d=D[k],r=R();let c;
   if(T.derby){if(SF[k]===2)return[cM[0]*(.9+r*.2),cM[1]*(.9+r*.2),cM[2]*(.9+r*.2)];if(D[k]===0)return lerp3(cD,cD2,r*.6);return lerp3(cO,cO2,r*.8)}
   if(T.koth===6){c=lerp3(cO,cO2,r*.8);return c}
-  if(T.koth===7){const ix=k%HN,iz=(k/HN)|0,xx=ix*GS-WS/2,zz=iz*GS-WS/2,rr=Math.hypot(xx,zz);c=lerp3(cD,cD2,r*.7);if(rr>60&&rr<75||rr>140&&rr<150)c=lerp3(cO,cO2,r);if(rr>223)c=[.12,.1,.12];return c}
+  if(T.koth===7){const ix=k%HN,iz=(k/HN)|0,xx=ix*GS-WS/2,zz=iz*GS-WS/2,rr=Math.hypot(xx,zz);c=lerp3(cD,cD2,r*.7);if(rr>180&&rr<225||rr>420&&rr<450)c=lerp3(cO,cO2,r);if(rr>669)c=[.12,.1,.12];return c}
   if(T.koth===5){const ix=k%HN,iz=(k/HN)|0,xx=ix*GS-WS/2,zz=iz*GS-WS/2,O=oilSites(),pad=[.74,.68,.56].map(v=>v*(.94+r*.1));c=lerp3(cO,cO2,r*.8);
    if(O.pj.some(q=>Math.hypot(xx-q[0],zz-q[1])<12)||O.rg.some(q=>Math.hypot(xx-q[0],zz-q[1])<30)||O.tb.some(q=>Math.hypot(xx-q[0],zz-q[1])<22)||Math.abs(xx-O.yard[0])<42&&Math.abs(zz-O.yard[1])<30)c=pad;
    else if(Math.abs(xx+zz*.3-20)<4||Math.abs(zz-xx*.25+60)<4)c=lerp3(pad,cO,.35);if(Math.hypot(xx,zz)>288)c=lerp3(cD2,[.5,.36,.24],.5);return c}
@@ -1499,17 +1499,17 @@ function buildWorld(T){
   // the turntable (drawn spinning), midway lights, tents, Ferris wheel, food stands to crush
   {const P=new GB(),Y=TTH+.04;for(let k=0;k<24;k++){const a0=k/24*TAU,a1=(k+1)/24*TAU,cc=k%2?[.7,.1,.09]:[.66,.64,.6];P.quad([0,Y,0],[Math.cos(a0)*TTR,Y,Math.sin(a0)*TTR],[Math.cos(a1)*TTR,Y,Math.sin(a1)*TTR],[0,Y,0],cc)}
    P.cyl(M4.T(0,TTH/2,0),TTR+.15,TTH,48,[.85,.65,.15],[.6,.1,.1]);for(let k=0;k<48;k++){const a=k/48*TAU;P.box(M4.T(Math.cos(a)*(TTR-1),Y+.15,Math.sin(a)*(TTR-1)),.5,.3,.5,k%2?[3,2.5,.8]:[3,.8,1.6])}
-   for(let k=0;k<6;k++){const a=k/6*TAU+.26;P.box(M4.trs(Math.cos(a)*30,Y+.05,Math.sin(a)*30,-a),8,.06,2,[1,.8,.2])}w.ttM=P.up()}
+   for(let k=0;k<6;k++){const a=k/6*TAU+.26;P.box(M4.trs(Math.cos(a)*90,Y+.05,Math.sin(a)*90,-a),24,.06,6,[1,.8,.2])}w.ttM=P.up()}
   w.tt={ang:0,w:0,dir:1,ph:'stop',T:3};
-  for(let k=0;k<18;k++){const a=k/18*TAU,x=Math.cos(a)*68,z=Math.sin(a)*68;gb.cyl(M4.T(x,5,z),.25,10,6,[.35,.3,.28]);w.circles.push({x,z,r:.6});const a2=(k+1)/18*TAU,x2=Math.cos(a2)*68,z2=Math.sin(a2)*68;
+  for(let k=0;k<18;k++){const a=k/18*TAU,x=Math.cos(a)*204,z=Math.sin(a)*204;gb.cyl(M4.T(x,5,z),.25,10,6,[.35,.3,.28]);w.circles.push({x,z,r:.6});const a2=(k+1)/18*TAU,x2=Math.cos(a2)*204,z2=Math.sin(a2)*204;
    for(let q=1;q<6;q++){const f=q/6,bx=x+(x2-x)*f,bz=z+(z2-z)*f;w.glows.push({x:bx,y:9.4-Math.sin(f*Math.PI)*1.2,z:bz,s:2.2,c:q%3===0?[1,.3,.4]:q%3===1?[1,.85,.3]:[.4,.7,1]})}
    gb.cyl(M4.mul(segM([x,10,z],[x2,10,z2],1),M4.T(0,.5,0)),.05,1,4,[.2,.2,.2])}
-  {let n=9,tr=0;while(n>0&&tr++<300){const a=R()*TAU,r=110+R()*80,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(Math.atan2(z,x)+Math.PI/2)<.4||w.circles.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+12))continue;const rr=7+R()*5,cA=[[.85,.12,.1],[.15,.3,.75],[.9,.7,.12],[.3,.6,.25]][n%4];
+  {let n=9,tr=0;while(n>0&&tr++<300){const a=R()*TAU,r=330+R()*240,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(Math.atan2(z,x)+Math.PI/2)<.4||w.circles.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+12))continue;const rr=7+R()*5,cA=[[.85,.12,.1],[.15,.3,.75],[.9,.7,.12],[.3,.6,.25]][n%4];
    gb.cyl(M4.T(x,3,z),rr,6,16,cA,[.92,.9,.85]);gb.cone(M4.T(x,9,z),rr+.6,6,16,cA);gb.cyl(M4.T(x,13,z),.12,2,4,[.6,.6,.6]);gb.box(M4.T(x+.6,13.6,z),1.2,.7,.05,[1,.85,.2]);w.circles.push({x,z,r:rr});n--}}
-  {const x=0,z=-175,b0=M4.trs(x,0,z,0);for(const sx of[-1,1])for(const f of[-1,1])gb.box(M4.mul(b0,M4.trs(sx*3.2,14.5,f*3.7,0,-f*.25)),.9,30,.9,[.85,.85,.9]);gb.box(M4.mul(b0,M4.T(0,29,0)),7.4,1.2,1.2,[.6,.6,.65]);
+  {const x=0,z=-525,b0=M4.trs(x,0,z,0);for(const sx of[-1,1])for(const f of[-1,1])gb.box(M4.mul(b0,M4.trs(sx*3.2,14.5,f*3.7,0,-f*.25)),.9,30,.9,[.85,.85,.9]);gb.box(M4.mul(b0,M4.T(0,29,0)),7.4,1.2,1.2,[.6,.6,.65]);
    w.spin.push({m:FERRISM,x,y:29,z,a:Math.PI/2,sp:.22,ph:0});w.glows.push({x,y:29,z,s:34,c:[.9,.5,.8]});w.circles.push({x,z,r:9})}
-  {const x=0,z=200;for(const sx of[-1,1]){gb.box(M4.T(x+sx*18,7,z),2.4,14,2.4,[.85,.12,.1]);w.circles.push({x:x+sx*18,z,r:1.8})}gb.box(M4.T(x,15,z),40,4,1.6,[.12,.15,.4]);w.signs.push({tex:signTex('KERN COUNTY FAIR','#12245e','#ffd23a'),M:M4.trs(x,15,z-.9,0,0,0,36,3.6,1),two:1});for(let k=0;k<12;k++)w.glows.push({x:x-17+k*3.1,y:17.4,z,s:2.4,c:[1,.85,.3]})}
-  {for(let k=0;k<26;k++){const a=k/26*TAU+.12,r=88+(k%2)*10,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<14&&z<0)continue;const c=mkCar(x,z,-a);c.m=BOOTHM;c.col=[1,1,1];w.cars.push(c)}}
+  {const x=0,z=600;for(const sx of[-1,1]){gb.box(M4.T(x+sx*18,7,z),2.4,14,2.4,[.85,.12,.1]);w.circles.push({x:x+sx*18,z,r:1.8})}gb.box(M4.T(x,15,z),40,4,1.6,[.12,.15,.4]);w.signs.push({tex:signTex('KERN COUNTY FAIR','#12245e','#ffd23a'),M:M4.trs(x,15,z-.9,0,0,0,36,3.6,1),two:1});for(let k=0;k<12;k++)w.glows.push({x:x-17+k*3.1,y:17.4,z,s:2.4,c:[1,.85,.3]})}
+  {for(let k=0;k<26;k++){const a=k/26*TAU+.12,r=264+(k%2)*30,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<14&&z<0)continue;const c=mkCar(x,z,-a);c.m=BOOTHM;c.col=[1,1,1];w.cars.push(c)}}
  }
  if(T.koth===5){
   const O=oilSites(),WT=(x,z,a)=>{const c=mkCar(x,z,a);c.col=[.93,.93,.9];c.m=WTM;return c};
@@ -1912,7 +1912,7 @@ const PTS=[15,12,10,8,6,4,2,1],ORD=['1st','2nd','3rd','4th','5th','6th','7th','8
 const cam={x:0,y:30,z:0,tx:0,ty:0,tz:0,h:0};
 function newTruck(c,slot,cpu){
  if(W.T.derby){const A=W.T.dA,a=slot/8*TAU+.3,f=.42,x=A.shape==='rect'?Math.sin(a)*A.hx*f:Math.sin(a)*A.r*f,z=A.shape==='rect'?Math.cos(a)*A.hz*f:Math.cos(a)*A.r*f;return newTruckBase(c,slot,cpu,x,z,Math.atan2(-x,-z),0,0)}
- if(W.T.koth){let a=slot/8*TAU+.2;const rr=KA===1?165:KA===2?130:KA===3?220:KA===4?240:KA===5?180:KA===6?120:150;if(KA===2)for(let k=0;k<30&&rrDist(Math.sin(a)*rr,Math.cos(a)*rr)<16;k++)a+=.03;const x=Math.sin(a)*rr,z=Math.cos(a)*rr,h=Math.atan2(-x,-z);const t=newTruckAt(c,slot,cpu,x,z,h);t.hill=0;t.inHill=false;t.ramp=null;t.rampT=0;t.revT=0;return t}
+ if(W.T.koth){let a=slot/8*TAU+.2;const rr=KA===1?165:KA===2?130:KA===3?220:KA===4?240:KA===5?180:KA===6?360:150;if(KA===2)for(let k=0;k<30&&rrDist(Math.sin(a)*rr,Math.cos(a)*rr)<16;k++)a+=.03;const x=Math.sin(a)*rr,z=Math.cos(a)*rr,h=Math.atan2(-x,-z);const t=newTruckAt(c,slot,cpu,x,z,h);t.hill=0;t.inHill=false;t.ramp=null;t.rampT=0;t.revT=0;return t}
  if(W.T.rally){const g=W.gates[0],a=g.a,row=slot>>1,back=6+row*15,lat=(slot&1?1:-1)*8+(row%2?3:-3),x=g.x-Math.sin(a)*back+Math.cos(a)*lat,z=g.z-Math.cos(a)*back-Math.sin(a)*lat;return newTruckBase(c,slot,cpu,x,z,a,g.i,lat)}
  const N=W.N,row=slot>>1,back=14+row*16+(slot&1)*7,i=(N-Math.round(back/STEP)+N)%N,a=W.ang[i],lat=(slot&1?1:-1)*7;
  const x=W.S[i][0]+Math.cos(a)*lat,z=W.S[i][1]-Math.sin(a)*lat;
@@ -2179,7 +2179,7 @@ function heliStep(dt){const Hh=W.heli;Hh.rot+=dt*(Hh.ph==='landed'?14:22);Hh.T-=
  if(Hh.wash>0&&state==='race'){if(Math.random()<dt*40*Hh.wash){const a=Math.random()*TAU;parts.push({x:Math.cos(a)*4,y:CBH+.6,z:Math.sin(a)*4,vx:Math.cos(a)*32,vy:1+Math.random()*2,vz:Math.sin(a)*32,life:.9,max:.9,c:[.7,.7,.7],s:1.6,a:.4,ng:1})}
   for(const t of trucks){if(Math.abs(t.y-CBH)>9)continue;const dx=t.x,dz=t.z,d=Math.hypot(dx,dz);if(d>44||d<.01)continue;const nx=dx/d,nz=dz/d,f=Hh.wash*Math.pow(1-d/44,1.2)*36;t.vx+=nx*f*dt;t.vz+=nz*f*dt;t.yawV+=(Math.random()-.5)*f*.05*dt;
    if(Hh.ph==='landed'&&d<10){t.x=nx*10;t.z=nz*10;const vn=t.vx*nx+t.vz*nz;if(vn<0){t.vx-=nx*vn;t.vz-=nz*vn}}}}}
-function ttStep(dt){const T=W.tt,MAXW=.85;T.T-=dt;
+function ttStep(dt){const T=W.tt,MAXW=.28;T.T-=dt;
  if(state==='race'){if(T.ph==='stop'&&T.T<=0){T.ph='up';T.T=12}else if(T.ph==='up'&&T.T<=0){T.ph='hold';T.T=7}else if(T.ph==='hold'&&T.T<=0){T.ph='down';T.T=4}else if(T.ph==='down'&&T.T<=0){T.ph='stop';T.T=2.5;T.dir*=-1;
    tone(1320,.9,'triangle',.18,.98);tone(880,1.1,'triangle',.14,.99);msg('DING DING!','Reversing!',1);if(Math.random()<.6)say(pickA(['Bell rang! Here comes the other way!','REVERSE! Everybody slides the OTHER way now!','Hang on to your corn dogs!']),'Crystal Ball')}}
  const f=T.ph==='up'?1-T.T/12:T.ph==='hold'?1:T.ph==='down'?T.T/4:0;T.w=T.dir*MAXW*f*f*(3-2*f);T.ang+=T.w*dt;
@@ -2272,7 +2272,7 @@ function gates(t){
   if(!t.finished&&t.cp>=LAPS*G+1){t.finished=true;t.ftime=raceT;if(t===player)playerFinish()}}
  t.prog=progOf(t)}
 function respawn(t){if(W.T.derby){if(t.dead>0)return;const A=W.T.dA,din=derbyIn(A,t.x,t.z);if(din<8){t.x*=.85;t.z*=.85}t.y=heightAt(t.x,t.z)-REST;t.vx=t.vz=t.vy=0;t.pitch=t.roll=0;t.pV=t.rV=0;t.wp=[REST,REST,REST,REST];t.stuckT=0;t.h=t.mv=Math.atan2(-t.x,-t.z);if(t===player){camSnap();msg('BACK ON YOUR WHEELS','',.8)}return}
- if(W.T.koth){let a=Math.random()*TAU;const rr=KA===1?170:KA===2?135:KA===3?220:KA===4?240:KA===5?180:KA===6?125:160;if(KA===2)for(let k=0;k<60&&rrDist(Math.sin(a)*rr,Math.cos(a)*rr)<18;k++)a+=.05;t.x=Math.sin(a)*rr;t.z=Math.cos(a)*rr;t.y=heightAt(t.x,t.z)+1.5;t.h=t.mv=Math.atan2(-t.x,-t.z);t.vx=t.vz=t.vy=t.pV=t.rV=t.yawV=0;t.pitch=t.roll=0;t.flipT=0;t.stuckT=0;t.wp=[0,0,0,0];t.grounded=false;t.ramp=null;if(t===player){msg('BACK IN THE ARENA','',.9);camSnap()}return}
+ if(W.T.koth){let a=Math.random()*TAU;const rr=KA===1?170:KA===2?135:KA===3?220:KA===4?240:KA===5?180:KA===6?375:160;if(KA===2)for(let k=0;k<60&&rrDist(Math.sin(a)*rr,Math.cos(a)*rr)<18;k++)a+=.05;t.x=Math.sin(a)*rr;t.z=Math.cos(a)*rr;t.y=heightAt(t.x,t.z)+1.5;t.h=t.mv=Math.atan2(-t.x,-t.z);t.vx=t.vz=t.vy=t.pV=t.rV=t.yawV=0;t.pitch=t.roll=0;t.flipT=0;t.stuckT=0;t.wp=[0,0,0,0];t.grounded=false;t.ramp=null;if(t===player){msg('BACK IN THE ARENA','',.9);camSnap()}return}
  const gi=Math.max(0,t.cp-1)%G,g=W.gates[gi];let i=W.T.rally?Math.min(W.N-1,g.i+(gi===G-1?0:10)):(g.i+10)%W.N;if(W.T.rally){t.rseg=-1}t.x=W.S[i][0];t.z=W.S[i][1];t.y=heightAt(t.x,t.z)+1.5;t.vx=t.vz=0;t.pV=t.rV=0;t.flipT=0;t.wp=[0,0,0,0];t.h=t.mv=W.ang[i];t.spd=0;t.vy=0;t.kx=t.kz=t.yawV=0;t.grounded=false;t.pitch=t.roll=0;t.stuckT=0;t.wrongT=0;if(t===player){msg('BACK ON TRACK','',.9);camSnap()}}
 function aiKoth(t,dt){let tx=0,tz=0,acc=true,brake=false;const on=t.y>KH-4&&KAR[KA].top(t.x,t.z),sp=Math.hypot(t.vx,t.vz);t.mult=t.skill;
  if(on&&KA===5&&W.heli&&(W.heli.ph==='landed'||W.heli.ph==='land')){const d=Math.hypot(t.x,t.z);tx=t.x/(d||1)*20;tz=t.z/(d||1)*20;acc=d<18;brake=d>=18}
@@ -2290,7 +2290,7 @@ function aiKoth(t,dt){let tx=0,tz=0,acc=true,brake=false;const on=t.y>KH-4&&KAR[
   const r=KRAMPS_()[t.ramp],along=t.x*r.ax+t.z*r.az,lat=-t.x*r.az+t.z*r.ax;
   if(along>r.top-2&&along<r.foot+12&&Math.abs(lat)<r.w*.5+1){const at=Math.max(0,along-22);tx=r.ax*at;tz=r.az*at;if(KA===1&&along<r.top+22&&sp>26){acc=false;brake=sp>34}if(t.nitros>0&&t.nitroT<=0&&r.w<15&&Math.random()<dt*.6){t.nitros--;t.nitroT=1.6}}
   else{tx=r.ax*(r.foot+30);tz=r.az*(r.foot+30);if(Math.hypot(t.x-tx,t.z-tz)<16){tx=r.ax*(r.foot-4);tz=r.az*(r.foot-4)}}}
- t.wdT=(t.wdT||0)+dt;if(t.wdT>5){if(Math.hypot(t.x-(t.wdX||0),t.z-(t.wdZ||0))<7&&!t.inHill&&!(on&&Math.hypot(t.x-KCX,t.z-KCZ)<KR)&&!(W.trigs&&W.trigs.some(q=>Math.hypot(q.x-t.x,q.z-t.z)<6))){t.stuckN=(t.stuckN||0)+1;if(t.stuckN>=2){respawn(t);t.stuckN=0}else{t.revT=1.5;t.rampT=0}}else t.stuckN=0;t.wdT=0;t.wdX=t.x;t.wdZ=t.z}
+ t.wdT=(t.wdT||0)+dt;if(t.wdT>5){if(Math.hypot(t.x-(t.wdX||0),t.z-(t.wdZ||0))<7&&!t.inHill&&!(on&&Math.hypot(t.x-KCX,t.z-KCZ)<krNow())&&!(W.trigs&&W.trigs.some(q=>Math.hypot(q.x-t.x,q.z-t.z)<6))){t.stuckN=(t.stuckN||0)+1;if(t.stuckN>=2){respawn(t);t.stuckN=0}else{t.revT=1.5;t.rampT=0}}else t.stuckN=0;t.wdT=0;t.wdX=t.x;t.wdZ=t.z}
  if(t.hunt==null)t.hunt=Math.random()<.5;
  if(t.hunt&&!t.inHill&&state==='race'){const king=trucks.find(o=>o!==t&&o.inHill&&Math.abs(o.y-t.y)<4&&Math.hypot(o.x-t.x,o.z-t.z)<30);
   if(king){const sd=((t.x-king.x)*Math.cos(t.h)-(t.z-king.z)*Math.sin(t.h))>0?-1:1;tx=king.x-Math.cos(t.h)*4*sd;tz=king.z+Math.sin(t.h)*4*sd;acc=true;brake=false;if(t.nitros>0&&t.nitroT<=0&&Math.hypot(king.x-t.x,king.z-t.z)<20&&Math.random()<dt*1.5){t.nitros--;t.nitroT=.8}}}
@@ -2519,7 +2519,7 @@ const mcv=$('#mini').getContext('2d');let miniBase=null,mapT=null;
 function buildMini(){if(W.T.derby){const A=W.T.dA,ext=(A.shape==='rect'?Math.max(A.hx,A.hz):A.r)+12,s=88/ext,o=100;mapT={s,ox:o,oz:o};const c=mkCanvas(200,200),g=c.getContext('2d');g.fillStyle='rgba(90,70,50,.85)';g.strokeStyle='#ffcf1f';g.lineWidth=3;g.beginPath();if(A.shape==='rect')g.rect(o-A.hx*s,o-A.hz*s,A.hx*2*s,A.hz*2*s);else g.arc(o,o,A.r*s,0,TAU);g.fill();g.stroke();g.fillStyle='rgba(40,30,20,.9)';for(const b of W.boxes)if(b.hx<30&&b.hz<30)g.fillRect(o+(b.x-b.hx)*s,o+(b.z-b.hz)*s,b.hx*2*s,b.hz*2*s);for(const q of W.circles)if(derbyIn(A,q.x,q.z)>2){g.beginPath();g.arc(o+q.x*s,o+q.z*s,Math.max(1.5,q.r*s),0,TAU);g.fill()}miniBase=c;return}
  if(W.T.koth===6){const s=176/560,o=100;mapT={s,ox:o,oz:o};const c=mkCanvas(200,200),g=c.getContext('2d');g.fillStyle='rgba(60,62,70,.85)';g.beginPath();g.arc(o,o,262*s,0,TAU);g.fill();
   g.fillStyle='#8a8a90';g.fillRect(o-45*s,o-59*s,170*s,14*s);g.fillRect(o-59*s,o-59*s,14*s,104*s);g.fillRect(o-125*s,o+45*s,170*s,14*s);g.fillRect(o+45*s,o-45*s,14*s,104*s);g.fillStyle='#d9d6cc';g.fillRect(o-45*s,o-45*s,90*s,90*s);g.strokeStyle='#e7b94a';g.lineWidth=2;g.beginPath();g.arc(o,o,KR*s+1,0,TAU);g.stroke();miniBase=c;return}
- if(W.T.koth===7){const s=176/460,o=100;mapT={s,ox:o,oz:o};const c=mkCanvas(200,200),g=c.getContext('2d');g.fillStyle='rgba(70,60,50,.85)';g.beginPath();g.arc(o,o,225*s,0,TAU);g.fill();g.fillStyle='#b22';g.beginPath();g.arc(o,o,TTR*s,0,TAU);g.fill();g.strokeStyle='#e7b94a';g.lineWidth=2;g.beginPath();g.arc(o,o,KR*s,0,TAU);g.stroke();miniBase=c;return}
+ if(W.T.koth===7){const s=176/1400,o=100;mapT={s,ox:o,oz:o};const c=mkCanvas(200,200),g=c.getContext('2d');g.fillStyle='rgba(70,60,50,.85)';g.beginPath();g.arc(o,o,675*s,0,TAU);g.fill();g.fillStyle='#b22';g.beginPath();g.arc(o,o,TTR*s,0,TAU);g.fill();g.strokeStyle='#e7b94a';g.lineWidth=2;g.beginPath();g.arc(o,o,KR*3*s,0,TAU);g.stroke();miniBase=c;return}
  if(W.T.koth===5){const s=176/600,o=100,O=oilSites();mapT={s,ox:o,oz:o};const c=mkCanvas(200,200),g=c.getContext('2d');g.fillStyle='rgba(168,136,92,.8)';g.beginPath();g.arc(o,o,290*s,0,TAU);g.fill();
   g.fillStyle='#d1a723';for(const[x,z]of O.pj)g.fillRect(o+x*s-2,o+z*s-2,4,4);g.fillStyle='#c8201a';for(const[x,z]of O.rg)g.fillRect(o+x*s-4,o+z*s-4,8,8);g.fillStyle='#eee';for(const[x,z]of O.tb)g.fillRect(o+x*s-5,o+z*s-2,10,4);g.fillRect(o+O.yard[0]*s-12,o+O.yard[1]*s-9,24,18);miniBase=c;return}
  if(W.T.koth===4){const s=176/620,o=100;mapT={s,ox:o,oz:o};const c=mkCanvas(200,200),g=c.getContext('2d');g.fillStyle='rgba(70,55,50,.8)';g.beginPath();g.arc(o,o,300*s,0,TAU);g.fill();
@@ -2547,7 +2547,7 @@ function hud(){if(ATTRACT)return;{const cu=$('#cub'),on=!!(player&&player.cub);i
  const nh=Array.from({length:Math.max(3,p.nitros)},(_,i)=>`<i class="${i<p.nitros?'on':''}"></i>`).join('');if($('#nitro').dataset.v!==nh){$('#nitro').dataset.v=nh;$('#nitro').innerHTML='<span>Nitro</span>'+nh}
  let dTg=null;if(W.T.derby){let bd=1e9;for(const o of trucks)if(o!==p&&!o.out&&!(o.dead>0)){const d=Math.hypot(o.x-p.x,o.z-p.z);if(d<bd){bd=d;dTg=o}}}
  const g=W.T.derby?(dTg||{x:0,z:0}):W.T.koth?{x:KCX,z:KCZ}:W.gates[W.T.rally?Math.min(p.cp,G-1):p.cp%G],rel=angDiff(Math.atan2(g.x-p.x,g.z-p.z),cam.h);$('#arrow').style.transform=`rotate(${(-rel*180/Math.PI).toFixed(1)}deg)`;
- const pad=W.trigs&&W.trigs.find(q=>q.t>0&&Math.hypot(p.x-q.x,p.z-q.z)<6);$('#arrowLbl').textContent=W.T.derby?(dTg?'Nearest: '+dTg.c.name:'Last truck running!'):pad?`ERUPTION IN ${(3-pad.t).toFixed(1)}`:W.heli?(W.heli.wash>.2?(p.inHill?'Hold on! ROTOR WASH!':'Chopper on the pad!'):p.inHill?'Hold the helipad!':'Up the ramps to the helipad'):W.tt?((p.inHill?'Hold the middle! ':'Fight for the middle! ')+(W.tt.w?`${W.tt.w>0?'↻':'↺'} ${Math.round(Math.abs(W.tt.w)/.85*100)}%`:'(stopped)')):W.devil?(p.inHill?'Stay in the eye!':'Punch into the eye!'):W.trigs?(p.inHill?`Hold the hot seat! ${(5-W.ventP).toFixed(1)} left on this vent`:`To the hot seat (${(5-W.ventP).toFixed(1)} left on this vent)`):W.T.koth?(p.inHill?'Hold the circle!':'To the hilltop'):p.finished?'Finished':W.T.rally?(p.cp>=G-1?'To the finish ring':p.cp===0?'Start':`To checkpoint ${p.cp} of ${G-2}`):p.cp%G===0?(p.cp===0?'Start line':'Finish line'):`Checkpoint ${p.cp%G+1} of ${G}`;
+ const pad=W.trigs&&W.trigs.find(q=>q.t>0&&Math.hypot(p.x-q.x,p.z-q.z)<6);$('#arrowLbl').textContent=W.T.derby?(dTg?'Nearest: '+dTg.c.name:'Last truck running!'):pad?`ERUPTION IN ${(3-pad.t).toFixed(1)}`:W.heli?(W.heli.wash>.2?(p.inHill?'Hold on! ROTOR WASH!':'Chopper on the pad!'):p.inHill?'Hold the helipad!':'Up the ramps to the helipad'):W.tt?((p.inHill?'Hold the middle! ':'Fight for the middle! ')+(W.tt.w?`${W.tt.w>0?'↻':'↺'} ${Math.round(Math.abs(W.tt.w)/.28*100)}%`:'(stopped)')):W.devil?(p.inHill?'Stay in the eye!':'Punch into the eye!'):W.trigs?(p.inHill?`Hold the hot seat! ${(5-W.ventP).toFixed(1)} left on this vent`:`To the hot seat (${(5-W.ventP).toFixed(1)} left on this vent)`):W.T.koth?(p.inHill?'Hold the circle!':'To the hilltop'):p.finished?'Finished':W.T.rally?(p.cp>=G-1?'To the finish ring':p.cp===0?'Start':`To checkpoint ${p.cp} of ${G-2}`):p.cp%G===0?(p.cp===0?'Start line':'Finish line'):`Checkpoint ${p.cp%G+1} of ${G}`;
  mcv.clearRect(0,0,200,200);mcv.drawImage(miniBase,0,0);if(!W.T.koth&&!W.T.derby){const ng=W.gates[W.T.rally?Math.min(p.cp,G-1):p.cp%G];mcv.strokeStyle='#e7b94a';mcv.lineWidth=3;mcv.strokeRect(ng.x*mapT.s+mapT.ox-6,ng.z*mapT.s+mapT.oz-6,12,12)}
  if(W.heli&&W.heli.ph!=='away'){mcv.fillStyle='#fff';mcv.beginPath();mcv.arc(W.heli.x*mapT.s+mapT.ox,W.heli.z*mapT.s+mapT.oz,4,0,TAU);mcv.fill()}
  if(W.trigs||W.devil){if(W.devil){mcv.fillStyle='rgba(120,90,60,.55)';mcv.beginPath();mcv.arc(KCX*mapT.s+mapT.ox,KCZ*mapT.s+mapT.oz,DROUT*mapT.s,0,TAU);mcv.fill()}mcv.strokeStyle='#ffe36a';mcv.lineWidth=3;mcv.beginPath();mcv.arc(KCX*mapT.s+mapT.ox,KCZ*mapT.s+mapT.oz,6+Math.sin(sceneT*6),0,TAU);mcv.stroke()}
@@ -2604,7 +2604,7 @@ function update(dt){
  if(ord[0]!==leader){const was=leader;leader=ord[0];if(was&&raceT>5&&state==='race'){if(leader===player)say(pickA(['Look who’s in FIRST! Crystal Balls saw this coming. Gas station license, baby.','You’re in the lead! Don’t look back, it’s ugly back there.']));else say(`${leader.c.name} takes the lead! "${pickA(leader.c.lines)}"`)}}
  netTick(dt);camUpd(dt);partsUpd(dt);hud();engine();
  if(state==='post'){postT+=dt;if(NET.match){if(NET.ended&&postT>(W.T.derby?6.5:W.T.koth?4.5:3.5))endRace()}else if(W.T.koth||W.T.derby?postT>(W.T.derby?6.5:4.5):(trucks.every(t=>t.finished)||postT>9))endRace()}}
-function hillTick(t,dt){const was=t.inHill;t.inHill=!(t.dead>0)&&t.y>KH-3.5&&WHL.every(w=>{const P=bPt(t,w[0],0,w[1]);return(P[0]-KCX)**2+(P[2]-KCZ)**2<(KR-1.3)**2});
+function hillTick(t,dt){const was=t.inHill;t.inHill=!(t.dead>0)&&t.y>KH-3.5&&WHL.every(w=>{const P=bPt(t,w[0],0,w[1]);return(P[0]-KCX)**2+(P[2]-KCZ)**2<(krNow()-1.3)**2});
  if(t.inHill&&state==='race'){t.hill+=dt;if(t.hill>=KGOAL&&!t.finished){t.finished=true;t.ftime=raceT;if(!NET.match)kothWin(t)}}
  if(t===player&&state==='race'){if(t.inHill&&!was){sfx('ding');say(pickA(['You’re in the circle! The crown is YOURS, baby! Hold it!','Taking the throne! Don’t let anybody shove you out.','King of the Hill! Plant those tires!']),'Crystal Ball')}
   if(!t.inHill&&was)say(pickA(['Knocked off the throne! Get back up there!','Out of the circle! The clock stopped.','Somebody bumped the king! Climb back up!']),'Crystal Ball')}
