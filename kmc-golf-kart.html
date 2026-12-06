@@ -425,8 +425,8 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 /* ---------------- the crew (from the KM Crew Database) ---------------- */
 const CREW=[
 {id:'burger',name:'Burger Man',skin:'#d9a07a',hc:'#3b2416',hair:'cap',beard:'big',belly:.8,w:1.3,h:1.04,kart:'#c8742a',spd:1,pow:1,size:1.04,quote:'Hat stays on even at full sprint.',lines:['Hat stays on. Hat ALWAYS stays on.',"I'm gonna need a sandwich after this one."]},
-{id:'gurty',name:'Gurty',skin:'#e1a882',hc:'#3a2416',hair:'short',beard:'square',buff:1,w:1.3,h:1.16,gloves:'#16171a',kart:'#2f6fd6',spd:.78,pow:1.18,size:1.16,quote:'Faster than a speeding gurney.',lines:['This beard took six years. Stand BACK.']},
-{id:'belbo',name:'Belbo',skin:'#c98d5e',hc:'#0e0e10',hair:'short',beard:'mustache',scarf:'#c3f73a',w:1,h:.87,kart:'#8bd12a',spd:1.22,pow:.9,size:.88,quote:'Short legs, fast feet. Watch me.',lines:["I'm short, not slow. Move!"]},
+{id:'gurty',name:'Gurty',skin:'#e1a882',hc:'#3a2416',hair:'short',beard:'square',buff:1,surprised:1,w:1.3,h:1.16,gloves:'#16171a',kart:'#2f6fd6',spd:.78,pow:1.18,size:1.16,quote:'Faster than a speeding gurney.',lines:['This beard took six years. Stand BACK.']},
+{id:'belbo',name:'Monteztrum',skin:'#b57a4c',hc:'#0e0b0a',hair:'pompadour',smirk:1,jacket:1,suit:'#17171c',w:1.05,h:1.05,kart:'#6e1423',spd:1.05,pow:1,size:1.05,quote:'Relax. I got this. We got this.',lines:['Relax. I got this. We got this.',"Where's Beltrain? ...Oh, he's on my shoulders.","Shotgun? Nah, it's his turn to drive."]},
 {id:'dayman',name:'Day Rayman',skin:'#9a6440',hc:'#0e0b0a',hair:'slicked',cape:'#f2b632',mask:1,wb:1,belly:.45,w:1.2,h:1.06,kart:'#f2b632',spd:.92,pow:1.05,size:1.04,quote:'Day shift’s finest has arrived. The cape is regulation. I checked.',lines:['DAYMAN! Fighter of the night shift!','Champion of the sun! Master of the mop!']},
 {id:'skoot',name:'Skoot',skin:'#f6dfcf',hc:'#6b4a2e',hair:'short',glasses:'thin',w:.95,h:1.2,kart:'#38b6e8',spd:.95,pow:1,size:1.13,quote:'Long legs. Big strides. Skoot skoots.',lines:['Skoot is scooting.']},
 {id:'torpido',name:'Torpido',skin:'#b57a4c',hc:'#2b1a12',hair:'bun',beard:'stubble',smile:1,buff:1,w:1.3,h:1.14,kart:'#ff7a1a',spd:.92,pow:1,size:1.1,quote:'Torpido launched. Bun secured.',lines:['Somebody hold my bun. Kidding. Nobody touches the bun.']},
@@ -444,7 +444,13 @@ const CREW=[
 {id:'budders',name:'Budders',skin:'#f1c9a5',hc:'#d9b45a',hair:'curly',w:.9,h:1.16,kart:'#f5d76e',spd:1.12,pow:.92,size:1.1,quote:'Smooth as budder.',lines:['Smooth as budder.','Skinny means I fit through the gap. You don\'t.','Curls stay bouncy, hands stay quick.']},
 {id:'shooks',name:'Shooks',skin:'#f3d2b8',hc:'#b5482a',hair:'cap',capCurls:1,w:1.02,h:1.2,kart:'#9c3d2a',spd:.98,pow:1.05,size:1.18,quote:'Hat stays on. Shooks stays standing.',lines:['Hat stays on. Shooks stays standing.',"You're shook. I can tell.",'The curls are natural. The attitude too.']},
 {id:'roberts',name:'Roberts',skin:'#efc8ab',hc:'#a8553a',hair:'balding',old:1,w:1.05,h:1.02,kart:'#6b8e3a',spd:.7,pow:1,size:1.02,quote:'Hold on, I dropped my radio. Again.',lines:['Hold on, I dropped my radio. Again.',"What? Say again? My radio's on the floor.","I've been on this post since before you were born, kid."]},
-{id:'garcia',name:'Garcia',skin:'#b57a4c',hc:'#1a1210',hair:'backcap',cat:1,belly:.95,w:1.35,h:1.15,kart:'#3a7d9a',spd:.85,pow:1.15,size:1.15,quote:'Crackers says you should give up.',lines:['Crackers says you should give up.',"Don't touch the cat. The cat touches YOU.","He's not in the way. He's on duty."]}
+{id:'garcia',name:'Garcia',skin:'#b57a4c',hc:'#1a1210',hair:'backcap',cat:1,belly:.95,w:1.35,h:1.15,kart:'#3a7d9a',spd:.85,pow:1.15,size:1.15,quote:'Crackers says you should give up.',lines:['Crackers says you should give up.',"Don't touch the cat. The cat touches YOU.","He's not in the way. He's on duty."]},
+{id:'ballstrum',name:'Beltrain',skin:'#c08a5e',hc:'#120c0a',hair:'short',curlStache:1,pointGoatee:1,rosy:1,grin:1,w:1.02,h:.84,kart:'#ff6f61',spd:1.12,pow:.9,size:.84,quote:"Okay team, huddle up. Monteztrum, you're the legs, I'm the mouth.",lines:["Okay team, huddle up. Monteztrum, you're the legs, I'm the mouth.","Let me talk to him. Nobody's getting hurt tonight. Probably.","My turn to drive. You got the snacks?"]},
+{id:'dezzy',name:'Dezzy',skin:'#c08a5e',hc:'#5a3a22',hair:'curly',grin:1,coffee:1,w:1.05,h:1.12,kart:'#22d3ee',spd:1.15,pow:.95,size:1.12,quote:"I'm here! I'm here! ...What'd I miss?",lines:["I'm here! I'm here! ...What'd I miss?",'Traffic. Definitely traffic. Not the drive-thru.',"Did somebody say donuts? I'm early for donuts."]},
+{id:'rohollieo',name:'The Great RoHollieo',short:'RoHollieo',skin:'#d9a77f',hc:'#2a1c14',hair:'short',glasses:'thin',mean:1,buff:1,w:1.12,h:.88,kart:'#7b2d26',spd:1,pow:1.22,size:.9,quote:"I don't do second warnings.",lines:["I don't do second warnings.",'Short? Say it again. Slower.','Glasses stay on. So do the handcuffs.']},
+{id:'mrshill',name:'Missile',skin:'#6b4430',hc:'#120c0a',hair:'braids',lashes:1,smile:1,w:.98,h:.92,kart:'#c2187a',spd:1.05,pow:.95,size:.92,quote:"Baby, let's talk about it before anybody gets hurt.",lines:["Baby, let's talk about it before anybody gets hurt.","I'm nice. Don't mistake that for soft.",'Everybody gets a chance. You just used yours.']},
+{id:'gunnery',name:'Gunnery',skin:'#b57a52',hc:'#1a1210',hair:'ponytail',scrunchie:1,lashes:1,smirk:1,w:1,h:.95,kart:'#c7ced4',spd:1.08,pow:1.1,size:.95,quote:'Oh hell no.',lines:['Oh hell no.','Try me. I dare you.',"Raiders win, I'm happy. Raiders lose, stay out my way."]},
+{id:'wolf',name:'Vulpes',skin:'#b07a4f',hc:'#0e0b0a',hair:'short',beard:'mustache',chinTuft:1,smirk:1,w:.88,h:1.16,kart:'#173f35',spd:1.1,pow:1.05,size:1.14,quote:"I'm not mad. I'm... okay I'm a little mad. Who wants tacos?",lines:["I'm not mad. I'm... okay I'm a little mad. Who wants tacos?","Everybody on post! ...Wait, did anyone see my keys?",'I run a tight ship. A loving, tight ship.']}
 ];
 for(const c of CREW){c.top=1+(c.spd-1)*.22+(c.size-1)*.12;c.acc=1+(c.spd-1)*.6-(c.size-1)*.9+(c.pow-1)*.3;c.hand=1+(1-c.size)*1.1+(c.spd-1)*.3;c.wt=c.size}
 const STATN=['top','acc','hand','wt'].map(k=>{const v=CREW.map(c=>c[k]);return{k,min:Math.min(...v),max:Math.max(...v)}});
@@ -469,6 +475,7 @@ function drawRacer(g,c,front){
  if(c.belly&&front){g.fillStyle=shade(uni,.06);ell(g,48,ty+th-1,tw*.36,4+4*c.belly)}
  if(c.vest){g.fillStyle='#30343a';rr(g,48-tw/2+3,ty+3,tw-6,th,5);g.fill();g.fillStyle='#5aa8ff';g.fillRect(48-tw/2+3,ty+th*.55,tw-6,2)}
  if(c.wb&&front){g.fillStyle='#0b0b0d';g.beginPath();g.moveTo(43,ty);g.lineTo(53,ty);g.lineTo(48,ty+10);g.fill();g.strokeStyle='#8a8f96';g.lineWidth=1;g.beginPath();g.moveTo(48,ty+10);g.lineTo(48,64);g.stroke()}
+ if(c.jacket&&front){g.fillStyle='#0d0d10';g.beginPath();g.moveTo(41,ty+2);g.lineTo(47,ty-6.5);g.lineTo(48,ty+2);g.lineTo(49,ty-6.5);g.lineTo(55,ty+2);g.lineTo(48,ty+7);g.fill();g.strokeStyle='#43464e';g.lineWidth=.8;g.beginPath();g.moveTo(48,ty+7);g.lineTo(48,64);g.stroke()}
  if(front){ // badge
   g.fillStyle='#e7b94a';g.beginPath();for(let i=0;i<10;i++){const a=i/10*TAU-1.57,r=i%2?2:4.4;g.lineTo(48-tw*.24+Math.cos(a)*r,ty+8+Math.sin(a)*r)}g.fill();
   if(c.chain){g.strokeStyle='#f2c230';g.lineWidth=1.6;g.beginPath();g.arc(48,ty+1,7,.3,2.84);g.stroke()}
@@ -501,6 +508,7 @@ function drawRacer(g,c,front){
   g.fillStyle='#e7b94a';g.font='900 7px Archivo Black,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('KMC',48,70.5);
   rearGear(g,K,false,c);
  }
+ if(c.coffee&&front){g.fillStyle='#f4f1ea';rr(g,55,45,7.5,10,1.5);g.fill();g.fillStyle='#b5762e';g.fillRect(55,49.5,7.5,3);g.fillStyle='#d8d2c4';rr(g,54.4,43.6,8.7,2.2,1);g.fill()}
  canopy(g,K,front);
 }
 /* work cart extras: each cart carries a back seat, a tool box or a cargo box of cones (no golf clubs: these are hospital work carts) */
@@ -535,8 +543,14 @@ function head(g,c,hx,hy,R,front){
    if(hair==='curtain'){g.fillStyle=hc;ell(g,hx,hy+3,R+.6,R*.9)}
   }
   if(hair==='cap'){g.fillStyle=c.id==='angeles'?'#5b4a3c':hc;ell(g,hx,hy+2,R,R*.8);g.fillStyle='#141416';g.beginPath();g.arc(hx,hy-1,R+1.4,Math.PI,0);g.fill();g.fillRect(hx-R-1.4,hy-2,2*R+2.8,2.5);g.fillStyle=c.skin;rr(g,hx-3,hy-3,6,2.5,1);g.fill()}
-  if(hair==='backcap'){g.fillStyle='#141416';g.beginPath();g.arc(hx,hy-1,R+1.4,Math.PI,0);g.fill();g.fillRect(hx-R-1.4,hy-2,2*R+2.8,2.5);g.fillStyle='#0a0a0b';ell(g,hx,hy-1.5,R+4.5,2.8)}
+  if(hair==='backcap'){g.fillStyle='#141416';g.beginPath();g.arc(hx,hy-1,R+1.4,Math.PI,0);g.fill();g.fillRect(hx-R-1.4,hy-2,2*R+2.8,2.5);
+   g.fillStyle='#101013';ell(g,hx,hy-.2,R+5.5,3.8); // brim pointing at the viewer = back of a backwards cap
+   g.fillStyle='#1f1f25';ell(g,hx,hy-1.1,R+4,2.7);
+   g.strokeStyle='rgba(205,210,220,.35)';g.lineWidth=.7;g.beginPath();g.ellipse(hx,hy-1.1,R+4,2.7,0,Math.PI*1.1,Math.PI*1.9);g.stroke()}
   if(c.capCurls){g.fillStyle=hc;for(const s of[-1,1]){circ(g,hx+s*(R-.2),hy+2,2.8);circ(g,hx+s*(R-1.2),hy+5.5,2.4)}circ(g,hx,hy+6,2.6)}
+  if(hair==='pompadour'){circ(g,hx,hy-R-2,5)}
+  if(hair==='braids'){for(const s of[-1,1])for(let j=0;j<3;j++)circ(g,hx+s*(R+.6),hy+2+j*4.2,2.2)}
+  if(hair==='ponytail'){g.fillStyle=hc;rr(g,hx-2.2,hy,4.4,13,2);g.fill();if(c.scrunchie){g.fillStyle='#c0c6cc';g.fillRect(hx-2.4,hy,4.8,1.6);g.fillStyle='#141414';g.fillRect(hx-2.4,hy+.6,4.8,.7)}}
   if(c.beard&&c.beard!=='stubble'&&c.beard!=='mustache'){g.fillStyle=c.beard==='gray'?'#7d6c5c':hc;ell(g,hx-R+1,hy+6,2.5,4);ell(g,hx+R-1,hy+6,2.5,4)}
   return}
  // front: hair top
@@ -551,7 +565,19 @@ function head(g,c,hx,hy,R,front){
  else if(hair==='short'){g.beginPath();g.arc(hx,hy-2.5,R+.4,Math.PI,0);g.fill();g.fillRect(hx-R,hy-4,2*R,1.5)}
  else if(hair==='bald'){g.fillStyle='rgba(255,255,255,.32)';ell(g,hx-3,hy-7,3.6,1.8)}
  else if(hair==='balding'){ell(g,hx-R+.6,hy-1,2.6,4.6);ell(g,hx+R-.6,hy-1,2.6,4.6);g.fillStyle='rgba(255,255,255,.32)';ell(g,hx-3,hy-7,3.4,1.6);g.fillStyle=hc;g.fillRect(hx-6,hy-4.2,4,1);g.fillRect(hx+2,hy-4.2,4,1)}
- else if(hair==='backcap'){ell(g,hx-R+.8,hy-1,2.2,4);ell(g,hx+R-.8,hy-1,2.2,4);g.fillStyle='#141416';g.beginPath();g.arc(hx,hy-3,R+1,Math.PI,0);g.fill();g.fillStyle='#3a3a40';g.fillRect(hx-3.5,hy-5.5,7,1.6);g.fillStyle=c.skin;g.fillRect(hx-1.5,hy-5.4,3,1.3)}
+ else if(hair==='backcap'){ // backwards cap, front view: long brim juts out BEHIND the head on both sides, angled down, light edge + stitch so it reads on dark
+  for(const s of[-1,1]){g.save();g.translate(hx+s*(R-1),hy-3.2);g.rotate(s*.42);g.fillStyle='#101013';g.beginPath();g.ellipse(s*7.4,-.4,7.6,2.5,0,0,TAU);g.fill();g.strokeStyle='rgba(215,220,230,.6)';g.lineWidth=.85;g.beginPath();g.ellipse(s*7.4,-.4,7.6,2.5,0,Math.PI*1.02,Math.PI*1.82);g.stroke();g.strokeStyle='rgba(215,220,230,.3)';g.lineWidth=.6;g.beginPath();g.moveTo(s*1.2,-1.5);g.lineTo(s*13.6,-2.2);g.stroke();g.restore()}
+  g.fillStyle=hc;ell(g,hx-R+.8,hy-1,2.2,4);ell(g,hx+R-.8,hy-1,2.2,4);
+  g.fillStyle='#141416';g.beginPath();g.arc(hx,hy-3,R+1.2,Math.PI,0);g.fill();
+  g.strokeStyle='rgba(215,220,230,.2)';g.lineWidth=.6;for(const a of[-.55,-.2,.2,.55]){g.beginPath();g.moveTo(hx+Math.sin(a)*2.6,hy-3-(R+1.2)+.4);g.quadraticCurveTo(hx+Math.sin(a)*(R+1.2)*.72,hy-3-(R+1.2)*.6,hx+Math.sin(a)*(R+1.2),hy-3.4);g.stroke()}
+  g.fillStyle='#26262c';circ(g,hx,hy-3-(R+1.2)+.6,1.4);g.strokeStyle='rgba(215,220,230,.45)';g.lineWidth=.5;g.beginPath();g.arc(hx,hy-3-(R+1.2)+.6,1.4,0,TAU);g.stroke();
+  g.fillStyle='#c9ccd1';g.fillRect(hx-5.2,hy-5.7,10.4,2.4);
+  g.fillStyle='rgba(255,255,255,.55)';g.fillRect(hx-5.2,hy-5.7,10.4,.7);
+  g.fillStyle='#26262b';for(const dx of[-3.9,-2,2,3.9])circ(g,hx+dx,hy-4.5,.58);
+  g.fillStyle='#9ea3ab';g.fillRect(hx-.95,hy-5.9,1.9,2.8)}
+ else if(hair==='pompadour'){g.beginPath();g.arc(hx,hy-3,R+.2,Math.PI,0);g.fill();g.fillRect(hx-R,hy-3,1.7,5);g.fillRect(hx+R-1.7,hy-3,1.7,5);circ(g,hx-3.6,hy-R-.5,4.4);circ(g,hx+1,hy-R-2.2,4.8);circ(g,hx+5,hy-R-.2,3.8);ell(g,hx,hy-R+2.2,7.8,2.6);g.fillStyle='rgba(255,255,255,.25)';ell(g,hx-2,hy-R-3.4,3.6,1.3)}
+ else if(hair==='braids'){g.beginPath();g.arc(hx,hy-2,R+.5,Math.PI,0);g.fill();for(const s of[-1,1]){for(let j=0;j<3;j++)circ(g,hx+s*(R+.8)+(j%2?.7:-.7)*s,hy+1+j*4.6,2.4);g.fillStyle='#f2c230';g.fillRect(hx+s*(R+.8)-1.4,hy+13.4,2.8,1.6);g.fillStyle=hc}}
+ else if(hair==='ponytail'){g.beginPath();g.arc(hx,hy-2.5,R+.4,Math.PI,0);g.fill();g.fillRect(hx-R,hy-4,2*R,1.5);rr(g,hx+R-1.5,hy+1,4.6,13,2.2);g.fill();if(c.scrunchie){g.fillStyle='#c0c6cc';g.fillRect(hx+R-1.9,hy+.6,5.4,2);g.fillStyle='#141414';g.fillRect(hx+R-1.9,hy+1.2,5.4,.8)}}
  if(c.capCurls){g.fillStyle=hc;for(const s of[-1,1]){circ(g,hx+s*(R-.3),hy-1,3);circ(g,hx+s*(R-.8),hy+3,2.6)}}
  if(c.old){g.strokeStyle=shade(sk,-.22);g.lineWidth=.6;g.beginPath();g.moveTo(hx-4,hy-6.3);g.lineTo(hx+4,hy-6.3);g.moveTo(hx-3,hy-5.2);g.lineTo(hx+3,hy-5.2);g.moveTo(hx-7,hy);g.lineTo(hx-6,hy+1);g.moveTo(hx+7,hy);g.lineTo(hx+6,hy+1);g.stroke()}
  // beard
@@ -562,13 +588,26 @@ function head(g,c,hx,hy,R,front){
   g.fill();if(bd==='gray'){g.fillStyle='rgba(240,236,228,.75)';ell(g,hx,hy+10,3.5,2)}}
  if(bd==='stubble'){g.fillStyle='rgba(30,20,10,.3)';g.beginPath();g.ellipse(hx,hy+4,R-1,6,0,0,Math.PI);g.fill()}
  if(bd&&bd!=='stubble'){g.fillStyle=bd==='gray'?'#6f6050':hc;rr(g,hx-4.5,hy+3.5,9,2.2,1);g.fill()}
+ if(c.rosy){g.fillStyle='rgba(233,110,105,.5)';circ(g,hx-6.9,hy+3.4,2.3);circ(g,hx+6.9,hy+3.4,2.3)}
+ // brows
+ if(c.surprised){g.strokeStyle=shade(sk,-.35);g.lineWidth=.9;g.beginPath();g.moveTo(hx-6.2,hy-6.2);g.quadraticCurveTo(hx-3.8,hy-7.6,hx-1.4,hy-6.6);g.moveTo(hx+6.2,hy-6.2);g.quadraticCurveTo(hx+3.8,hy-7.6,hx+1.4,hy-6.6);g.stroke()}
+ if(c.mean){g.strokeStyle='#241a10';g.lineWidth=1.1;g.beginPath();g.moveTo(hx-6.6,hy-5.4);g.lineTo(hx-1.4,hy-3.4);g.moveTo(hx+6.6,hy-5.4);g.lineTo(hx+1.4,hy-3.4);g.stroke()}
+ if(c.smirk){g.strokeStyle=shade(sk,-.35);g.lineWidth=.9;g.beginPath();g.moveTo(hx+1.6,hy-4.4);g.lineTo(hx+6.4,hy-5.6);g.stroke()}
  // eyes
+ if(c.surprised){g.fillStyle='#fff';circ(g,hx-3.8,hy-1,2.2);circ(g,hx+3.8,hy-1,2.2)}
  g.fillStyle='#161616';circ(g,hx-3.8,hy-1,1.3);circ(g,hx+3.8,hy-1,1.3);
+ if(c.lashes){g.strokeStyle='#161616';g.lineWidth=.7;g.beginPath();g.moveTo(hx-5,hy-1.8);g.lineTo(hx-6.6,hy-3);g.moveTo(hx+5,hy-1.8);g.lineTo(hx+6.6,hy-3);g.stroke()}
  if(c.nose){g.fillStyle=shade(sk,-.15);g.beginPath();g.moveTo(hx-1,hy-1);g.quadraticCurveTo(hx-4,hy+3,hx-3.5,hy+4);g.quadraticCurveTo(hx,hy+5.5,hx+3.5,hy+4);g.quadraticCurveTo(hx+4,hy+3,hx+1,hy-1);g.fill()}
  // mouth
- if(c.grin){g.fillStyle='#5a1c14';g.beginPath();g.moveTo(hx-6,hy+4.5);g.quadraticCurveTo(hx,hy+11,hx+6,hy+4.5);g.fill();g.fillStyle='#fff';g.fillRect(hx-5,hy+4.8,10,2)}
+ if(c.surprised){g.fillStyle='#3d1f12';ell(g,hx,hy+8.2,1.9,2.6)}
+ else if(c.grin){g.fillStyle='#5a1c14';g.beginPath();g.moveTo(hx-6,hy+4.5);g.quadraticCurveTo(hx,hy+11,hx+6,hy+4.5);g.fill();g.fillStyle='#fff';g.fillRect(hx-5,hy+4.8,10,2)}
  else if(c.smile){g.strokeStyle='#3d1f12';g.lineWidth=1.2;g.beginPath();g.arc(hx,hy+4,3.2,.2,2.9);g.stroke()}
+ else if(c.mean){g.strokeStyle='#3d1f12';g.lineWidth=1.1;g.beginPath();g.arc(hx,hy+9.5,3.1,Math.PI*1.18,Math.PI*1.82);g.stroke()}
+ else if(c.smirk){g.strokeStyle='#3d1f12';g.lineWidth=1.2;g.beginPath();g.moveTo(hx-3.6,hy+5.6);g.quadraticCurveTo(hx+.5,hy+7.4,hx+4.2,hy+4.6);g.stroke()}
  else if(!bd||bd==='stubble'){g.fillStyle='#3d1f12';g.fillRect(hx-2.5,hy+5.5,5,1)}
+ if(c.curlStache){g.fillStyle=hc;rr(g,hx-5,hy+3.4,10,2.1,1);g.fill();g.strokeStyle=hc;g.lineWidth=1.3;for(const s of[-1,1]){g.beginPath();g.arc(hx+s*6.1,hy+4.2,1.7,.6,5.4);g.stroke()}}
+ if(c.pointGoatee){g.fillStyle=hc;g.beginPath();g.moveTo(hx-2.4,hy+10.6);g.lineTo(hx+2.4,hy+10.6);g.lineTo(hx,hy+15.2);g.fill()}
+ if(c.chinTuft){g.fillStyle=hc;ell(g,hx,hy+8.6,1.7,2.2)}
  // eyewear
  if(c.glasses){g.strokeStyle='#0d0d0d';g.lineWidth=c.glasses==='thick'?1.6:1;g.strokeRect(hx-7.5,hy-3.5,6,4);g.strokeRect(hx+1.5,hy-3.5,6,4);g.beginPath();g.moveTo(hx-1.5,hy-2);g.lineTo(hx+1.5,hy-2);g.stroke();if(c.glasses==='red'){g.fillStyle='#c0262b';g.fillRect(hx-9,hy-3,1.6,1.6);g.fillRect(hx+7.4,hy-3,1.6,1.6)}}
  if(c.shades){g.fillStyle='#0a0a0c';rr(g,hx-8.5,hy-3.8,17,4.8,2);g.fill();g.fillStyle='rgba(200,220,255,.6)';g.fillRect(hx-6.5,hy-3,3,.9);g.fillRect(hx+2,hy-3,3,.9)}
@@ -1635,7 +1674,7 @@ $('#bGP').onclick=()=>{single=false;pendingMode=null;onlinePick=false;openSelect
 $('#bModes').onclick=()=>{show('modes');renderModes()};$('#bBack3').onclick=toTitle;
 function openSelect(){show('select');renderSel();setTimeout(()=>document.querySelector('.card[aria-checked=true]')?.focus(),30)}
 function renderSel(){
- const grid=$('#cgrid');if(!grid.children.length){grid.innerHTML=CREW.map((c,i)=>`<div class="card" role="radio" tabindex="0" data-i="${i}" aria-checked="false" style="--k:${esc(c.kart)}"><canvas width="96" height="96" aria-hidden="true"></canvas><span>${esc(c.name)}</span></div>`).join('');
+ const grid=$('#cgrid');if(!grid.children.length){grid.innerHTML=CREW.map((c,i)=>`<div class="card" role="radio" tabindex="0" data-i="${i}" aria-checked="false" style="--k:${esc(c.kart)}"><canvas width="96" height="96" aria-hidden="true"></canvas><span>${esc(c.short||c.name)}</span></div>`).join('');
   grid.querySelectorAll('.card').forEach(el=>{const c=CREW[+el.dataset.i];const g=el.querySelector('canvas').getContext('2d');g.drawImage(SPR[c.id].front,0,4)})}
  grid.querySelectorAll('.card').forEach(el=>el.setAttribute('aria-checked',+el.dataset.i===pick));
  {const tk=onlinePick?new Set(NET.seats.filter(s=>s.seat!==NET.seat).map(s=>s.car)):new Set();grid.querySelectorAll('.card').forEach(el=>el.classList.toggle('taken',tk.has(CREW[+el.dataset.i].id)))}
