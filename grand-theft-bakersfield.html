@@ -62,34 +62,6 @@
 </style>
 </head>
 <body>
-<!-- ===== AP house presents card (standard boot step 1) ===== -->
-<style>
-#apPresents{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:1;transition:opacity .6s ease;-webkit-tap-highlight-color:transparent}
-#apPresents.out{opacity:0;pointer-events:none}
-#apPresents .apn-in{text-align:center;padding:24px;opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease}
-#apPresents.show .apn-in{opacity:1;transform:none}
-#apPresents .apn-name{font-family:Cinzel,Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(26px,7vw,64px);letter-spacing:.14em;line-height:1.05;color:#e8c766;text-shadow:0 2px 0 #6d5312,0 0 34px rgba(232,199,102,.28);text-transform:uppercase}
-#apPresents .apn-rule{width:min(420px,68vw);height:1px;background:linear-gradient(90deg,transparent,#e8c766,transparent);margin:18px auto 14px}
-#apPresents .apn-pres{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(18px,3.4vw,28px);letter-spacing:.28em;color:#f3ead0}
-#apPresents .apn-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));border:1px solid rgba(243,234,208,.45);background:rgba(12,12,10,.72);color:#f3ead0;border-radius:999px;padding:10px 16px;font:800 14px system-ui,sans-serif;cursor:pointer}
-@media (prefers-reduced-motion: reduce){#apPresents,#apPresents .apn-in{transition-duration:.2s}}
-</style>
-<div id="apPresents" role="dialog" aria-label="Angeles Productions presents">
-  <div class="apn-in"><div class="apn-name">Angeles<br>Productions</div><div class="apn-rule" aria-hidden="true"></div><div class="apn-pres">presents</div></div>
-  <button class="apn-skip" type="button">Skip ›</button>
-</div>
-<script>
-(function(){
-  var el=document.getElementById('apPresents'); if(!el) return;
-  var gone=false;
-  function close(e){ if(e){ e.preventDefault(); e.stopPropagation(); } if(gone) return; gone=true; el.classList.add('out'); setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },650); }
-  el.addEventListener('click',close); el.addEventListener('touchend',close,{passive:false});
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('show'); }); });
-  setTimeout(close,2800);
-})();
-</script>
-<!-- ===== /AP house presents card ===== -->
-
 <div id="rotwrap">
 <canvas id="game"></canvas>
 
@@ -128,7 +100,7 @@
   <button class="startBtn" id="playBtn">▶ HIT THE STREETS</button>
   <button class="startBtn" id="duskBtn" style="background:#3b3560;color:#ffd9a0;font-size:15px;padding:9px 22px;margin-top:10px;">🌆 DUSK MODE: OFF</button>
   <div class="statLine" id="bestLine"></div>
-  <a class="ap-btn" href="https://angeles-productions-arcade.onrender.com">🕹 RETURN TO ARCADE</a>
+  <a class="ap-btn" href="https://angeles-productions-arcade.onrender.com">🕹 Back to Arcade</a>
   <div class="brand">ANGELES PRODUCTIONS</div>
 </div>
 
@@ -137,7 +109,7 @@
   <div class="loadTitle">⏸ PAUSED</div>
   <div class="statLine" id="pauseStats"></div>
   <button class="startBtn" id="resumeBtn">▶ BACK TO IT</button>
-  <a class="ap-btn" href="https://angeles-productions-arcade.onrender.com">🕹 RETURN TO ARCADE</a>
+  <a class="ap-btn" href="https://angeles-productions-arcade.onrender.com">🕹 Back to Arcade</a>
   <div class="brand">ANGELES PRODUCTIONS</div>
 </div>
 
@@ -146,8 +118,8 @@
   <div class="bustedTitle">BUSTED</div>
   <div class="statLine" id="bustedStats"></div>
   <button class="startBtn" id="bustedBtn">▶ WALK IT OFF</button>
-  <div class="tagline">You respawn on foot at Kern Medical. Your score stays banked.</div>
-  <a class="ap-btn" href="https://angeles-productions-arcade.onrender.com">🕹 RETURN TO ARCADE</a>
+  <div class="tagline">You respawn on foot at County Medical. Your score stays banked.</div>
+  <a class="ap-btn" href="https://angeles-productions-arcade.onrender.com">🕹 Back to Arcade</a>
   <div class="brand">ANGELES PRODUCTIONS</div>
 </div>
 
@@ -229,10 +201,10 @@ const sfx = {
 
 /* ============================== WORLD ============================== */
 let W = 4800, H = 3600;
-/* Street skeleton measured from OpenStreetMap (Nominatim geocode of Kern Medical,
+/* Street skeleton measured from OpenStreetMap (Nominatim geocode of County Medical,
    1700 Mt. Vernon Ave = 35.38267,-118.97024; Overpass street pull 2026-11-20).
    Real relative positions, compressed non-uniformly to game scale:
-   Mt. Vernon runs through the middle; KMC sits center-map on its east side,
+   Mt. Vernon runs through the middle; CMC sits center-map on its east side,
    between College Ave (N) and Flower St (S). Hwy 178 ~0.85km N, Niles ~0.76km S,
    E California ~1.57km S, Union ~2.97km W, Oswell ~1.8km E, Fairfax ~2.7km E. */
 const VSTREETS = [
@@ -256,7 +228,7 @@ const HSTREETS = [
 for (const s of VSTREETS) { s.y0 = 130; s.y1 = 3440; }
 for (const s of HSTREETS) { s.x0 = 110; s.x1 = 4690; }
 const CITY = { x0:110, y0:130, x1:4690, y1:3440 };
-const KMC = { x0:2540, y0:1420, x1:3480, y1:2190, entrance:{ x:2512, y:1805 } };
+const CMC = { x0:2540, y0:1420, x1:3480, y1:2190, entrance:{ x:2512, y:1805 } };
 const GARAGE = { x:1500, y:2346, w:230, h:128, door:{ x:1520, y:2292, w:190, h:40 } };
 
 /* ---- SATELLITE SURVEY (Esri World Imagery, study-derived data only — no imagery ships) ----
@@ -304,7 +276,7 @@ const HOUSEROOF = ['#8f958b','#a4a690','#b7b3a7','#cfcdc1','#8a6f52','#77563c','
 const WALLC = ['#d6cbb2','#c9b995','#e0d6bf','#bfae8d','#d0c0a0','#c3b498','#cbb79a','#b7a586'];
 
 function blockRects(){
-  // city blocks between streets (skipping the KMC grounds)
+  // city blocks between streets (skipping the CMC grounds)
   const xs = [CITY.x0, ...VSTREETS.map(s=>s.x), CITY.x1];
   const ys = [CITY.y0, ...HSTREETS.map(s=>s.y), CITY.y1];
   const out = [];
@@ -315,7 +287,7 @@ function blockRects(){
     const b = (j===ys.length-2)? CITY.y1 : HSTREETS[j].y - HSTREETS[j].w/2;
     if (r-l < 120 || b-t < 120) continue;
     const rect = { x:l+14, y:t+14, w:(r-l)-28, h:(b-t)-28 };
-    if (rect.x < KMC.x1 && rect.x+rect.w > KMC.x0 && rect.y < KMC.y1 && rect.y+rect.h > KMC.y0) continue; // KMC grounds
+    if (rect.x < CMC.x1 && rect.x+rect.w > CMC.x0 && rect.y < CMC.y1 && rect.y+rect.h > CMC.y0) continue; // CMC grounds
     if (rect.x < GARAGE.x+GARAGE.w && rect.x+rect.w > GARAGE.x && rect.y < GARAGE.y+GARAGE.h && rect.y+rect.h > GARAGE.y) {
       // carve the garage block: shrink block so the garage sits in its north strip
       rect.y = GARAGE.y + GARAGE.h + 10; rect.h -= (GARAGE.y + GARAGE.h + 10) - (t+14);
@@ -364,17 +336,17 @@ function genCity(){
       if (rnd()<0.5) lots.push({ x:b.x+b.w*0.55, y:b.y+b.h*0.55, w:b.w*0.4, h:b.h*0.4 });
     }
   }
-  // KMC complex buildings (colliders) — campus east of Mt. Vernon, College Ave N / Flower St S.
+  // CMC complex buildings (colliders) — campus east of Mt. Vernon, College Ave N / Flower St S.
   // Rebuilt from satellite (Nov 2026): the real campus is a joined complex — pale warm roofs,
   // a terracotta-roofed wing, big lots along the avenue with solar-panel canopies, and the
   // helipad ON the main roof. (True campus sits WEST of Mt. Vernon; the game's skeleton
   // mirrors it east — see NOTES.md.)
-  buildings.push({ x:2760, y:1470, w:330, h:240, c:'#ddd8cc', roof:'#cfcdc1', sign:'KERN MEDICAL CENTER', kmc:true, kmcMain:true });
+  buildings.push({ x:2760, y:1470, w:330, h:240, c:'#ddd8cc', roof:'#cfcdc1', sign:'COUNTY MEDICAL CENTER', kmc:true, kmcMain:true });
   buildings.push({ x:3110, y:1470, w:330, h:150, c:'#d8d2c4', roof:'#c9c5b8', sign:'CLINIC', kmc:true });
   buildings.push({ x:3110, y:1660, w:250, h:130, c:'#d9c1a8', roof:'#b26a4a', sign:null, kmc:true });
   buildings.push({ x:2760, y:1900, w:340, h:140, c:'#ccd2d8', roof:'#b9bcb4', sign:'MEDICAL OFFICES', kmc:true });
-  lots.push({ x:2560, y:1440, w:160, h:730, solar:true });  // KMC west lot (along Mt. Vernon), solar canopies
-  lots.push({ x:3120, y:1980, w:340, h:190, solar:true });  // KMC south lot, solar canopies
+  lots.push({ x:2560, y:1440, w:160, h:730, solar:true });  // CMC west lot (along Mt. Vernon), solar canopies
+  lots.push({ x:3120, y:1980, w:340, h:190, solar:true });  // CMC south lot, solar canopies
   // tree row along the Flower St frontage, like the real south edge of the campus
   for (let x = 2620; x < 3440; x += 88){
     const tx = x + rr(-14,14), ty = 2150 + rr(-8,8);
@@ -696,7 +668,7 @@ function seedCars(){
     if (buildingAt(x,y,16) || HSTREETS.some(s=>Math.abs(y-s.y) < s.w/2+24)) continue;
     makeCar(pick(['sedan','sedan','truck']), x, y, rnd()<0.5? Math.PI/2 : -Math.PI/2, 'parked');
   }
-  // the KMC ambulance, by the ER doors on the west side of the main building
+  // the CMC ambulance, by the ER doors on the west side of the main building
   makeCar('ambulance', 2692, 1800, Math.PI, 'parked');
   // moving traffic
   for (let i=0;i<42;i++){
@@ -730,7 +702,7 @@ seedPeds();
    Owner order: "EXPAND THE MAP USING REAL MAP DATA AND COVER BAKERSFIELD"
    Method: Overpass pull of greater Bakersfield (bbox S35.275 W-119.115
    N35.455 E-118.845), anchored piecewise-linearly onto the shipped core
-   so KMC stays exactly where the satellite pass painted it. Core gen
+   so CMC stays exactly where the satellite pass painted it. Core gen
    above ran verbatim first — the core regenerates identically; this
    block grows the world around it. Departures logged in NOTES.md.
    ================================================================ */
@@ -821,7 +793,7 @@ const DISTRICT_LABELS = [
   ['DOWNTOWN', (streetX('CHESTER AVE') + streetX('UNION AVE')) / 2, (streetY('HIGHWAY 178') + streetY('E CALIFORNIA AVE')) / 2],
   ['ROSEDALE', streetX('COFFEE RD / GOSFORD RD'), streetY('ROSEDALE HWY')],
   ['STOCKDALE', streetX('ASHE RD / FRUITVALE AVE') + 320, streetY('MING AVE / CASA LOMA DR')],
-  ['EASTSIDE · KMC', streetX('MT. VERNON AVE') + 260, streetY('FLOWER ST')],
+  ['EASTSIDE · CMC', streetX('MT. VERNON AVE') + 260, streetY('FLOWER ST')],
   ['SOUTH', streetX('UNION AVE') + 520, streetY('PANAMA LN')],
   ['HART PARK >', 5450, -3950],
 ];
@@ -1305,10 +1277,10 @@ function spawnCop(){
 }
 function copStep(c, dt){
   let tx = player.x, ty = player.y;
-  // route through the gate when the suspect is inside the KMC campus
-  const pInKMC = player.x > KMC.x0-30 && player.x < KMC.x1+30 && player.y > KMC.y0-30 && player.y < KMC.y1+30;
-  const cInKMC = c.x > KMC.x0-30 && c.x < KMC.x1+30 && c.y > KMC.y0-30 && c.y < KMC.y1+30;
-  if (pInKMC && !cInKMC && dist(c.x, c.y, KMC.entrance.x, KMC.entrance.y) > 80){ tx = KMC.entrance.x; ty = KMC.entrance.y; }
+  // route through the gate when the suspect is inside the CMC campus
+  const pInKMC = player.x > CMC.x0-30 && player.x < CMC.x1+30 && player.y > CMC.y0-30 && player.y < CMC.y1+30;
+  const cInKMC = c.x > CMC.x0-30 && c.x < CMC.x1+30 && c.y > CMC.y0-30 && c.y < CMC.y1+30;
+  if (pInKMC && !cInKMC && dist(c.x, c.y, CMC.entrance.x, CMC.entrance.y) > 80){ tx = CMC.entrance.x; ty = CMC.entrance.y; }
   // far away? route along the street grid instead of plowing through blocks
   if (tx === player.x && ty === player.y && dist(c.x, c.y, player.x, player.y) > 560){
     let bx = VSTREETS[0].x, by = HSTREETS[0].y;
@@ -1627,7 +1599,7 @@ function respawn(){
   for (const c of cops){ c.mode = 'traffic'; trafficInit(c); }
   cops.length = 0;
   stars = 0; bustedMeter = 0;
-  player.x = KMC.entrance.x - 22; player.y = KMC.entrance.y;
+  player.x = CMC.entrance.x - 22; player.y = CMC.entrance.y;
   job = null; jobTimer = 2.2;
   $('bustedScr').classList.add('hidden');
   phase = 'play';
@@ -1661,7 +1633,7 @@ function jobCreep(){ return Math.max(0.55, Math.pow(0.96, jobsDone)); }
 function jobPayMul(){ return 1 + jobsDone * 0.07; }
 /* ---- GTA 2 RESPECT system [draft factions]: three local crews, meters feed pay ---- */
 const FACTIONS = [
-  { id:'kmc',      name:'KMC STAFF',       color:'#57b6e3' },
+  { id:'kmc',      name:'CMC STAFF',       color:'#57b6e3' },
   { id:'downtown', name:'DOWNTOWN CREW',   color:'#ffb84a' },
   { id:'eastside', name:'EASTSIDE LOCALS', color:'#c792ff' },
 ];
@@ -1681,7 +1653,7 @@ function bumpRespect(id, delta){
 function newJob(forceType){
   const types = ['RIDE','RUNNER','SHIFT'].filter(t => t !== lastJobType);
   let type = forceType || pick(types);
-  if (type === 'SHIFT' && dist(player.x, player.y, KMC.entrance.x, KMC.entrance.y) < 620) type = (types[0] === 'SHIFT' ? types[1] : types[0]);
+  if (type === 'SHIFT' && dist(player.x, player.y, CMC.entrance.x, CMC.entrance.y) < 620) type = (types[0] === 'SHIFT' ? types[1] : types[0]);
   lastJobType = type;
   sfx.pager();
   if (type === 'RIDE'){
@@ -1695,10 +1667,10 @@ function newJob(forceType){
     job = { type, stage:'pickup', tx:pt.x, ty:pt.y, timer:null };
     banner('📟 RUNNER — GRAB THE PACKAGE', 4.5);
   } else {
-    const d = dist(player.x, player.y, KMC.entrance.x, KMC.entrance.y);
+    const d = dist(player.x, player.y, CMC.entrance.x, CMC.entrance.y);
     const t = (d/10.5 + 13) * jobCreep();
-    job = { type, stage:'go', tx:KMC.entrance.x, ty:KMC.entrance.y, timer:t, tmax:t };
-    banner('📟 SHIFT — YOUR POST STARTS SOON. GET TO KERN MEDICAL!', 4.5);
+    job = { type, stage:'go', tx:CMC.entrance.x, ty:CMC.entrance.y, timer:t, tmax:t };
+    banner('📟 SHIFT — YOUR POST STARTS SOON. GET TO COUNTY MEDICAL!', 4.5);
   }
   job.faction = expFactionFor(job);
   banner('📟 ' + factionName(job.faction) + ' — ' + pagerText.replace(/^📟 /, '') + ' · ' + districtAt(job.tx, job.ty), 4.5);
@@ -1867,7 +1839,7 @@ function bakeTile(tx, ty){
   return t;
 }
 function bakeStatic(){
-  // pre-bake the KMC neighborhood; the rest of the city streams in via drawWorld
+  // pre-bake the CMC neighborhood; the rest of the city streams in via drawWorld
   bakeTried = true;
   const cx0 = Math.floor((2466 - WX0) / TILE), cy0 = Math.floor((1805 - WY0) / TILE);
   for (let ty = cy0 - 1; ty <= cy0 + 1; ty++) for (let tx = cx0 - 1; tx <= cx0 + 1; tx++) bakeTile(tx, ty);
@@ -1973,18 +1945,18 @@ function drawStaticWorld(){
       ctx.lineTo(ps.x1, ps.y + 215); ctx.lineTo(ps.x0, ps.y + 215); ctx.closePath(); ctx.fill();
       ctx.fillStyle = patNoise; ctx.fill();
     } }
-  // KMC grounds: pale concrete, lawn strips, border
-  ctx.fillStyle = '#adafa2'; ctx.fillRect(KMC.x0, KMC.y0, KMC.x1 - KMC.x0, KMC.y1 - KMC.y0);
-  ctx.fillStyle = patNoise; ctx.fillRect(KMC.x0, KMC.y0, KMC.x1 - KMC.x0, KMC.y1 - KMC.y0);
+  // CMC grounds: pale concrete, lawn strips, border
+  ctx.fillStyle = '#adafa2'; ctx.fillRect(CMC.x0, CMC.y0, CMC.x1 - CMC.x0, CMC.y1 - CMC.y0);
+  ctx.fillStyle = patNoise; ctx.fillRect(CMC.x0, CMC.y0, CMC.x1 - CMC.x0, CMC.y1 - CMC.y0);
   ctx.fillStyle = '#7d9b62';
-  ctx.fillRect(KMC.x0 + 20, KMC.y1 - 108, KMC.x1 - KMC.x0 - 40, 82);   // Flower St frontage lawn
+  ctx.fillRect(CMC.x0 + 20, CMC.y1 - 108, CMC.x1 - CMC.x0 - 40, 82);   // Flower St frontage lawn
   ctx.fillRect(2752, 1752, 170, 96);                                   // entrance court lawn
   ctx.fillRect(3380, 1830, 74, 130);                                   // east court patch
   ctx.fillStyle = patNoise;
-  ctx.fillRect(KMC.x0 + 20, KMC.y1 - 108, KMC.x1 - KMC.x0 - 40, 82);
+  ctx.fillRect(CMC.x0 + 20, CMC.y1 - 108, CMC.x1 - CMC.x0 - 40, 82);
   ctx.fillRect(2752, 1752, 170, 96);
   ctx.fillRect(3380, 1830, 74, 130);
-  ctx.strokeStyle = 'rgba(80,90,82,.55)'; ctx.lineWidth = 3; ctx.strokeRect(KMC.x0, KMC.y0, KMC.x1 - KMC.x0, KMC.y1 - KMC.y0);
+  ctx.strokeStyle = 'rgba(80,90,82,.55)'; ctx.lineWidth = 3; ctx.strokeRect(CMC.x0, CMC.y0, CMC.x1 - CMC.x0, CMC.y1 - CMC.y0);
   // parking lots: dark asphalt, worn stall paint, oil stains
   for (const l of lots){
     if (!inViewRect(l.x, l.y, l.w, l.h, 40)) continue;
@@ -2145,7 +2117,7 @@ function drawStaticWorld(){
   ctx.fillRect(gd.x, gd.y, gd.w, gd.h);
   ctx.fillStyle = '#191104'; ctx.font = '900 13px Trebuchet MS';
   ctx.fillText('LAY LOW — $150/★', gd.x + gd.w/2, gd.y + gd.h/2 + 5);
-  // KMC: ER canopy + monument sign + entrance marker
+  // CMC: ER canopy + monument sign + entrance marker
   if (inView(2640, 1805, 320)){
     ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(2552, 1758, 196, 108);
     ctx.fillStyle = '#dfe5ea'; ctx.fillRect(2546, 1748, 196, 108);
@@ -2154,14 +2126,14 @@ function drawStaticWorld(){
     ctx.fillText('EMERGENCY', 2644, 1808);
     ctx.fillStyle = '#39424c'; ctx.fillRect(2470, 1658, 150, 40);
     ctx.fillStyle = '#f5f2e8'; ctx.font = '900 11.5px Trebuchet MS';
-    ctx.fillText('KERN MEDICAL CENTER', 2545, 1675);
+    ctx.fillText('COUNTY MEDICAL CENTER', 2545, 1675);
     ctx.fillText('1700 MT. VERNON AVE', 2545, 1690);
   }
-  if (inView(KMC.entrance.x, KMC.entrance.y, 200)){
-    ctx.fillStyle = '#e33f31'; ctx.fillRect(KMC.entrance.x - 6, KMC.entrance.y - 42, 12, 34);
-    ctx.fillRect(KMC.entrance.x - 17, KMC.entrance.y - 31, 34, 12);
+  if (inView(CMC.entrance.x, CMC.entrance.y, 200)){
+    ctx.fillStyle = '#e33f31'; ctx.fillRect(CMC.entrance.x - 6, CMC.entrance.y - 42, 12, 34);
+    ctx.fillRect(CMC.entrance.x - 17, CMC.entrance.y - 31, 34, 12);
     ctx.fillStyle = '#fff'; ctx.font = '900 13px Trebuchet MS';
-    ctx.fillText('ER — ENTRANCE', KMC.entrance.x, KMC.entrance.y + 58);
+    ctx.fillText('ER — ENTRANCE', CMC.entrance.x, CMC.entrance.y + 58);
   }
   // props: dumpsters + hydrants
   for (const p of props){
@@ -2266,7 +2238,7 @@ function drawStaticWorld(){
       const cx = b.x + b.w/2, cy = b.y + b.h/2 + 16;
       ctx.fillRect(cx - 8, cy - 26, 16, 52); ctx.fillRect(cx - 26, cy - 8, 52, 16);
       ctx.fillStyle = '#14507a'; ctx.font = '900 25px Trebuchet MS'; ctx.textAlign = 'center';
-      ctx.fillText('KERN MEDICAL CENTER', cx, b.y + 44);
+      ctx.fillText('COUNTY MEDICAL CENTER', cx, b.y + 44);
     } else if (b.kmc){
       ctx.fillStyle = '#e33f31';
       const cx = b.x + b.w/2, cy = b.y + b.h/2 + 14;
@@ -2524,7 +2496,7 @@ function drawHUD(){
     ctx.fillStyle = '#ffd94a'; ctx.fillText(pagerText, VW/2, 39);
   }
   if (job){
-    const label = job.type + ' — ' + (job.stage === 'pickup' ? (job.type === 'RIDE' ? 'PICK UP THE FARE' : 'GRAB THE PACKAGE') : job.stage === 'drop' ? 'DROP-OFF' : job.stage === 'deliver' ? 'DELIVER IT' : 'GET TO KERN MEDICAL');
+    const label = job.type + ' — ' + (job.stage === 'pickup' ? (job.type === 'RIDE' ? 'PICK UP THE FARE' : 'GRAB THE PACKAGE') : job.stage === 'drop' ? 'DROP-OFF' : job.stage === 'deliver' ? 'DELIVER IT' : 'GET TO COUNTY MEDICAL');
     ctx.fillStyle = 'rgba(8,11,17,.6)';
     ctx.font = '800 14px Trebuchet MS';
     const w2 = ctx.measureText(label).width + 30;
@@ -2588,9 +2560,9 @@ function drawMinimap(){
   ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.font = '700 7px Arial'; ctx.textAlign = 'center';
   for (const d of DISTRICT_LABELS) ctx.fillText(d[0], X2(d[1]), Y2(d[2]));
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#7fd4e8'; ctx.fillRect(X2(KMC.x0), Y2(KMC.y0), (KMC.x1 - KMC.x0) * sx, (KMC.y1 - KMC.y0) * sy);
+  ctx.fillStyle = '#7fd4e8'; ctx.fillRect(X2(CMC.x0), Y2(CMC.y0), (CMC.x1 - CMC.x0) * sx, (CMC.y1 - CMC.y0) * sy);
   ctx.fillStyle = '#e33f31';
-  const kx = X2((KMC.x0 + KMC.x1) / 2), ky = Y2((KMC.y0 + KMC.y1) / 2);
+  const kx = X2((CMC.x0 + CMC.x1) / 2), ky = Y2((CMC.y0 + CMC.y1) / 2);
   ctx.fillRect(kx - 1.4, ky - 4.4, 2.8, 8.8); ctx.fillRect(kx - 4.4, ky - 1.4, 8.8, 2.8);
   ctx.fillStyle = '#ffd94a'; ctx.fillRect(X2(GARAGE.x) - 2, Y2(GARAGE.y) - 2, 4.4, 4.4);
   ctx.fillStyle = '#f3d98b'; ctx.fillRect(X2(LANDMARKS.mall.x) - 2, Y2(LANDMARKS.mall.y) - 2, 4, 4);
@@ -2819,7 +2791,7 @@ window.GTB = {
     district(x, y){ return districtAt(x, y); },
     setZoomF(z){ __zoomF = z; },
     fwInfo(){ return fwCars.map(c => ({ id: c.id, x: Math.round(c.x), y: Math.round(c.y), spd: Math.round(c.spd), a: +c.a.toFixed(2), fw: c.fw.name })); },
-    kmcEntrance(){ return { ...KMC.entrance }; },
+    kmcEntrance(){ return { ...CMC.entrance }; },
   },
 };
 </script>
