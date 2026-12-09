@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KMC Monster Mayhem</title>
+<title>CMC Monster Mayhem</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Fira+Sans:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a monster truck arena on the KMC night shift: loud, dusty, Crystal Ball on the mic, but finished like a modern racing game
+/* VOICE: a monster truck arena on the CMC night shift: loud, dusty, Crystal Ball on the mic, but finished like a modern racing game
    IDEA: the menus are a broadcast overlay on a live race. CPU trucks keep racing under the glass panels while you pick
    COLOUR: night glass over the arena; floodlight #fff4d6 text; hi-vis yellow #ffcf1f = you / selected / go; siren red #e4372a = danger; hospital teal #19a39a = the crew's voice; caution tape for waiting
    TYPE: Anton (tall poster condensed) for titles, names and big numbers; Fira Sans for everything else, tabular numerals for timing. Bungee stays painted on the trucks only
@@ -387,7 +387,7 @@ body.touch:not(.nopad) #cb{bottom:25cqh}
 </style></head><body>
 <div id="rot">Turn your phone sideways for the full screen.</div>
 <div id="stage">
- <canvas id="game" aria-label="KMC Monster Mayhem race view"></canvas>
+ <canvas id="game" aria-label="CMC Monster Mayhem race view"></canvas>
  <div id="vig"></div><div id="flashv"></div><svg id="crack" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"></svg>
  <div id="hud">
   <div id="pos">8<sup>th</sup></div>
@@ -411,16 +411,16 @@ body.touch:not(.nopad) #cb{bottom:25cqh}
 
  <section class="scr on" id="intro" tabindex="0">
   <div class="pres">Angeles Productions presents</div>
-  <h1 class="logo"><span class="kmc">KMC</span><span class="mm">Monster Mayhem</span></h1>
+  <h1 class="logo"><span class="kmc">CMC</span><span class="mm">Monster Mayhem</span></h1>
   <div class="tap">Click, tap or press any key</div>
  </section>
 
  <section class="scr" id="title">
   <div class="brand">
    <div class="pres">Angeles Productions presents</div>
-   <h1 class="logo"><span class="kmc">KMC</span><span class="mm">Monster Mayhem</span></h1>
+   <h1 class="logo"><span class="kmc">CMC</span><span class="mm">Monster Mayhem</span></h1>
   </div>
-  <div class="np" id="nowP"><i><b></b></i><span>Monster Mayhem</span><small>by the KMC crew</small></div>
+  <div class="np" id="nowP"><i><b></b></i><span>Monster Mayhem</span><small>by the CMC crew</small></div>
   <nav class="modes" aria-label="Game modes">
    <button class="mode" id="bCareer" type="button">Career<em>2 paths</em></button>
    <button class="mode rally" id="bCups" type="button">Cups<em>13 cups</em></button>
@@ -890,11 +890,11 @@ function drawTex(q,tex,M,tint,am){useTex();gl.uniformMatrix4fv(TEXP.u.M,false,M)
 /* ================= courses ================= */
 const WS=1400,GN=280,GS=WS/GN,HN=GN+1,HW=18,STEP=3,GRAV=34,D2R=Math.PI/180;let G=8,LAPS=2;
 const TRACKS=[
- {name:'Ambulance Bay Rally',sub:'Dusty lots around Kern Medical. Three big kickers and a row of junkers to flatten.',seed:1.7,
+ {name:'Ambulance Bay Rally',sub:'Dusty lots around County Medical. Three big kickers and a row of junkers to flatten.',seed:1.7,
   pts:[[0,-420],[300,-450],[480,-250],[420,40],[250,120],[330,350],[120,480],[-180,420],[-300,200],[-480,120],[-470,-180],[-280,-330]],
   jumps:[.16,.55,.83],hills:[.68],rollers:[[.30,.37]],mud:[],crush:[.24,.74],
   off:'#c4ae74',off2:'#b09a60',dirt:'#6e4f33',dirt2:'#5e432b',mudc:'#4a3522',skyT:'#3f8fdc',skyH:'#d3e3ea',fog:'#cfdde2',fogR:[260,830],amb:[.55,.55,.6],sun:[.75,.72,.62],mount:'#9c8a6a',
-  palms:46,bushes:40,pumps:3,derricks:0,ambulances:3,hospital:1,lot:1,music:{bpm:142,root:40},intro:"Welcome to swing shift at Kern Medical! Eight trucks, a hundred problems. Let's GO!"},
+  palms:46,bushes:40,pumps:3,derricks:0,ambulances:3,hospital:1,lot:1,music:{bpm:142,root:40},intro:"Welcome to swing shift at County Medical! Eight trucks, a hundred problems. Let's GO!"},
  {name:'Kern River Mud Bog',sub:'Sunset on the river bottom. Mud pits eat your speed, the rollers eat your spine.',seed:4.3,
   pts:[[-450,-300],[-100,-460],[250,-420],[470,-180],[380,150],[480,420],[200,500],[-50,300],[-250,450],[-480,300],[-380,50],[-520,-120]],
   jumps:[.22,.62,.9],hills:[.71],rollers:[[.32,.40]],mud:[[.10,.16],[.47,.53],[.77,.81]],crush:[.28,.86],
@@ -1046,7 +1046,7 @@ function cbRoute(x,z){let h=-1;if(z>=-CBS-CBW&&z<=-CBS){if(x>=-CBS&&x<=125)h=Mat
 function cbH(x,z){if(Math.abs(x)<=CBS&&Math.abs(z)<=CBS)return CBH;let h=Math.max(0,cbRoute(x,z),cbRoute(-x,-z));const r=Math.hypot(x,z);if(r>262)h+=Math.pow((r-262)/50,2)*30;return h}
 const CB_WP=[[[160,-55],[118,-55],[60,-55],[-55,-55],[-55,0],[-55,38],[-30,38]],[[-160,55],[-118,55],[-60,55],[55,55],[55,0],[55,-38],[30,-38]]];
 KAR.push({name:'Code Blue',h:CBH,top:(x,z)=>Math.abs(x)<CBS+.3&&Math.abs(z)<CBS+.3,fine:[132,70],wall:262,map:420,ramps:KAR[2].ramps});
-const KOTH6_T={name:'Code Blue',koth:6,sub:'The Kern Medical rooftop. Climb the parking-garage ramps to the helipad, and clear out when the medevac chopper comes in, because the rotor wash blows everybody off.',seed:6.1,amp:0,
+const KOTH6_T={name:'Code Blue',koth:6,sub:'The County Medical rooftop. Climb the parking-garage ramps to the helipad, and clear out when the medevac chopper comes in, because the rotor wash blows everybody off.',seed:6.1,amp:0,
  pts:[[-200,-200],[0,-215],[200,-200],[215,0],[200,200],[0,215],[-200,200],[-215,0]],jumps:[],hills:[],rollers:[],mud:[],water:[],crush:[],
  off:'#3e3f45',off2:'#36373c',dirt:'#56575c',dirt2:'#4a4b50',mudc:'#3d2c1c',skyT:'#1d2a55',skyH:'#e0875a',fog:'#5d4a63',fogR:[340,1100],amb:[.62,.58,.66],sun:[1,.72,.55],mount:'#3a3350',sunset:1,sunDir:[.55,.38,-.5],
  bushes:0,boulders:0,music:{bpm:152,root:39},intro:"Code Blue on the roof! Get up those ramps, grab the helipad, and when the chopper comes in, HOLD ON TO SOMETHING!"};
@@ -1073,10 +1073,10 @@ const DERBY=[
   dA:{shape:'circ',r:368},deco:'junk',bank:10,dBowl:[0,0,130,9],dHills:[[-230,-90,34,6],[210,170,30,5],[60,-250,28,5],[-120,230,32,6]],mudP:[[0,0,34],[-160,120,28],[150,-170,30],[200,140,24]],seed:6.6,
   off:'#6b5a44',off2:'#5c4c3a',dirt:'#6e5a46',dirt2:'#5e4c3b',mudc:'#2c2218',skyT:'#3a5a8a',skyH:'#e0a070',fog:'#c49470',fogR:[220,760],amb:[.55,.48,.48],sun:[.95,.72,.5],mount:'#6a5050',sunset:1,sunDir:[.6,.35,.4],
   music:{bpm:156,root:38},intro:"Oildale Scrapyard! Hide behind the junk stacks, smash the junkers, and send everybody else to the crusher!"},
- {name:'Kern Medical Parking Lot',sub:'The ER lot after hours: light poles, planter islands and rows of parked cars to crush. Tight lanes, hard hits.',
+ {name:'County Medical Parking Lot',sub:'The ER lot after hours: light poles, planter islands and rows of parked cars to crush. Tight lanes, hard hits.',
   dA:{shape:'rect',hx:420,hz:288},deco:'lot',bank:0,dHills:[[-300,-200,32,6],[310,190,28,5]],dKick:[[-150,-220,0],[150,220,Math.PI]],mudP:[],seed:2.2,
   off:'#3c3d42',off2:'#35363b',dirt:'#55565c',dirt2:'#4b4c52',mudc:'#2a2a2e',skyT:'#0c1028',skyH:'#2c3460',fog:'#22263c',fogR:[200,700],amb:[.42,.44,.52],sun:[.7,.72,.85],mount:'#1c1e2c',night:1,sunDir:[-.3,.7,.4],
-  music:{bpm:152,root:42},intro:"Kern Medical parking lot, after hours! Mind the light poles. Actually, don't. Hit everything!"},
+  music:{bpm:152,root:42},intro:"County Medical parking lot, after hours! Mind the light poles. Actually, don't. Hit everything!"},
  {name:'Lake Isabella Ice Bowl',sub:'The lake froze solid. A ring of snowbanks, ice-fishing shacks, and no grip at all. Slide into each other.',
   dA:{shape:'circ',r:384},deco:'ice',surf:4,bank:8,dHills:[[0,0,64,7]],mudP:[],seed:8.8,
   off:'#c4ced8',off2:'#b6c2ce',dirt:'#6f93b6',dirt2:'#5f86ad',mudc:'#4a5a6a',skyT:'#3f76b8',skyH:'#b9cfe2',fog:'#a9bfd2',fogR:[260,900],amb:[.34,.36,.42],sun:[.6,.62,.68],mount:'#8a98aa',snow:1,sunDir:[.4,.75,.3],
@@ -1133,8 +1133,8 @@ function derbyBuild(T,w,gb0){const A=T.dA,R=w.R,lift=M=>{const x=M[12],z=M[14];i
   for(const[x,z]of POLES){gb.cyl(M4.T(x,8,z),.4,16,6,[.55,.57,.6]);gb.box(M4.T(x,16.2,z+1.2),1,.4,3,[.3,.3,.32]);gb.box(M4.T(x,15.9,z+1.8),.8,.15,1.6,[3,2.9,2.3]);w.circles.push({x,z,r:.9});w.glows.push({x,y:16,z:z+1.8,s:4,c:[1,.95,.8]})}
   // rows of parked cars to crush
   for(const zr of ROWS)for(let x=-A.hx+18;x<=A.hx-18;x+=9)if(R()<.32&&!POLES.some(([px,pz])=>Math.hypot(px-x-4.5,pz-zr)<6))dc(x+4.5,zr+(R()<.5?-3:3),0,Math.PI/2+(R()-.5)*.1);
-  // Kern Medical across the street
-  {const x=0,z=A.hz+70,y=heightAt(x,z);gb.box(M4.T(x,y+18,z),120,36,40,[.86,.84,.78]);for(let r=0;r<4;r++)for(let c=0;c<14;c++)gb.box(M4.T(-52+c*8,y+6+r*8,z-20.2),4.5,4,.3,[1.3,1.25,.9]);w.signs.push({tex:signTex('KERN MEDICAL','#1f7a74'),M:M4.trs(x,y+40,z-20.4,0,0,0,40,7,1)},{tex:signTex('EMERGENCY','#c8281e'),M:M4.trs(-40,y+10,z-20.6,0,0,0,20,4,1)})}
+  // County Medical across the street
+  {const x=0,z=A.hz+70,y=heightAt(x,z);gb.box(M4.T(x,y+18,z),120,36,40,[.86,.84,.78]);for(let r=0;r<4;r++)for(let c=0;c<14;c++)gb.box(M4.T(-52+c*8,y+6+r*8,z-20.2),4.5,4,.3,[1.3,1.25,.9]);w.signs.push({tex:signTex('COUNTY MEDICAL','#1f7a74'),M:M4.trs(x,y+40,z-20.4,0,0,0,40,7,1)},{tex:signTex('EMERGENCY','#c8281e'),M:M4.trs(-40,y+10,z-20.6,0,0,0,20,4,1)})}
   lights([[-A.hx-10,-A.hz-10],[A.hx+10,-A.hz-10],[-A.hx-10,A.hz+10],[A.hx+10,A.hz+10],[0,-A.hz-10],[0,A.hz+10]]);}
  else if(T.deco==='ice'){
   ring((x,z,a)=>{gb.sph(M4.trs(x,.4,z,a,0,0,1.6,.6,1),3.2,6,[.94,.96,1])},5.5);
@@ -1342,7 +1342,7 @@ function buildWorld(T){
   gb.box(M4.trs(x,y+18,z),90,36,56,[.92,.9,.85],[.75,.75,.72]);gb.box(M4.trs(x,y+40,z+8),40,10,26,[.88,.86,.82]);
   for(let fl=0;fl<5;fl++)for(let c=0;c<11;c++){for(const sd of[-1,1]){gb.box(M4.trs(x-40+c*8,y+5+fl*6.4,z+28.1*sd),4.6,3.4,.3,T.night?[1.4,1.25,.8]:[.45,.62,.75])}}
   gb.box(M4.trs(x,y+3,z+28.6),14,6,.6,[.25,.55,.6]);gb.box(M4.trs(x-30,y+46.5,z+8),14,7,1,[.85,.1,.1]);
-  w.boxes.push({x,z,hx:46,hz:29});w.signs.push({tex:signTex('KERN MEDICAL','#1f7a74'),M:M4.trs(x,y+40,z+21.2,0,0,0,34,6,1)},{tex:signTex('ER','#c8281e'),M:M4.trs(x-30,y+46.5,z+8.7,0,0,0,10,5,1)});
+  w.boxes.push({x,z,hx:46,hz:29});w.signs.push({tex:signTex('COUNTY MEDICAL','#1f7a74'),M:M4.trs(x,y+40,z+21.2,0,0,0,34,6,1)},{tex:signTex('ER','#c8281e'),M:M4.trs(x-30,y+46.5,z+8.7,0,0,0,10,5,1)});
   if(T.lot)for(let r=0;r<3;r++)for(let c=0;c<6;c++){const cx=x-38+c*13,cz=z+44+r*9;if(free(cx,cz,4))w.cars.push(mkCar(cx,cz,Math.PI/2+(R()-.5)*.2))}}}
  // ambulances
  place(T.ambulances,8,(x,z,y)=>{const a=(R()*4|0)*Math.PI/2;gb.box(M4.trs(x,y+3,z,a),5,4.6,10,[.97,.97,.95]);gb.box(M4.trs(x,y+2.7,z,a,0,0),5.1,.8,10.1,[.85,.12,.1]);gb.box(M4.trs(x,y+5.5,z,a),3,.5,1,[1.6,.3,.3]);
@@ -1405,7 +1405,7 @@ function buildWorld(T){
    if(Math.abs(x)>545||Math.abs(z)>545)continue;let ok=true;for(const[cx,cz]of[[0,0],[bw/2,bd/2],[-bw/2,bd/2],[bw/2,-bd/2],[-bw/2,-bd/2]])if(distAt(x+cx,z+cz)<HW+16)ok=false;if(!ok||w.boxes.some(b=>Math.abs(b.x-x)<b.hx+bw/2+6&&Math.abs(b.z-z)<b.hz+bd/2+6))continue;
    const y=Math.min(hAt(x-bw/2,z-bd/2),hAt(x+bw/2,z+bd/2),hAt(x,z))-1,gc=.16+R()*.12,bc=[gc,gc,gc*1.12],wc=pickA(W2);gb.box(M4.T(x,y+bh/2,z),bw,bh,bd,bc,[.12,.12,.14]);
    for(let fy=5;fy<bh-2;fy+=4.2){if(R()<.12)continue;gb.box(M4.T(x,y+fy,z+bd/2+.06),bw-2,1.4,.1,wc);gb.box(M4.T(x,y+fy,z-bd/2-.06),bw-2,1.4,.1,wc);gb.box(M4.T(x+bw/2+.06,y+fy,z),.1,1.4,bd-2,wc);gb.box(M4.T(x-bw/2-.06,y+fy,z),.1,1.4,bd-2,wc)}
-   if(bh>70)w.glows.push({x,y:y+bh+1,z,s:4,c:[1,.15,.1]});if(R()<.25)w.signs.push({tex:signTex(pickA(['KMC SECURITY','DOWNTOWN','KERN COUNTY','CROSSTOWN','24 HR DINER']),'#141414',pickA(['#ff5a5a','#ffd23a','#6ad1ff'])),M:M4.trs(x,y+bh+3,z,0,0,0,Math.min(bw,22),3.2,1),two:1});
+   if(bh>70)w.glows.push({x,y:y+bh+1,z,s:4,c:[1,.15,.1]});if(R()<.25)w.signs.push({tex:signTex(pickA(['CMC SECURITY','DOWNTOWN','KERN COUNTY','CROSSTOWN','24 HR DINER']),'#141414',pickA(['#ff5a5a','#ffd23a','#6ad1ff'])),M:M4.trs(x,y+bh+3,z,0,0,0,Math.min(bw,22),3.2,1),two:1});
    w.boxes.push({x,z,hx:bw/2,hz:bd/2});n--}}
   place(T.traffic,4,(x,z,y)=>w.cars.push(mkCar(x,z,R()*TAU)),3,24);
  }
@@ -1469,7 +1469,7 @@ function buildWorld(T){
   // grandstands with crowds on all four sides
   for(let side=0;side<4;side++){const a=side*Math.PI/2,m0=M4.trs(Math.sin(a)*222,0,Math.cos(a)*222,a+Math.PI);
    for(let r=0;r<6;r++){gb.box(M4.mul(m0,M4.T(0,1.5+r*2,-r*2.6)),300,3+r*4,2.8,r%2?[.5,.5,.55]:[.58,.58,.63]);for(let c=0;c<70;c++)if(R()<.8){const pc=[[.85,.2,.15],[.15,.35,.8],[.95,.8,.2],[.9,.9,.9],[.1,.1,.1],[.2,.6,.3],[.9,.5,.7],[.9,.55,.15]][(R()*8)|0];gb.box(M4.mul(m0,M4.T(-145+c*4.2+R(),3.6+r*4,-r*2.6)),1,1.6,.8,pc);gb.box(M4.mul(m0,M4.T(-145+c*4.2+R(),4.7+r*4,-r*2.6)),.6,.6,.6,[[.85,.6,.45],[.55,.36,.22],[.35,.22,.14]][(R()*3)|0])}}
-   gb.box(M4.mul(m0,M4.T(0,27,-8)),304,.8,18,[.12,.45,.47]);w.signs.push({tex:signTex('KMC KING OF THE HILL','#141414','#e7b94a'),M:M4.mul(m0,M4.trs(0,30.5,1.6,0,0,0,60,7,1)),two:1})}
+   gb.box(M4.mul(m0,M4.T(0,27,-8)),304,.8,18,[.12,.45,.47]);w.signs.push({tex:signTex('CMC KING OF THE HILL','#141414','#e7b94a'),M:M4.mul(m0,M4.trs(0,30.5,1.6,0,0,0,60,7,1)),two:1})}
   // stadium light towers in the corners and mid-sides
   for(const[lx,lz]of[[-196,-196],[196,-196],[-196,196],[196,196],[0,-196],[0,196],[-196,0],[196,0]]){const y=0,a=Math.atan2(-lx,-lz),m0=M4.trs(lx,y,lz,a);gb.box(M4.mul(m0,M4.T(0,25,0)),1.2,50,1.2,[.45,.45,.48]);gb.box(M4.mul(m0,M4.T(0,50,0)),9,5,1.2,[.18,.18,.2]);for(let i=0;i<4;i++)for(let j=0;j<2;j++)gb.box(M4.mul(m0,M4.T(-3.3+i*2.2,49+j*2.2,.66)),1.7,1.7,.2,[3.2,3.1,2.7]);const g=M4.ap(m0,0,50,1.2);w.glows.push({x:g[0],y:g[1],z:g[2],s:18,c:[1,.95,.82]})}
   // ramp edge markers so you can see the lanes up the hill
@@ -1500,7 +1500,7 @@ function buildWorld(T){
   P.forEach((q,i)=>{seg(q,Tp[i],.9,RD);seg(Tp[i],AP,.6,RD);seg(Tp[i],Tp[(i+1)%4],.45,RD);gb.box(M4.T(Tp[i][0],Tp[i][1]+1,Tp[i][2]),2.4,2,2.4,[.2,.2,.22]);w.glows.push({x:Tp[i][0],y:Tp[i][1]+2.3,z:Tp[i][2],s:12,c:[1,.9,.75]});gb.box(M4.T(Tp[i][0],Tp[i][1]+2.2,Tp[i][2]),1.6,.6,1.6,[3,2.9,2.4]);w.circles.push({x:q[0],z:q[2],r:1.4})});
   gb.sph(M4.T(AP[0],AP[1],AP[2]),1.6,6,RD);seg(AP,[0,DKH+17,0],.12,[.6,.6,.62]);
   // video board on the hill facing the deck
-  {const bx=0,bz=-(DHZ+95),by=heightAt(bx,bz);gb.box(M4.T(bx-14,by+10,bz),1.2,20,1.2,[.25,.25,.27]);gb.box(M4.T(bx+14,by+10,bz),1.2,20,1.2,[.25,.25,.27]);gb.box(M4.T(bx,by+20,bz-.4),36,10,.6,[.08,.08,.09]);w.signs.push({tex:signTex('KMC KING OF THE HILL','#141414','#e7b94a'),M:M4.trs(bx,by+20,bz+.2,0,0,0,34,8.6,1),two:1});w.circles.push({x:bx-14,z:bz,r:1.5},{x:bx+14,z:bz,r:1.5})}
+  {const bx=0,bz=-(DHZ+95),by=heightAt(bx,bz);gb.box(M4.T(bx-14,by+10,bz),1.2,20,1.2,[.25,.25,.27]);gb.box(M4.T(bx+14,by+10,bz),1.2,20,1.2,[.25,.25,.27]);gb.box(M4.T(bx,by+20,bz-.4),36,10,.6,[.08,.08,.09]);w.signs.push({tex:signTex('CMC KING OF THE HILL','#141414','#e7b94a'),M:M4.trs(bx,by+20,bz+.2,0,0,0,34,8.6,1),two:1});w.circles.push({x:bx-14,z:bz,r:1.5},{x:bx+14,z:bz,r:1.5})}
   // foothill oaks
   {let n=70,tr=0;while(n>0&&tr++<3000){const x=(R()-.5)*620,z=(R()-.5)*620;if(distAt(x,z)<40||Math.max(Math.abs(x),Math.abs(z))>300)continue;const y=heightAt(x,z),s2=.8+R()*.6;gb.cyl(M4.trs(x,y+2*s2,z,0,(R()-.5)*.2,(R()-.5)*.2),.6*s2,4*s2,6,[.34,.25,.17]);for(let k=0;k<4;k++)gb.sph(M4.trs(x+(R()-.5)*4*s2,y+(5+R()*2)*s2,z+(R()-.5)*4*s2,R()*3,0,0,1.2,.75,1.1),(2.6+R()*1.4)*s2,4,[.24+R()*.05,.34+R()*.06,.16]);w.circles.push({x,z,r:1.3*s2});n--}}
   // crushable cars on the deck and down the hill
@@ -1521,7 +1521,7 @@ function buildWorld(T){
   gb.box(M4.T(36,CBH+2.5,-8),6,5,6,[.8,.78,.72]);w.boxes.push({x:36,z:-8,hx:3,hz:3});gb.cyl(M4.T(-38,CBH+9,8),.25,18,6,[.6,.6,.62]);w.glows.push({x:-38,y:CBH+18.5,z:8,s:4,c:[1,.15,.1]});w.circles.push({x:-38,z:8,r:.8});
   for(const sx of[-1,1])for(const sz of[-1,1]){w.glows.push({x:sx*(CBS-1),y:CBH+1,z:sz*(CBS-1),s:3,c:[1,.15,.1]})}
   for(let k=0;k<16;k++){const a=k/16*TAU;w.glows.push({x:Math.cos(a)*19,y:CBH+.4,z:Math.sin(a)*19,s:1.6,c:[1,.85,.3]})}
-  gb.box(M4.T(0,CBH+5,CBS-2),.6,10,.6,[.4,.4,.42]);gb.box(M4.T(-14,CBH+5,CBS-2),.6,10,.6,[.4,.4,.42]);gb.box(M4.T(14,CBH+5,CBS-2),.6,10,.6,[.4,.4,.42]);w.signs.push({tex:signTex('KERN MEDICAL','#f4f4f2','#1b4f9a'),M:M4.trs(0,CBH+8,CBS-2,0,0,0,30,5,1),two:1});
+  gb.box(M4.T(0,CBH+5,CBS-2),.6,10,.6,[.4,.4,.42]);gb.box(M4.T(-14,CBH+5,CBS-2),.6,10,.6,[.4,.4,.42]);gb.box(M4.T(14,CBH+5,CBS-2),.6,10,.6,[.4,.4,.42]);w.signs.push({tex:signTex('COUNTY MEDICAL','#f4f4f2','#1b4f9a'),M:M4.trs(0,CBH+8,CBS-2,0,0,0,30,5,1),two:1});
   w.boxes.push({x:0,z:CBS-2,hx:15,hz:.6});
   // parking lots with cars, ambulances, palms
   for(const sg of[1,-1]){for(let r2=0;r2<4;r2++)for(let c2=0;c2<9;c2++){const x=(78+c2*7)*sg,z=(80+r2*14)*sg;if(R()<.82){const c=mkCar(x,z,Math.PI/2*0+(r2%2?Math.PI:0)+(R()-.5)*.1);w.cars.push(c)}}
@@ -1576,7 +1576,7 @@ function buildWorld(T){
    const P0=M4.ap(m,-9,10.4,0),P1=M4.ap(m,9,10.4,0);gb.cyl(M4.mul(segM(P0,P1,1),M4.T(0,.5,0)),.12,1,6,[.6,.6,.6]);gb.box(M4.mul(m,M4.T(0,1,5)),20,.3,1.2,[.5,.5,.52])}
   // company yard: rows of white work trucks under a sign
   {const[yx,yz]=O.yard;for(let r2=0;r2<4;r2++)for(let c2=0;c2<7;c2++)w.cars.push(WT(yx-21+c2*7,yz-15+r2*9,Math.PI*(r2%2)+(R()-.5)*.08));
-   gb.box(M4.T(yx,4,yz-26),.6,8,.6,[.4,.4,.42]);gb.box(M4.T(yx+14,4,yz-26),.6,8,.6,[.4,.4,.42]);w.signs.push({tex:signTex('KMC OILFIELD SERVICES','#f2f2ee','#1b3d7a'),M:M4.trs(yx+7,7.5,yz-26,0,0,0,16,2.8,1),two:1});gb.box(M4.T(yx+7,7.5,yz-26.05),16.4,3.2,.2,[.2,.25,.35]);
+   gb.box(M4.T(yx,4,yz-26),.6,8,.6,[.4,.4,.42]);gb.box(M4.T(yx+14,4,yz-26),.6,8,.6,[.4,.4,.42]);w.signs.push({tex:signTex('CMC OILFIELD SERVICES','#f2f2ee','#1b3d7a'),M:M4.trs(yx+7,7.5,yz-26,0,0,0,16,2.8,1),two:1});gb.box(M4.T(yx+7,7.5,yz-26.05),16.4,3.2,.2,[.2,.25,.35]);
    gb.box(M4.T(yx-30,3,yz+20),10,6,14,[.78,.76,.7]);gb.box(M4.T(yx-30,6.3,yz+20),10.6,.4,14.6,[.4,.42,.45]);w.boxes.push({x:yx-30,z:yz+20,hx:5,hz:7})}
   // scattered work trucks on the lease roads
   {let n=12,tr=0;while(n>0&&tr++<400){const a=R()*TAU,r=60+R()*210,x=Math.cos(a)*r,z=Math.sin(a)*r;if(w.circles.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+5)||w.cars.some(c=>Math.hypot(c.x-x,c.z-z)<7))continue;w.cars.push(WT(x,z,R()*TAU));n--}}
@@ -1762,7 +1762,7 @@ function truckMesh(c){
   for(let k=0;k<4;k++)g.box(M4.T(-2.5,by+1.0+k*.6,-5.36),.5,.08,.08,CH);g.box(M4.T(.8,cy+.9,-5.32),3.2,1.0,.06,GL);
   roofBar(cy+1.98,2.3);
  }else if(st==='ambulance'){
-  // Kern Medical rig: pickup-style front cab with a tall white box on the back
+  // County Medical rig: pickup-style front cab with a tall white box on the back
   g.box(M4.T(0,by+.65,3.4),6.6,1.3,3.5,W8,[.96,.96,.94]);g.box(M4.T(0,by+.5,5.17),4.2,.9,.12,CH);for(let k=0;k<7;k++)g.box(M4.T(-1.65+k*.55,by+.5,5.22),.14,.75,.06,[.15,.15,.16]);
   for(const s2 of[-1,1])g.box(M4.T(2.55*s2,by+.55,5.18),1,.55,.14,HL);
   cab(W8,cy+1.58);
@@ -1905,7 +1905,7 @@ function truckMesh(c){
  else if(st==='tank'){q.fillStyle='rgba(0,0,0,.18)';for(let k=0;k<6;k++){q.beginPath();q.ellipse(40+k*90,30+(k%2)*30,46,18,0,0,TAU);q.fill()}}
  else if(st==='bbq'){q.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<5;k++){q.beginPath();q.moveTo(k*110,88);q.quadraticCurveTo(k*110+30,40,k*110+10,0);q.lineTo(k*110+40,0);q.quadraticCurveTo(k*110+60,40,k*110+50,88);q.fill()}}
  q.textAlign='center';q.textBaseline='middle';q.lineWidth=10;q.strokeStyle='#141414';q.strokeText(nm,256,48);q.fillStyle='#fff';q.fillText(nm,256,48);
- q.font='900 22px Fira Sans,sans-serif';q.fillStyle='#141414';q.fillText('KMC SECURITY · ANGELES PRODUCTIONS',256,113);
+ q.font='900 22px Fira Sans,sans-serif';q.fillStyle='#141414';q.fillText('CMC SECURITY · ANGELES PRODUCTIONS',256,113);
  const tag=mkCanvas(256,64),t=tag.getContext('2d');t.fillStyle='rgba(0,0,0,0)';t.fillStyle=c.truck;rr(t,4,8,248,48,14);t.fill();t.lineWidth=5;t.strokeStyle='#141414';t.stroke();
  let f2=34;t.font=`${f2}px Bungee,Impact,sans-serif`;while(t.measureText(c.name).width>220&&f2>14){f2-=2;t.font=`${f2}px Bungee,Impact,sans-serif`}t.textAlign='center';t.textBaseline='middle';t.lineWidth=6;t.strokeText(c.name,128,33);t.fillStyle='#fff';t.fillText(c.name,128,33);
  return TRUCKM[c.id]={m,drv,flag,side:texOf(cn),tag:texOf(tag),sp,hl,raw:g.a,prims:dmgTag(g.a,PRIM),dm:[m]}}
@@ -2318,7 +2318,7 @@ function truckHits(){
   
   {const cs=-vr;if(cs>DMG_HIT){const n=cs>DMG_BIG?2:1;if(ram){const v=ram===a?b:a;damageTruck(v,n,ram);if(cs>DMG_BIG+15&&!((ram.U||NOU).bump))damageTruck(ram,1,v)}else{damageTruck(a,n,b);damageTruck(b,n,a)}}}
   if(J>18){const cy=Math.max(a.y,b.y)+3.8;for(let k=0;k<Math.min(22,J/7|0);k++)parts.push({x:hit.cx,y:cy,z:hit.cz,vx:(Math.random()-.5)*30,vy:4+Math.random()*12,vz:(Math.random()-.5)*30,life:.45,max:.45,c:[1,.7,.25],s:.35,add:1,a:1});
-   if(a===player||b===player){sfx('clang',clamp(J/150,.25,1));shake(clamp(J/180,.12,.75));if(J>45&&Math.random()<.4){const o2=a===player?b:a;say(pickA([`Bumper to bumper with ${o2.c.name}!`,`${o2.c.name} just got moved out of the way!`,'Trading paint at Kern Medical! Somebody page ortho.',`${o2.c.name} bounced off like a rubber ball!`]))}}}}}
+   if(a===player||b===player){sfx('clang',clamp(J/150,.25,1));shake(clamp(J/180,.12,.75));if(J>45&&Math.random()<.4){const o2=a===player?b:a;say(pickA([`Bumper to bumper with ${o2.c.name}!`,`${o2.c.name} just got moved out of the way!`,'Trading paint at County Medical! Somebody page ortho.',`${o2.c.name} bounced off like a rubber ball!`]))}}}}}
 function lapDone(t){if(ATTRACT)return'';const lt=raceT-(t.lapT0||0);t.lapT0=raceT;(t.laps=t.laps||[]).push(lt);if(!cup||cup.koth)return'';const tid=cup.tracks[cup.i],k=tid+'-'+ccSel,B=store.get('kmcMtLap',{});let s2=`Lap ${t.laps.length}: ${fmt(lt)}`;
  if(!B[k]||lt<B[k]){if(B[k]){s2+='  NEW BEST LAP!';sfx('ding');if(Math.random()<.6)say(pickA(['New best lap! Somebody check the radar gun!','Fastest lap you have ever run here! Keep it up!']),'Crystal Ball')}B[k]=lt;store.set('kmcMtLap',B)}else s2+=`  (best ${fmt(B[k])})`;t.lastLapNote=s2;return s2}
 function gates(t){
