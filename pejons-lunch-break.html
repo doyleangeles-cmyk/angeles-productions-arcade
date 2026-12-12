@@ -58,6 +58,8 @@ h2{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
 .house-big.gold{background:#e7b94a;color:#1a1405}
 .house-note{color:#a9c2bd;font-weight:700;font-size:14px;max-width:44ch;margin:12px auto 0}
 #housePause{z-index:75;background:rgba(5,10,10,.62)}
+#houseTitleArcade{position:absolute;left:10px;bottom:10px;z-index:6;width:auto;min-height:40px;margin:0;padding:8px 14px;font-size:14px}
+#houseTitleArcade[hidden]{display:none}
 #houseChooser{z-index:90}
 .house-vol-label{font:800 15px Nunito,sans-serif;letter-spacing:.18em;color:#e7b94a;margin-top:16px}
 #houseVol{width:min(320px,84vw);height:46px;accent-color:#e7b94a;cursor:pointer;display:block;margin:4px auto}
@@ -544,6 +546,7 @@ var bSave=el('button','house-big gold','SAVE SCORE');bSave.type='button';var bSk
 initWrap.appendChild(initMsg);initWrap.appendChild(initInput);initWrap.appendChild(bSave);initWrap.appendChild(bSkip);
 var tblWrap=el('div');var bClose=el('button','house-big gold','CLOSE');bClose.type='button';
 svCard.appendChild(initWrap);svCard.appendChild(tblWrap);svCard.appendChild(bClose);sov.appendChild(svCard);
+var aTitle=el('a','house-big','🕹️ RETURN TO ARCADE');aTitle.href='https://angeles-productions-arcade.onrender.com';aTitle.id='houseTitleArcade';aTitle.hidden=true;screen.appendChild(aTitle);
 var scoresBtn=el('button',null,'🏆 Scores');scoresBtn.type='button';scoresBtn.id='houseScoresBtn';
 var muteBtn=document.getElementById('mute');if(muteBtn&&muteBtn.parentNode)muteBtn.parentNode.insertBefore(scoresBtn,muteBtn.nextSibling);
 /* ---------- state ---------- */
@@ -651,6 +654,8 @@ var pauseBtn=document.getElementById('pause');
 function syncPause(){var paused=pauseBtn&&pauseBtn.textContent.trim()==='Resume';pov.hidden=!paused;musicPaused=!!paused;if(paused)suspendMusic();else resumeMusic()}
 if(pauseBtn)new MutationObserver(syncPause).observe(pauseBtn,{childList:true,characterData:true,subtree:true});
 bResume.addEventListener('click',function(){houseBlip(700);if(pauseBtn)pauseBtn.click()});
+function syncTitleArcade(){var show=false;try{var h=window.__pigeonState&&window.__pigeonState();show=!!h&&h.state==='title'&&!h.cine&&pres.hidden&&chooser.hidden&&sov.hidden&&pov.hidden}catch(e){}aTitle.hidden=!show}
+setInterval(syncTitleArcade,250);syncTitleArcade();
 pbtn.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();houseBlip(520);if(pauseBtn)pauseBtn.click()});
 /* ---------- sound toggle also drives the music ---------- */
 if(muteBtn)new MutationObserver(function(){musicMuted=muteBtn.getAttribute('aria-pressed')==='true';if(!musicMuted&&vol===0){vol=prevVol>0?prevVol:1;applyVol(true)}else applyMusicGain()}).observe(muteBtn,{attributes:true,attributeFilter:['aria-pressed']});
