@@ -436,6 +436,7 @@ body.touch:not(.nopad) #cb{bottom:25cqh}
    <div class="seg" role="group" aria-label="Difficulty" id="ccSeg"></div>
    <button class="btn sm" id="bSettings" type="button">Settings</button>
    <button class="btn sm" id="bHelp" type="button" aria-expanded="false" aria-controls="helpP">How to drive</button>
+   <button class="btn sm" id="bArcadeTitle" type="button">Return to Arcade</button>
   </div>
   <div id="helpP" hidden>
    <h3>How to drive</h3>
@@ -3191,6 +3192,7 @@ function openTracks(){$('#trackSel h2').textContent='Pick a course';$('#trkCtx')
  $('#tgrid').onclick=e=>{const b=e.target.closest('.tcard');if(!b)return;cup=newCup([evR(+b.dataset.i)],{name:'Single race'});loadRace()};document.querySelector('.tcard').focus()}
 function togglePause(){if(state==='menu'||!W||ATTRACT)return;paused=!paused;document.body.classList.toggle('pz',paused);for(const k in touch)if(k!=='lastGas'&&k!=='nitroQ')touch[k]=0;document.querySelectorAll('.pb.down').forEach(b=>b.classList.remove('down'));$('#knob').style.transform='';if(paused){show('pause');$('#bRestart').hidden=!!NET.match;if(AC)engG.gain.value=0;$('#pInfo').textContent=cup&&cup.ev.length>1?`${cup.meta.name}, round ${cup.i+1} of ${cup.ev.length}: ${W.T.derby?DERBY[DA].name:W.T.koth?KAR[KA].name:W.T.name}`:W.T.derby?'Demolition Derby: '+DERBY[DA].name:W.T.koth?'King of the Hill: '+KAR[KA].name:cup&&cup.ev.length>1?`${cup.meta.name}, round ${cup.i+1} of ${cup.ev.length}`:W.T.name;pzCamLabels();$('#bResume').focus()}else{show(null);last=performance.now()}}
 $('#pauseB').onclick=togglePause;$('#padPause').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();togglePause()});$('#bResume').onclick=togglePause;$('#bRestart').onclick=()=>{paused=false;loadRace()};$('#bQuit2').onclick=()=>{if(NET.match&&player){player.out=true;player.outT=raceT;netGameSend({k:'s',d:netSnap(player)});NET.match=false}toTitle()};
+$('#bArcadeTitle').onclick=()=>{location.href='https://angeles-productions-arcade.onrender.com/'};
 $('#bArcade').onclick=()=>{if(NET.match&&player){player.out=true;player.outT=raceT;try{netGameSend({k:'s',d:netSnap(player)})}catch(e){}NET.match=false}location.href='https://angeles-productions-arcade.onrender.com/'};
 function pzCamLabels(){const h=$('#pCamHOut'),z=$('#pCamZOut');if(h)h.textContent=(camLift>0?'+':'')+camLift+' ft';if(z)z.textContent=camZoom===0?'Normal':'+'+camZoom+' ft back'}
 function pzCamRefresh(){pzCamLabels();if(paused&&W){try{camSnap();resize();render()}catch(e){}}}
