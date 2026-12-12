@@ -658,7 +658,11 @@ const CREW=[
 {id:'rohollieo',style:'bronco',name:'The Great RoHollieo',skin:'#d9a77f',hc:'#2a1c14',hair:'short',glasses:'thin',mean:1,buff:1,w:1.12,truck:'#00695c',spd:1,pow:1.22,size:.9,quote:"I don't do second warnings.",lines:['Short? Say it again. Slower.','Glasses stay on. So do the handcuffs.']},
 {id:'missile',style:'muscle',name:'Missile',skin:'#6b4430',hc:'#120c0a',hair:'braids',smile:1,lashes:1,w:.98,truck:'#8e2455',spd:1.05,pow:.95,size:.92,quote:"Baby, let's talk about it before anybody gets hurt.",lines:["I'm nice. Don't mistake that for soft.","Everybody gets a chance. You just used yours."]},
 {id:'gunnery',style:'pickup',name:'Gunnery',skin:'#b57a52',hc:'#1a1210',hair:'ponytail',smirk:1,lashes:1,w:1,truck:'#c0c4cc',spd:1.08,pow:1.1,size:.95,quote:'Oh hell no.',lines:['Try me. I dare you.',"Raiders win, I'm happy. Raiders lose, stay out my way."]},
-{id:'vulpes',style:'cruiser',name:'Vulpes',skin:'#b07a4f',hc:'#0e0b0a',hair:'short',beard:'mustache',tuft:1,smirk:1,w:.88,truck:'#8f2d0e',spd:1.1,pow:1.05,size:1.14,quote:"I'm not mad. I'm... okay I'm a little mad. Who wants tacos?",lines:['Everybody on post! ...Wait, did anyone see my keys?','I run a tight ship. A loving, tight ship.']}
+{id:'vulpes',style:'cruiser',name:'Vulpes',skin:'#b07a4f',hc:'#0e0b0a',hair:'short',beard:'mustache',tuft:1,smirk:1,w:.88,truck:'#8f2d0e',spd:1.1,pow:1.05,size:1.14,quote:"I'm not mad. I'm... okay I'm a little mad. Who wants tacos?",lines:['Everybody on post! ...Wait, did anyone see my keys?','I run a tight ship. A loving, tight ship.']},
+{id:'prince',style:'muscle',name:'Prince',skin:'#9a6440',hc:'#0e0b0a',hair:'curly',beard:'mustache',smirk:1,w:.84,truck:'#3d2c4e',spd:1.12,pow:1,size:1.1,quote:"I don't run. I glide.",lines:['Everybody gets a front-row seat.','Security? Darling, I AM the show.']},
+{id:'chicken',style:'bug',name:'Chicken',skin:'#c08a5e',hc:'#2a1c14',hair:'spiky',surprised:1,w:.95,truck:'#9bc53d',spd:1.15,pow:.95,size:.84,quote:'Who you calling chicken? ...Okay, fair.',lines:['Did anybody else hear that?',"I'm not scared. My hair is."]},
+{id:'slater',style:'bronco',name:'Slater',skin:'#e1a882',hc:'#0e0b0a',hair:'long',beard:'short',buff:1,w:1.3,truck:'#274156',spd:.85,pow:1.18,size:1.16,quote:"Hair's down. Gloves are on.",lines:['Gurty and me? Different beard. Same results.',"I'll wipe the slate clean. With you."]},
+{id:'gorgie',style:'ram',name:'Gorgie',skin:'#c08a5e',hc:'#1a1210',hair:'short',grin:1,rosy:1,w:1.12,truck:'#5f9e46',spd:.9,pow:1.12,size:1.27,quote:'Hey buddy! You doing okay? ...Sorry about this.',lines:['I brought snacks for everybody. Even the raccoons.',"I'm not mad, I'm just tall."]}
 ];
 for(const c of CREW){c.top=1+(c.spd-1)*.2+(c.size-1)*.1;c.acc=1+(c.spd-1)*.55-(c.size-1)*.8+(c.pow-1)*.35;c.hand=1+(1-c.size)*1+(c.spd-1)*.3;c.wt=c.size*(1+(c.pow-1)*.5)}
 const STATN=['top','acc','hand','wt'].map(k=>{const v=CREW.map(c=>c[k]);return{k,min:Math.min(...v),max:Math.max(...v)}});
@@ -681,6 +685,7 @@ function head(g,c,hx,hy,R){
  else if(hair==='curtain'){g.beginPath();g.arc(hx,hy-2,R+.8,Math.PI,0);g.fill();for(const s of[-1,1]){g.beginPath();g.moveTo(hx+s*.6,hy-R);g.quadraticCurveTo(hx+s*R*1.1,hy-8,hx+s*(R+.5),hy+3);g.lineTo(hx+s*(R-3),hy-3);g.quadraticCurveTo(hx+s*4,hy-5,hx+s*.6,hy-R+3);g.fill()}}
  else if(hair==='long'){g.beginPath();g.arc(hx,hy-2,R+1,Math.PI,0);g.fill();for(const s2 of[-1,1]){g.beginPath();g.moveTo(hx+s2*2,hy-R-.5);g.quadraticCurveTo(hx+s2*(R+2),hy-6,hx+s2*(R+2),hy+8);g.lineTo(hx+s2*(R-1),hy+8);g.quadraticCurveTo(hx+s2*(R-1.5),hy-4,hx+s2*2,hy-R+2);g.fill()}}
  else if(hair==='short'){g.beginPath();g.arc(hx,hy-2.5,R+.4,Math.PI,0);g.fill();g.fillRect(hx-R,hy-4,2*R,1.5)}
+ else if(hair==='spiky'){g.beginPath();g.arc(hx,hy-2,R-.3,Math.PI,0);g.fill();for(let i=-2;i<=2;i++){const sx=hx+i*(R*.4),st=hy-R-7+Math.abs(i)*1.8;g.beginPath();g.moveTo(sx-R*.27,hy-R+2.5);g.lineTo(sx,st);g.lineTo(sx+R*.27,hy-R+2.5);g.fill()}}
  else if(hair==='bald'){g.fillStyle='rgba(255,255,255,.32)';ell(g,hx-3,hy-7,3.6,1.8)}
  else if(hair==='fringe'){g.fillStyle=hc;ell(g,hx-R+.6,hy-1,2.4,4.6);ell(g,hx+R-.6,hy-1,2.4,4.6);g.fillStyle='rgba(255,255,255,.32)';ell(g,hx-3,hy-7,3.6,1.8)}
  else if(hair==='pompadour'){g.beginPath();g.arc(hx,hy-3,R+1.2,Math.PI,0);g.fill();ell(g,hx+1,hy-R-2.6,R*.8,4.4);g.beginPath();g.arc(hx,hy-2,R+.4,Math.PI,0);g.fill()}
@@ -696,8 +701,9 @@ function head(g,c,hx,hy,R){
   if(bd==='square'){g.moveTo(hx-R,hy+1);g.lineTo(hx-R+1,hy+9);g.lineTo(hx-4,hy+14);g.lineTo(hx+4,hy+14);g.lineTo(hx+R-1,hy+9);g.lineTo(hx+R,hy+1);g.lineTo(hx,hy+5)}
   else g.ellipse(hx,hy+5,R,bd==='big'?10:7,0,0,Math.PI);g.fill();if(bd==='gray'){g.fillStyle='rgba(240,236,228,.75)';ell(g,hx,hy+10,3.5,2)}}
  if(bd==='stubble'){g.fillStyle='rgba(30,20,10,.3)';g.beginPath();g.ellipse(hx,hy+4,R-1,6,0,0,Math.PI);g.fill()}
+ if(bd==='short'){g.fillStyle=hc;g.beginPath();g.ellipse(hx,hy+4,R-2,3.8,0,0,Math.PI);g.fill()}
  if(bd==='chin'){g.strokeStyle=hc;g.lineWidth=2.2;g.beginPath();g.arc(hx,hy+.5,R-.6,.25,Math.PI-.25);g.stroke();g.fillStyle=hc;ell(g,hx,hy+R+.3,2.6,1.6)}
- if(bd&&bd!=='stubble'&&bd!=='chin'){g.fillStyle=bd==='gray'?'#6f6050':hc;rr(g,hx-4.5,hy+3.5,9,2.2,1);g.fill()}
+ if(bd&&bd!=='stubble'&&bd!=='chin'&&!c.curlStache){g.fillStyle=bd==='gray'?'#6f6050':hc;rr(g,hx-4.5,hy+3.5,9,2.2,1);g.fill()}
  g.fillStyle='#161616';circ(g,hx-3.8,hy-1,1.3);circ(g,hx+3.8,hy-1,1.3);
  if(c.rosy){g.fillStyle='rgba(240,110,110,.45)';circ(g,hx-6.2,hy+3,2.6);circ(g,hx+6.2,hy+3,2.6)}
  if(c.lashes){g.strokeStyle='#161616';g.lineWidth=.9;for(const s of[-1,1]){g.beginPath();g.moveTo(hx+s*5,hy-2.4);g.lineTo(hx+s*6.8,hy-3.6);g.moveTo(hx+s*5.3,hy-.7);g.lineTo(hx+s*7.1,hy-1.1);g.stroke()}}
@@ -712,7 +718,7 @@ function head(g,c,hx,hy,R){
  else if(!bd||bd==='stubble'||bd==='chin'){g.fillStyle='#3d1f12';g.fillRect(hx-2.5,hy+5.5,5,1)}
  if(c.surprised){g.fillStyle='#4a1408';ell(g,hx,hy+8.2,2.6,3.4);g.fillStyle='#8a3b2a';ell(g,hx,hy+9.4,1.5,1.5)}
  if(c.goatee){g.fillStyle=hc;g.beginPath();g.moveTo(hx-2.3,hy+7.2);g.lineTo(hx+2.3,hy+7.2);g.lineTo(hx,hy+12.4);g.fill()}
- if(c.curlStache){g.fillStyle=hc;for(const s of[-1,1]){circ(g,hx+s*5.5,hy+3.6,1.7);circ(g,hx+s*6.7,hy+2,1.2)}}
+ if(c.curlStache){g.strokeStyle=hc;g.fillStyle=hc;g.lineWidth=1.5;g.lineCap='round';ell(g,hx,hy+3.1,2.8,1.1);for(const s of[-1,1]){g.beginPath();g.moveTo(hx+s*1.2,hy+3.1);g.quadraticCurveTo(hx+s*4.2,hy+4.6,hx+s*6.1,hy+2.8);g.quadraticCurveTo(hx+s*7.4,hy+1.7,hx+s*6.7,hy+.3);g.stroke();circ(g,hx+s*6.7,hy+.3,1)}}
  if(c.tuft){g.fillStyle=hc;ell(g,hx,hy+8.8,2,2.6)}
  if(c.glasses){g.strokeStyle='#0d0d0d';g.lineWidth=c.glasses==='thick'?1.6:1;g.strokeRect(hx-7.5,hy-3.5,6,4);g.strokeRect(hx+1.5,hy-3.5,6,4);if(c.glasses==='red'){g.fillStyle='#c0262b';g.fillRect(hx-9,hy-3,1.6,1.6);g.fillRect(hx+7.4,hy-3,1.6,1.6)}}
  if(c.shades){g.fillStyle='#0a0a0c';rr(g,hx-8.5,hy-3.8,17,4.8,2);g.fill()}
@@ -1885,9 +1891,11 @@ function truckMesh(c){
  if(c.hair==='braids')for(const s of[-1,1])for(let k=0;k<3;k++)g2.sph(M4.T(.4*s,hy-.12-k*.3,.06),.14,4,hc);
  if(c.hair==='ponytail'){g2.box(M4.T(.2,hy-.32,-.3),.2,.85,.2,hc);g2.sph(M4.T(.2,hy+.3,-.28),.13,4,[.75,.77,.8])}
  if(c.hair==='pompadour')g2.sph(M4.trs(.05,hy+.4,.26,0,0,0,1,.62,1),.34,5,hc);
+ if(c.hair==='spiky')for(let k=-2;k<=2;k++)g2.cone(M4.T(k*.16,hy+.52,.08),.09,.44-Math.abs(k)*.05,4,hc);
  if(c.cat){const BK=[.09,.09,.1],WT=[.95,.95,.93];g2.sph(M4.T(tw*.55+.3,5.66,.26),.2,5,BK);g2.box(M4.T(tw*.55+.3,5.56,.36),.22,.16,.08,WT);g2.sph(M4.T(tw*.55+.3,5.9,.28),.15,5,BK);for(const s of[-1,1])g2.cone(M4.T(tw*.55+.3+s*.09,6.06,.28),.05,.13,4,BK)}
  if(c.coffee){g2.box(M4.T(-tw*.55-.12,4.92,.6),.16,.3,.16,[.95,.94,.9]);g2.box(M4.T(-tw*.55-.12,5.09,.6),.19,.06,.19,[.54,.35,.17])}
  if(c.beard==='chin')g2.sph(M4.trs(0,hy-.3,.2,0,0,0,1.02,.42,.78),.38,5,hc);
+ else if(c.beard==='short')g2.sph(M4.trs(0,hy-.2,.24,0,0,0,.98,.48,.72),.37,5,hc);
  else if(c.beard&&c.beard!=='stubble'&&c.beard!=='mustache')g2.sph(M4.trs(0,hy-.28,.25,0,0,0,1,.75,.8),.38,5,c.beard==='gray'?col('#7d6c5c'):hc);
  if(c.chef){const WH=[.96,.95,.92];g2.cyl(M4.T(0,hy+.55,.12),.37,.5,8,WH);g2.sph(M4.trs(0,hy+.86,.12,0,0,0,1.2,.62,1.2),.4,6,WH)}
  if(c.shades||c.glasses)g2.box(M4.T(0,hy+.02,.53),.62,.12,.06,[.05,.05,.06]);
