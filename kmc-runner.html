@@ -128,7 +128,8 @@ html[data-layout="phone"] .ov{border-radius:0}
  <div class="stage"><canvas id="c" width="960" height="540"></canvas>
   <div class="ov" id="startOv"><div class="box"><h2>Runner in the ER!</h2>
    <p>A patient just bolted from Bay 6 in nothing but a gown that's wide open in the back. Chase him through Kern County Medical without eating a gurney.</p>
-   <p><b>Pick your guard:</b></p><div class="picks" id="picks"></div></div></div>
+   <p><b>Pick your guard:</b></p><div class="picks" id="picks"></div>
+   <div style="margin-top:10px"><button type="button" id="hsArcadeStart">RETURN TO ARCADE</button></div></div></div>
   <div class="ov" id="endOv" hidden><div class="box"><h2 id="endTitle"></h2><p id="endWhy"></p><p class="big" id="endScore"></p><p id="endStats"></p>
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="again" type="button">Run it back</button><button id="change" type="button">Switch guard</button></div></div></div>
  </div>
@@ -225,6 +226,10 @@ function setPaused(p){
 pauseBtn.addEventListener('click',function(){setPaused(true)});
 $('#hsResume').addEventListener('click',function(){setPaused(false)});
 $('#hsArcade').addEventListener('click',function(){
+ persistScores();
+ window.location.href='https://angeles-productions-arcade.onrender.com';
+});
+$('#hsArcadeStart').addEventListener('click',function(){
  persistScores();
  window.location.href='https://angeles-productions-arcade.onrender.com';
 });
