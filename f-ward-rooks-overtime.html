@@ -94,7 +94,7 @@ body.phone #wrap{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none
 <p class="k" id="bestline"></p>
 <p class="k" id="playerline">PLAYER: —</p>
 <p class="k" id="devline"></p>
-<p><button class="alt" id="swPlayer" type="button">Switch player</button><button class="alt" id="chgDev" type="button">Phone / Computer</button><button class="alt" id="viewScores" type="button">Top shifts</button></p>
+<p><button class="alt" id="swPlayer" type="button">Switch player</button><button class="alt" id="chgDev" type="button">Phone / Computer</button><button class="alt" id="viewScores" type="button">Top shifts</button><button class="alt" id="toArcadeTitle" type="button">Return to Arcade</button></p>
 </div></div>
 <div id="tc" hidden><div id="joyBase"><div id="joyKnob"></div></div><button class="tcbtn" id="btnRun" type="button">RUN</button><button class="tcbtn" id="btnPause" type="button">| |</button><div id="tcLook">DRAG RIGHT SIDE TO LOOK</div></div>
 <div id="aimHint" hidden>CLICK TO AIM</div>
@@ -549,6 +549,7 @@ $('devComp').addEventListener('click',()=>setDevice('computer'));
 $('viewScores').addEventListener('click',()=>{$('scoreTitle').textContent=PLAYER?PLAYER+"'s deepest rooms":'Deepest rooms';$('scoreTable').innerHTML=scoresHTML();scoreOv.hidden=false});
 $('scoreBack').addEventListener('click',()=>{scoreOv.hidden=true});
 document.getElementById('go').onclick=clockIn;
+document.getElementById('toArcadeTitle').onclick=()=>{location.href='index.html'};
 let presentsDone=false;
 function endPresents(){if(presentsDone)return;presentsDone=true;presents.hidden=true;ov.hidden=false}
 presents.addEventListener('click',endPresents);
