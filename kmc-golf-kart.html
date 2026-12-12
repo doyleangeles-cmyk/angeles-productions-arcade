@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CMC Golf Kart</title>
+<title>KCM Golf Kart</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bungee&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: Angeles Productions arcade cabinet, loud and crude, Crystal Ball on the mic
-   IDEA: a golf-cart grand prix around County Medical, the crew in black uniforms behind the wheel
+   IDEA: a golf-cart grand prix around Kern County Medical, the crew in black uniforms behind the wheel
    PICTURE: the pseudo-3D race itself, full bleed; the title screen runs a live race behind the logo
    COLOUR and TYPE: security black, badge gold #e7b94a, hospital teal #1f7a74; Bungee for display, Archivo Black + Nunito (house style)
    LAYOUT: one 16:9 stage; menus, select, HUD and results all live inside it as glass panels over the race */
@@ -257,7 +257,7 @@ body.touch #spd{right:auto;left:50%;transform:translateX(-50%);bottom:2cqh}
 </style></head><body>
 <div id="rot">Turn your phone sideways for the full screen.</div>
 <div id="stage">
- <canvas id="game" width="480" height="270" aria-label="CMC Golf Kart race view"></canvas>
+ <canvas id="game" width="480" height="270" aria-label="KCM Golf Kart race view"></canvas>
  <div id="speedfx"></div>
  <div id="vig"></div>
  <div id="flashv"></div>
@@ -288,7 +288,7 @@ body.touch #spd{right:auto;left:50%;transform:translateX(-50%);bottom:2cqh}
    <div class="row"><div class="seg" role="group" aria-label="Speed class" id="ccSeg"></div><button class="chip" id="bScores" type="button">Scores</button><button class="chip" id="bSound" type="button">Sound: on</button></div>
   </div>
   <div class="logo">
-   <div class="kmc">CMC</div>
+   <div class="kmc">KCM</div>
    <h1><span>GOLF</span><span>KART</span></h1>
    <div class="rib">THE SWING SHIFT GRAND PRIX</div>
   </div>
@@ -505,7 +505,7 @@ function drawRacer(g,c,front){
   g.fillStyle=K;rr(g,16,60,64,22,6);g.fill();g.fillStyle=lt;rr(g,20,61,56,3,1.5);g.fill();
   g.fillStyle=dk;rr(g,14,79,68,6,3);g.fill();
   g.fillStyle='#ff3b3b';circ(g,24,70,2.8);circ(g,72,70,2.8);
-  g.fillStyle='#e7b94a';g.font='900 7px Archivo Black,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('CMC',48,70.5);
+  g.fillStyle='#e7b94a';g.font='900 7px Archivo Black,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('KCM',48,70.5);
   rearGear(g,K,false,c);
  }
  if(c.coffee&&front){g.fillStyle='#f4f1ea';rr(g,55,45,7.5,10,1.5);g.fill();g.fillStyle='#b5762e';g.fillRect(55,49.5,7.5,3);g.fillStyle='#d8d2c4';rr(g,54.4,43.6,8.7,2.2,1);g.fill()}
@@ -516,7 +516,7 @@ function rearGear(g,K,front,c){const t=c.gear||['seat','tools','cones'][CREW.ind
  if(t==='seat'){if(front){g.fillStyle='#d9cfb8';rr(g,22,37,52,6,3);g.fill();g.strokeStyle='#c9ced4';g.lineWidth=1.6;g.beginPath();g.moveTo(22,35.5);g.lineTo(74,35.5);g.stroke()}
   else{g.strokeStyle='#c9ced4';g.lineWidth=1.8;g.beginPath();g.moveTo(21,62);g.lineTo(21,46);g.lineTo(75,46);g.lineTo(75,62);g.stroke();g.fillStyle='#e2d8c2';rr(g,24,49,48,9,3);g.fill();g.fillStyle='#d9cfb8';g.fillRect(26,53,44,1.2);g.fillStyle='#efe7d4';rr(g,22,57,52,7,3);g.fill();g.fillStyle='#2a2a2e';rr(g,20,64,56,3,1.5);g.fill()}}
  else if(t==='tools'){if(front){g.fillStyle='#c8281e';rr(g,58,33,18,9,1.5);g.fill();g.fillStyle='#8e1a14';g.fillRect(58,36,18,1.4)}
-  else{g.fillStyle='#c8281e';rr(g,28,47,40,15,2);g.fill();g.fillStyle='#8e1a14';g.fillRect(28,52,40,2);g.fillStyle='#e9e9e6';g.fillRect(31,55.5,6,2.4);g.fillRect(59,55.5,6,2.4);g.strokeStyle='#c9ced4';g.lineWidth=1.6;g.beginPath();g.moveTo(41,47);g.lineTo(41,44);g.lineTo(55,44);g.lineTo(55,47);g.stroke();g.fillStyle='#fff';g.font='900 4px Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('CMC TOOLS',48,59.5)}}
+  else{g.fillStyle='#c8281e';rr(g,28,47,40,15,2);g.fill();g.fillStyle='#8e1a14';g.fillRect(28,52,40,2);g.fillStyle='#e9e9e6';g.fillRect(31,55.5,6,2.4);g.fillRect(59,55.5,6,2.4);g.strokeStyle='#c9ced4';g.lineWidth=1.6;g.beginPath();g.moveTo(41,47);g.lineTo(41,44);g.lineTo(55,44);g.lineTo(55,47);g.stroke();g.fillStyle='#fff';g.font='900 4px Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('KCM TOOLS',48,59.5)}}
  else{const cone=(x,y,h)=>{g.fillStyle='#ff6a1a';g.beginPath();g.moveTo(x,y-h);g.lineTo(x+h*.38,y);g.lineTo(x-h*.38,y);g.fill();g.fillStyle='#fff';g.fillRect(x-h*.2,y-h*.55,h*.4,h*.13)};
   if(front){cone(25,42,13);cone(71,42,13)}
   else{cone(36,50,15);cone(48,48,17);cone(60,50,15);g.fillStyle='#dfe2e0';rr(g,24,49,48,14,2);g.fill();g.fillStyle='#b9bdbb';g.fillRect(24,49,48,2);g.fillStyle='#f2c230';g.fillRect(24,58,48,2);g.fillStyle='#141414';for(let x=26;x<72;x+=6)g.fillRect(x,58,3,2)}}}
@@ -654,7 +654,7 @@ function buildWorldSprites(){
  SC.bush=mk(30,18,g=>{g.fillStyle='#2f6e36';for(const[x,y,r]of[[8,12,7],[15,9,8],[22,12,7],[15,14,6]])circ(g,x,y,r);g.fillStyle='#f27ab4';for(let i=0;i<10;i++)circ(g,4+i*2.3,6+(i*7)%9,1.3)});
  SC.cone=mk(8,11,g=>{g.fillStyle='#ff6a1a';g.beginPath();g.moveTo(4,0);g.lineTo(7,9.5);g.lineTo(1,9.5);g.fill();g.fillStyle='#fff';g.fillRect(2.5,4.5,3,1.6);g.fillStyle='#222';g.fillRect(0,9.5,8,1.5)});
  SC.ambulance=mk(56,34,g=>{g.fillStyle='#f4f4f2';rr(g,1,4,40,24,2);g.fill();g.fillStyle='#e9e9e6';rr(g,40,10,15,18,3);g.fill();g.fillStyle='#6fb6e8';g.fillRect(46,12,8,7);
-  g.fillStyle='#d8262b';g.fillRect(1,17,54,3);g.fillStyle='#d8262b';g.font='900 8px Archivo Black,sans-serif';g.textAlign='center';g.fillText('CMC',20,14);
+  g.fillStyle='#d8262b';g.fillRect(1,17,54,3);g.fillStyle='#d8262b';g.font='900 8px Archivo Black,sans-serif';g.textAlign='center';g.fillText('KCM',20,14);
   g.fillStyle='#d8262b';g.fillRect(16,0,6,4);g.fillStyle='#2f6fd6';g.fillRect(22,0,6,4);
   g.fillStyle='#111';circ(g,11,28,4.5);circ(g,46,28,4.5);g.fillStyle='#888';circ(g,11,28,2);circ(g,46,28,2)});
  SC.ersign=mk(36,50,g=>{g.fillStyle='#555';g.fillRect(6,20,3,30);g.fillRect(27,20,3,30);g.fillStyle='#c8281e';rr(g,0,0,36,24,3);g.fill();g.strokeStyle='#fff';g.lineWidth=1.2;rr(g,1.5,1.5,33,21,2);g.stroke();g.fillStyle='#fff';g.font='14px Archivo Black,sans-serif';g.textAlign='center';g.fillText('ER',18,16);g.font='900 4px Nunito,sans-serif';g.fillText('EMERGENCY',18,21)});
@@ -662,7 +662,7 @@ function buildWorldSprites(){
  SC.gurney=mk(34,18,g=>{g.strokeStyle='#9aa3ad';g.lineWidth=1.5;g.beginPath();g.moveTo(5,9);g.lineTo(5,15);g.moveTo(29,9);g.lineTo(29,15);g.moveTo(3,9);g.lineTo(31,9);g.stroke();g.fillStyle='#f3f6f5';rr(g,2,4,30,5,2);g.fill();g.fillStyle='#8fb8de';rr(g,3,2,8,4,2);g.fill();g.fillStyle='#222';circ(g,5,16,1.8);circ(g,29,16,1.8)});
  SC.ivpole=mk(12,46,g=>{g.strokeStyle='#b8c0c8';g.lineWidth=1.4;g.beginPath();g.moveTo(6,4);g.lineTo(6,44);g.moveTo(1,44);g.lineTo(11,44);g.moveTo(2,4);g.lineTo(10,4);g.stroke();g.fillStyle='rgba(190,230,255,.85)';rr(g,6.5,5,5,9,2);g.fill();g.strokeStyle='#8fb8de';g.lineWidth=.6;g.beginPath();g.moveTo(9,14);g.quadraticCurveTo(10,26,4,30);g.stroke()});
  SC.lamp=mk(26,84,g=>{const gr=g.createRadialGradient(17,10,1,17,10,13);gr.addColorStop(0,'rgba(255,235,150,.9)');gr.addColorStop(1,'rgba(255,235,150,0)');g.fillStyle=gr;circ(g,17,10,13);g.strokeStyle='#2a2e35';g.lineWidth=2.4;g.beginPath();g.moveTo(8,84);g.lineTo(8,8);g.lineTo(16,8);g.stroke();g.fillStyle='#fff3c4';rr(g,13,8,8,3,1);g.fill()});
- SC.kmsign=mk(100,46,g=>{g.fillStyle='#3a3f44';g.fillRect(14,26,4,20);g.fillRect(82,26,4,20);g.fillStyle='#1f7a74';rr(g,0,0,100,30,4);g.fill();g.fillStyle='#e7b94a';g.fillRect(4,22,92,2);g.fillStyle='#fff';g.font='12px Archivo Black,sans-serif';g.textAlign='center';g.fillText('COUNTY MEDICAL',50,17)});
+ SC.kmsign=mk(100,46,g=>{g.fillStyle='#3a3f44';g.fillRect(14,26,4,20);g.fillRect(82,26,4,20);g.fillStyle='#1f7a74';rr(g,0,0,100,30,4);g.fill();g.fillStyle='#e7b94a';g.fillRect(4,22,92,2);g.fillStyle='#fff';g.font='12px Archivo Black,sans-serif';g.textAlign='center';g.fillText('KERN COUNTY MEDICAL',50,17)});
  SC.post=mk(5,58,g=>{g.fillStyle='#141414';g.fillRect(0,0,5,58);g.fillStyle='#e7b94a';for(let y=4;y<58;y+=10)g.fillRect(0,y,5,4)});
  SC.banner=mk(RW+26,24,(g,w)=>{g.fillStyle='#141414';g.fillRect(0,0,w,24);g.fillStyle='#e7b94a';g.fillRect(0,0,w,2);g.fillRect(0,22,w,2);for(let x=0;x<w;x+=6){g.fillStyle=(x/6)%2?'#fff':'#111';g.fillRect(x,18,6,3)}g.fillStyle='#e7b94a';g.font='11px Archivo Black,sans-serif';g.textAlign='center';g.fillText('ANGELES PRODUCTIONS',w/2,14)});
  SC.chair=mk(30,46,g=>{const a=CREW.find(c=>c.id==='angeles');g.fillStyle='#1b1c20';rr(g,6,8,18,24,4);g.fill();g.fillStyle='#8a8f96';g.fillRect(14,32,2,9);g.strokeStyle='#2a2b30';g.lineWidth=1.5;g.beginPath();g.moveTo(6,44);g.lineTo(24,44);g.stroke();g.fillStyle='#111';circ(g,6,44,1.6);circ(g,24,44,1.6);circ(g,15,45,1.6);
@@ -673,13 +673,13 @@ function buildWorldSprites(){
  SC.donut=mk(9,5,g=>{g.fillStyle='#d9a75a';ell(g,4.5,3,4.4,2);g.fillStyle='#f28bb4';ell(g,4.5,2.4,3.8,1.6);g.fillStyle='#7a4a20';ell(g,4.5,2.4,1.3,.6)});
  SC.streetsign=mk(34,40,g=>{g.fillStyle='#8a8f96';g.fillRect(16,8,2.4,32);g.fillStyle='#1d6b3a';rr(g,0,0,34,10,1.5);g.fill();g.strokeStyle='#fff';g.lineWidth=.7;rr(g,.8,.8,32.4,8.4,1);g.stroke();g.fillStyle='#fff';g.font='900 5.4px Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('MT VERNON AV',17,5.2)});
  SC.doorExit=mk(RW+26,18,(g,w)=>{g.fillStyle='#c8281e';g.fillRect(0,0,w,18);g.fillStyle='#fff';g.font='11px Archivo Black,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('EMERGENCY EXIT',w/2,9.5)});
- SC.doorIn=mk(RW+26,18,(g,w)=>{g.fillStyle='#1f7a74';g.fillRect(0,0,w,18);g.fillStyle='#fff';g.font='11px Archivo Black,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('CMC ENTRANCE',w/2,9.5)});
+ SC.doorIn=mk(RW+26,18,(g,w)=>{g.fillStyle='#1f7a74';g.fillRect(0,0,w,18);g.fillStyle='#fff';g.font='11px Archivo Black,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('KCM ENTRANCE',w/2,9.5)});
  buildModeSprites();buildMoreSprites();
  SC.taser=mk(9,9,g=>drawIcon(g,'taser',4.5,4.5,.26));
  SC.radio=mk(9,11,g=>drawIcon(g,'radio',4.5,6.5,.3));
 }
 
-/* hallway wall segments for the CMC Hallway Run (wainscot, handrail, doors, windows, boards, extinguishers) */
+/* hallway wall segments for the KCM Hallway Run (wainscot, handrail, doors, windows, boards, extinguishers) */
 function mkIWall(v){return mk(20,64,(g,w)=>{g.fillStyle='#eef1ef';g.fillRect(0,0,w,64);g.fillStyle='#dfe5e3';g.fillRect(0,0,w,5);g.fillStyle='#bfdcd8';g.fillRect(0,46,w,18);g.fillStyle='#8a9a98';g.fillRect(0,43,w,1.6);g.fillStyle='#1f7a74';g.fillRect(0,61,w,3);
  if(v===1){g.fillStyle='#b8875a';g.fillRect(4,22,12,39);g.fillStyle='#9a6f45';g.fillRect(4,22,12,1.5);g.fillStyle='#bcd6e8';g.fillRect(9,26,4,8);g.fillStyle='#d8c27a';circ(g,14,42,.9);g.fillStyle='#141414';g.fillRect(5,17,10,3.5)}
  if(v===2){g.fillStyle='#1f7a74';g.fillRect(8,0,4,64)}
@@ -742,10 +742,10 @@ function mkSign(t,k){const w=t.length*7.2+14;return mk(w,15,g=>{g.fillStyle=k===
 /* ---------------- tracks ---------------- */
 const RW=130,TS=2048;
 const TRACKS=[
- {name:'County Medical Campus',sub:'Laps around the hospital itself: up Mt. Vernon Ave, past the ER and the wings, around the parking structure.',root:45,campus:1,
+ {name:'Kern County Medical Campus',sub:'Laps around the hospital itself: up Mt. Vernon Ave, past the ER and the wings, around the parking structure.',root:45,campus:1,
   pts:[[300,1150],[300,520],[400,420],[700,430],[900,500],[1100,430],[1520,430],[1720,540],[1730,900],[1650,1100],[1730,1300],[1730,1640],[1620,1740],[1250,1740],[950,1490],[650,1720],[420,1770],[300,1660]],city:1,dust:'#9a9a9a',
   // hospital footprint: main tower + wings A-E, ER facing Mt. Vernon, parking structure (x0,y0,x1,y1, height)
-  blds:[{r:[620,620,1240,860],h:104,k:'tower',sign:'COUNTY MEDICAL',f:'n'},{r:[620,860,820,1250],h:72,k:'wing',sign:'WING B',f:'s'},{r:[1040,860,1240,1300],h:72,k:'wing',sign:'WING C',f:'s'},{r:[1240,640,1500,860],h:60,k:'wing',sign:'WING D',f:'e'},{r:[440,1000,620,1250],h:40,k:'er',sign:'EMERGENCY',f:'w'},{r:[1300,1350,1600,1560],h:48,k:'garage',sign:'PARKING',f:'s'}],
+  blds:[{r:[620,620,1240,860],h:104,k:'tower',sign:'KERN COUNTY MEDICAL',f:'n'},{r:[620,860,820,1250],h:72,k:'wing',sign:'WING B',f:'s'},{r:[1040,860,1240,1300],h:72,k:'wing',sign:'WING C',f:'s'},{r:[1240,640,1500,860],h:60,k:'wing',sign:'WING D',f:'e'},{r:[440,1000,620,1250],h:40,k:'er',sign:'EMERGENCY',f:'w'},{r:[1300,1350,1600,1560],h:48,k:'garage',sign:'PARKING',f:'s'}],
   road:'#55575c',speck:'#47494d',off:'#77797c',offS:['#6e7073','#828487','#6a6b6e'],curb:['#ffffff','#d8262b'],line:'#f2c230',fog:'#d3dcdf',bg:'day',scen:['palm','palm','cone','palm','bush','lamp']},
  {name:'ER Hallway Rally',sub:'Wet floors, loose gurneys, a charge nurse who wants you OUT.',root:48,
   pts:[[300,300],[1700,300],[1750,700],[1300,750],[1250,1100],[1750,1150],[1750,1700],[1000,1750],[900,1300],[550,1250],[320,1700],[250,1000]],
@@ -753,11 +753,11 @@ const TRACKS=[
  {name:'Mount Vernon Midnight',sub:'Graveyard shift. Street lamps, palm trees, and a long way back to the ER.',root:43,
   pts:[[1024,260],[1600,300],[1850,700],[1600,1000],[1800,1400],[1500,1800],[1000,1600],[600,1850],[250,1500],[450,1100],[250,700],[500,330]],
   road:'#2c2e35',speck:'#25272d',off:'#1d3322',offS:['#18301d','#223b27','#15281a'],curb:['#ffffff','#1f7a74'],line:'#f2c230',fog:'#1a2238',bg:'night',scen:['lamp','lamp','palm','kmsign','cone','palm']},
- {name:'CMC Hallway Run',sub:'Traced from the satellite view: in the west wing, down the main hall, out the ER doors, back in the north entrance and home. People everywhere.',root:52,tunnel:1,outX:1640,
+ {name:'KCM Hallway Run',sub:'Traced from the satellite view: in the west wing, down the main hall, out the ER doors, back in the north entrance and home. People everywhere.',root:52,tunnel:1,outX:1640,
   // route traced over the satellite photo of the hospital (west wing, Flower St spine, ER rotunda, ambulance lot, north building, tower)
   pts:[[222,652],[570,670],[990,700],[1320,712],[1518,760],[1740,832],[1920,700],[1920,370],[1680,280],[1290,340],[870,352],[540,430],[222,430],[120,532]],
   road:'#d5d9d6',speck:'#c8cdca',off:'#34383b',offS:['#2f3336','#3a3e41','#2b2f31'],curb:['#1f7a74','#0f4d49'],line:'#1f7a74',fog:'#dfe9e6',bg:'hall',scen:[],dust:'#cfe3e0'},
- {name:'CMC Parking Structure',hidden:1,arena:1,sub:'Level 2 of the parking structure: the battle arena.',root:40,
+ {name:'KCM Parking Structure',hidden:1,arena:1,sub:'Level 2 of the parking structure: the battle arena.',root:40,
   pts:[[480,480],[1568,480],[1568,1568],[480,1568]],
   blds:(()=>{const a=[];for(const x of[700,1024,1348])for(const y of[700,1024,1348])a.push({r:[x-22,y-22,x+22,y+22],h:64,k:'pillar'});return a})(),
   road:'#8a8d92',speck:'#83868b',off:'#202226',offS:['#1d1f22','#25272b','#1a1c1f'],curb:['#e7b94a','#141414'],line:'#e7b94a',fog:'#5a5d62',bg:'garage',scen:[],dust:'#b0b3b8'},
@@ -773,7 +773,7 @@ const TRACKS=[
  {name:'Psych Wing Panic',sub:'All indoors, all the way through the psych wing. Narrow halls, locked doors, and a lot of people in the way.',root:58,tunnel:1,
   pts:[[300,300],[1000,260],[1250,600],[1750,450],[1800,1100],[1350,1150],[1300,1500],[1750,1600],[1650,1820],[400,1800],[260,1100]],
   road:'#d9dcd2',speck:'#ccd0c6',off:'#34383b',offS:['#2f3336','#3a3e41','#2b2f31'],curb:['#7a3fc0','#3a1d5e'],line:'#7a3fc0',fog:'#e6e2ef',bg:'hall',scen:[],dust:'#e6e2ef'},
- {name:'CMC Helipad Rooftop',hidden:1,arena:1,astyle:'roof',sub:'The roof of the hospital at night. AC units, the helipad, and a long way down.',root:73,pts:[[480,480],[1568,480],[1568,1568],[480,1568]],curb:['#e7b94a','#141414'],line:'#e7b94a',scen:[],
+ {name:'KCM Helipad Rooftop',hidden:1,arena:1,astyle:'roof',sub:'The roof of the hospital at night. AC units, the helipad, and a long way down.',root:73,pts:[[480,480],[1568,480],[1568,1568],[480,1568]],curb:['#e7b94a','#141414'],line:'#e7b94a',scen:[],
   blds:[{r:[664,594,736,646],h:28,k:'acunit'},{r:[1312,594,1384,646],h:28,k:'acunit'},{r:[664,1402,736,1454],h:28,k:'acunit'},{r:[1312,1402,1384,1454],h:28,k:'acunit'},{r:[988,734,1060,786],h:28,k:'acunit'},{r:[988,1262,1060,1314],h:28,k:'acunit'}],road:'#3a3c40',speck:'#33353a',off:'#202226',offS:['#1d1f22','#25272b','#1a1c1f'],fog:'#1a2238',bg:'night',dust:'#55585d'},
  {name:'ER Waiting Room',hidden:1,arena:1,astyle:'waiting',sub:'Rows of chairs, two vending machines and a four-hour wait. Nobody is getting called.',root:77,pts:[[480,480],[1568,480],[1568,1568],[480,1568]],curb:['#e7b94a','#141414'],line:'#e7b94a',scen:[],
   blds:[{r:[600,683,820,717],h:18,k:'chairs'},{r:[1228,683,1448,717],h:18,k:'chairs'},{r:[600,1331,820,1365],h:18,k:'chairs'},{r:[1228,1331,1448,1365],h:18,k:'chairs'},{r:[914,813,1134,847],h:18,k:'chairs'},{r:[914,1201,1134,1235],h:18,k:'chairs'},{r:[1002,543,1046,577],h:42,k:'vend'},{r:[1002,1471,1046,1505],h:42,k:'vend'},{r:[578,1267,622,1301],h:42,k:'vend'},{r:[1426,747,1470,781],h:42,k:'vend'}],road:'#cfe3e0',speck:'#bcd6d2',off:'#34383b',offS:['#2f3336','#3a3e41','#2b2f31'],fog:'#dfe9e6',bg:'hall',dust:'#dfe9e6'},
@@ -928,7 +928,7 @@ else if(T.bg==='oil'){const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0
   for(let i=0;i<160;i++){g.fillStyle=`rgba(255,255,255,${.3+R()*.7})`;g.fillRect(R()*BW,R()*(h-30),1,1)}
   g.fillStyle='#f3efd8';circ(g,1300,22,11);g.fillStyle='#050817';circ(g,1306,19,10);
   for(let x=0;x<BW;){const w=30+R()*70,hh=14+R()*40;g.fillStyle='#0b0f1c';g.fillRect(x,h-hh,w,hh);g.fillStyle='#f6d36b';for(let yy=h-hh+4;yy<h-3;yy+=6)for(let xx=x+4;xx<x+w-4;xx+=7)if(R()<.3)g.fillRect(xx,yy,3,3);x+=w+R()*12}
-  g.fillStyle='#0b1418';g.fillRect(820,h-56,190,56);g.fillStyle='#1f7a74';g.fillRect(836,h-50,158,12);g.fillStyle='#bff5ee';g.font='10px Archivo Black,sans-serif';g.textAlign='center';g.fillText('COUNTY MEDICAL',915,h-40)}
+  g.fillStyle='#0b1418';g.fillRect(820,h-56,190,56);g.fillStyle='#1f7a74';g.fillRect(836,h-50,158,12);g.fillStyle='#bff5ee';g.font='10px Archivo Black,sans-serif';g.textAlign='center';g.fillText('KERN COUNTY MEDICAL',915,h-40)}
  return c}
 
 /* ---------------- render core ---------------- */
@@ -1052,7 +1052,7 @@ function loadRace(){MODE=null;$('#hud').classList.remove('mode');
  const T=TRACKS[cup.tracks[cup.i]];show('loading');$('#loadName').textContent=`Race ${cup.i+1} of ${cup.tracks.length}: ${T.name}`;
  setTimeout(()=>{TR=buildTrack(T);setupRace();show(null);$('#hud').classList.add('on');document.body.classList.add('inrace');
   state='count';countT=4.6;paused=false;msg(T.name,`Race ${cup.i+1} of ${cup.tracks.length} · ${CCS[ccSel].n}`,1.5);
-  setTimeout(()=>{if(state==='count')say(cup.i===0?"Welcome to swing shift at County Medical! Eight karts, a hundred problems. Let's GO!":pickA(["Back on the clock, baby! Crystal Balls predicts... chaos.","Fresh track, same crew. Somebody's getting written up.","Angeles is watching. Angeles is ALWAYS watching."]),'Crystal Ball',true)},300);
+  setTimeout(()=>{if(state==='count')say(cup.i===0?"Welcome to swing shift at Kern County Medical! Eight karts, a hundred problems. Let's GO!":pickA(["Back on the clock, baby! Crystal Balls predicts... chaos.","Fresh track, same crew. Somebody's getting written up.","Angeles is watching. Angeles is ALWAYS watching."]),'Crystal Ball',true)},300);
   musicStart(T.root)},60)}
 
 /* ---------------- physics ---------------- */
@@ -1289,10 +1289,10 @@ function arenaScen(scen,T){const{a0,a1}=ARENA,st=(T&&T.astyle)||'garage',WK=st==
  const edge=(x0,y0,x1,y1)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0)/17);for(let s=0;s<=n;s++){c++;const v=c%9===4?2:c%13===6?1:c%17===8?3:0;scen.push({x:x0+(x1-x0)*s/n,y:y0+(y1-y0)*s/n,t:WK+v,ghost:1})}};
  const o=6;edge(a0-o,a0-o,a1+o,a0-o);edge(a1+o,a0-o,a1+o,a1+o);edge(a1+o,a1+o,a0-o,a1+o);edge(a0-o,a1+o,a0-o,a0-o);
  for(const k in BASES){const B=BASES[k],t=B.name.toUpperCase(),sk='sign_'+t+'base';if(!SC[sk])SC[sk]=mkSign(t,k==='day'?'garage':'wing');scen.push({x:k==='day'?a0+2:a1-2,y:B.y,t:sk,elev:36,ghost:1})}
- if(!SC.sign_lvl2)SC.sign_lvl2=mkSign('LEVEL 2 · CMC PARKING','wing');scen.push({x:ARENA.cx,y:a0+2,t:'sign_lvl2',elev:36,ghost:1},{x:ARENA.cx,y:a1-2,t:'sign_lvl2',elev:36,ghost:1})}
+ if(!SC.sign_lvl2)SC.sign_lvl2=mkSign('LEVEL 2 · KCM PARKING','wing');scen.push({x:ARENA.cx,y:a0+2,t:'sign_lvl2',elev:36,ghost:1},{x:ARENA.cx,y:a1-2,t:'sign_lvl2',elev:36,ghost:1})}
 const MODES={
 transport:{name:'Patient Transport',tag:'Pick up · deliver · no bumps',track:3,solo:1,time:60,peds:60,unit:'deliveries',col:['#1f7a74','#0b3d39'],
- desc:'Pick up patients and rush them to the right department before the clock runs out. Every bump costs stars.',meta:'Solo · CMC hallways',
+ desc:'Pick up patients and rush them to the right department before the clock runs out. Every bump costs stars.',meta:'Solo · KCM hallways',
  intro:'Patient Transport! Smooth driving, people. These folks are already sick.',
  setup(M){const N=TR.N;M.depts=[];for(let j=0;j<12;j++){let i=((j+.5)*N/12)|0;while(TR.out[i])i=(i+7)%N;M.depts.push({name:DEPTS[j],i})}
   M.del=0;M.stars=0;M.comfort=3;M.phase='pickup';M.pick=M.depts[3];M.dest=null;M.who=pickA(PATNAMES)},
@@ -1312,7 +1312,7 @@ transport:{name:'Patient Transport',tag:'Pick up · deliver · no bumps',track:3
   else push(player.x-Math.cos(player.a)*16,player.y-Math.sin(player.a)*16,SC.gurneyP,0)},
  results(M){return{title:'Patient Transport: shift over',head:['','Stat','','','Total'],rows:[['★','Patients delivered','','',M.del],['★','Stars earned','','',M.stars],['★','People bonked','','',bonks]],score:M.del}}},
 bonk:{name:'Bonk Rush',tag:'Chain bonks for a combo',track:3,solo:1,time:75,peds:130,unit:'points',col:['#c8281e','#4a0e0a'],
- desc:'75 seconds, 130 people in the halls. Doctors and guards are worth 3. Chain bonks for a combo. Janitors fight back.',meta:'Solo · CMC hallways',
+ desc:'75 seconds, 130 people in the halls. Doctors and guards are worth 3. Chain bonks for a combo. Janitors fight back.',meta:'Solo · KCM hallways',
  intro:'Bonk Rush! Risk Management is on break. Go wild.',
  setup(M){M.score=0;M.combo=0;M.best=0;M.lastT=-9},
  onBonk(M,q){M.combo=raceT-M.lastT<2.2?M.combo+1:1;M.lastT=raceT;M.best=Math.max(M.best,M.combo);const v=BONKPTS[q.ty]*Math.min(5,M.combo);M.score+=v;player.score=M.score;floatTxt(q.x,q.y,`+${v}${M.combo>1?' x'+Math.min(5,M.combo):''}`);
@@ -1322,7 +1322,7 @@ bonk:{name:'Bonk Rush',tag:'Chain bonks for a combo',track:3,solo:1,time:75,peds
   setRanks(Object.entries(BONKPTS).map(([k,v])=>`<div><span>${v}</span>${esc(PEDN[k])}</div>`).join(''))},
  results(M){return{title:"Bonk Rush: time's up",head:['','Stat','','','Total'],rows:[['★','Score','','',M.score],['★','People bonked','','',bonks],['★','Best combo','','','x'+Math.min(5,M.best)]],score:M.score}}},
 donut:{name:'Donut Run',tag:'Most donuts in 2 minutes',track:0,count:8,time:120,unit:'donuts',col:['#f28bb4','#7a2f4a'],
- desc:'Angeles dropped donuts all over campus. Grab the most in 2 minutes. Every donut has a chaos tax.',meta:'8 carts · County Medical Campus',
+ desc:'Angeles dropped donuts all over campus. Grab the most in 2 minutes. Every donut has a chaos tax.',meta:'8 carts · Kern County Medical Campus',
  intro:'Angeles dropped donuts all over campus. Free donut... chaos tax.',
  setup(M){M.dn=[];for(const r of racers)r.score=0;for(let k=0;k<24;k++)M.dn.push(this.spawn())},
  spawn(){const N=TR.N,i=(Math.random()*N)|0,a=TR.ang[i],lat=(Math.random()*2-1)*48;return{i,lat,x:TR.P[i][0]-Math.sin(a)*lat,y:TR.P[i][1]+Math.cos(a)*lat,k:(Math.random()*4)|0,ph:Math.random()*6}},
@@ -1452,7 +1452,7 @@ function renderModes(){const bests=store.get('kmcModeBest',{});
  document.querySelectorAll('.mcard').forEach(b=>{const g=b.querySelector('canvas').getContext('2d');g.imageSmoothingEnabled=false;modeIcon(g,b.dataset.id)});
  $('#mgrid').onclick=e=>{const b=e.target.closest('.mcard');if(!b)return;pendingMode=b.dataset.id;single=false;sfx('tick');openSelect()};setTimeout(()=>document.querySelector('.mcard')?.focus(),30)}
 
-/* ---------------- online play: same relay and room flow as CMC Monster Mayhem ---------------- */
+/* ---------------- online play: same relay and room flow as KCM Monster Mayhem ---------------- */
 // Talks to the room relay on the World of Grooo server, which only lists rooms and forwards messages.
 // Each player's own cart runs on their machine and sends its state 15 times a second. The host runs the CPU carts
 // and owns the shared state of a party mode (donuts, the radio, the wheelchairs, the clock) and decides when a match ends.
@@ -1639,7 +1639,7 @@ function paintArenaStyle(g,T){const{a0,a1}=ARENA,w=a1-a0,st=T.astyle;g.fillStyle
  paintBases(g)}
 function hillSpots(){const C=[[1024,1024],[862,862],[1186,862],[862,1186],[1186,1186],[1024,620],[1024,1428],[760,1024],[1288,1024]],cl=(x,y)=>Math.min(...TR.blds.map(b=>Math.hypot(Math.max(b.r[0]-x,0,x-b.r[2]),Math.max(b.r[1]-y,0,y-b.r[3]))),1e9);return C.filter(([x,y])=>cl(x,y)>=125).slice(0,5)}
 const ARENA_IDS=()=>TRACKS.map((t,i)=>t.arena?i:-1).filter(i=>i>=0);
-const CUPS=[{name:'Swing Shift Cup',tracks:[0,1,2,3],sub:'The original four: the campus, the ER halls, Mt. Vernon at midnight and the CMC hallway run.'},{name:'Bakersfield Cup',tracks:[5,6,7,8],sub:'Flower Street, the Kern River oilfields, Hart Park after dark and the psych wing.'},{name:'Double Shift Cup',tracks:[0,5,1,6,2,7,3,8],sub:'All eight tracks back to back. Bring snacks.'}];
+const CUPS=[{name:'Swing Shift Cup',tracks:[0,1,2,3],sub:'The original four: the campus, the ER halls, Mt. Vernon at midnight and the KCM hallway run.'},{name:'Bakersfield Cup',tracks:[5,6,7,8],sub:'Flower Street, the Kern River oilfields, Hart Park after dark and the psych wing.'},{name:'Double Shift Cup',tracks:[0,5,1,6,2,7,3,8],sub:'All eight tracks back to back. Bring snacks.'}];
 let arenaPick=4;
 function previewTrack(g,t,X,Y,W,H){const P=buildPath(t.pts);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of P){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])}const s=Math.min((W-20)/(x1-x0),(H-20)/(y1-y0)),ox=X+(W-(x1-x0)*s)/2-x0*s,oy=Y+(H-(y1-y0)*s)/2-y0*s;
  g.fillStyle=t.tiles?t.tiles[0]:t.off;g.fillRect(X,Y,W,H);g.lineJoin='round';g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0]*s+ox,p[1]*s+oy):g.moveTo(p[0]*s+ox,p[1]*s+oy));g.closePath();g.lineWidth=RW*s+3;g.strokeStyle=t.curb[1];g.stroke();g.lineWidth=RW*s;g.strokeStyle=t.road;g.stroke()}
