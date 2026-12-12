@@ -190,7 +190,7 @@ body[data-mode=phone] .ib{width:52px;height:52px}
    <p class="tagline">The Great RoHollieo is mad, and the crew is within throwing distance. The crew does not get a say. Drag back to wind up, let go to throw, tap mid-flight for the special move.</p>
    <div id="profRow"><span id="pWho">PLAYER: —</span><button type="button" class="sec" id="tPlayer">Switch player</button></div>
    <div id="modeRow" role="group" aria-label="Game mode"><button type="button" class="mbtn on" data-m="night">NIGHT SHIFT<small>THE CLASSIC</small></button><button type="button" class="mbtn" data-m="day">DAY SHIFT<small>SUN'S OUT</small></button><button type="button" class="mbtn" data-m="holiday">HOLIDAY MODE<small>PRESENTS + MAYHEM</small></button><button type="button" class="mbtn" data-m="newyear">NEW YEAR'S<small>FIREWORKS</small></button><button type="button" class="mbtn" data-m="swing">SWING SHIFT<small>THE LATE ONE</small></button></div>
-   <div class="row" style="justify-content:center"><button type="button" class="big" id="tStart">Start shift</button><button type="button" class="sec" id="tBoard">Shift board</button><button type="button" class="sec" id="tIntro">Watch intro</button><button type="button" class="sec" id="tPrac">Practice yard</button><button type="button" class="sec" id="tLab">Physics lab</button></div>
+   <div class="row" style="justify-content:center"><button type="button" class="big" id="tStart">Start shift</button><button type="button" class="sec" id="tBoard">Shift board</button><button type="button" class="sec" id="tIntro">Watch intro</button><button type="button" class="sec" id="tPrac">Practice yard</button><button type="button" class="sec" id="tLab">Physics lab</button><button type="button" class="sec" id="tArcade">Return to Arcade</button></div>
    <div id="ticker" role="status"><b>OVERHEAD PAGE</b><span id="tickT"></span></div>
   </div>
  </div>
@@ -207,7 +207,7 @@ body[data-mode=phone] .ib{width:52px;height:52px}
    <button type="button" class="big" id="pResume">Back to work</button>
    <div class="tg"><button type="button" class="sec" id="pRetry">Retry post</button><button type="button" class="sec" id="pBoard">Post board</button>
    <button type="button" class="sec" id="bSlow" aria-pressed="false">Slow-mo</button><button type="button" class="sec" id="bPhys" aria-pressed="false">Physics readout</button>
-   <button type="button" class="sec" id="bLab" aria-pressed="false">Physics lab</button><button type="button" class="sec" id="pTitle">Title screen</button></div>
+   <button type="button" class="sec" id="bLab" aria-pressed="false">Physics lab</button><button type="button" class="sec" id="pTitle">Title screen</button><button type="button" class="sec" id="pArcade">Return to Arcade</button></div>
   </div>
  </div>
  <div id="lab" hidden>
@@ -1226,6 +1226,7 @@ new ResizeObserver(()=>drawTitleArt()).observe($('#titleArt'));
 function togglePause(on){if(S.state==='menu'||S.state==='end')return;S.paused=on;$('#pause').hidden=!on;if(on)$('#pLine').textContent=pick(CUR.PAUSEL)}
 function renderTray(){}
 $('#lvls').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b){audioInit();loadLevel(+b.dataset.i)}});
+$('#tArcade').onclick=()=>{location.href='https://angeles-productions-arcade.onrender.com/'};$('#pArcade').onclick=()=>{location.href='https://angeles-productions-arcade.onrender.com/'};
 $('#tStart').onclick=()=>{audioInit();enterGame('start')};
 $('#tBoard').onclick=()=>enterGame('board');$('#bBack').onclick=showTitle;$('#tPrac').onclick=()=>{audioInit();enterGame('prac')};
 $('#tIntro').onclick=()=>{audioInit();if(MODE!=='night')setMode('night');startCine()};
