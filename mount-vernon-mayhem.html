@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: loud, sun-baked arcade crime caper, GTA 2 energy in Bakersfield heat
-   IDEA: a modern remaster of a 1999 top-down arcade screen, set on Mount Vernon Ave around CMC
+   IDEA: a modern remaster of a 1999 top-down arcade screen, set on Mount Vernon Ave around KCM
    PICTURE: the live game world edge to edge: textured streets, sun shadows, leaning rooftops, palms
    COLOUR and TYPE: asphalt and dusty tan ground, hazard-yellow HUD, hot-orange accent; Bungee + Rubik
    LAYOUT: full-bleed canvas, HUD in the corners, start card centred, touch pads on phones */
@@ -44,7 +44,7 @@ kbd{font:600 13px Rubik,sans-serif;background:#000;border:1px solid #6b5b45;bord
 
 <div class="ov" id="ov"><div class="card">
   <h1 id="ovT">Mount Vernon Mayhem</h1>
-  <p class="sub" id="ovS">Top-down chaos from County Medical in east Bakersfield, across town and out Taft Hwy to Highway 33. Steal rides, run jobs and stay ahead of the cops.</p>
+  <p class="sub" id="ovS">Top-down chaos from Kern County Medical in east Bakersfield, across town and out Taft Hwy to Highway 33. Steal rides, run jobs and stay ahead of the cops.</p>
   <div class="keys">
     <span><kbd>WASD</kbd> <kbd>Arrows</kbd></span><span>Walk, or drive (up is gas, down is brake)</span>
     <span><kbd>E</kbd></span><span>Get in or out of a car (yes, you can steal it)</span>
@@ -76,7 +76,7 @@ const rgb=(c,k,a=1)=>`rgba(${Math.min(255,c[0]*k)|0},${Math.min(255,c[1]*k)|0},$
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return c};
 
 /* ================= EDIT THE WORLD HERE =================
-   World is 18000 x 10000 px, north is up. County Medical is in the north-east corner,
+   World is 18000 x 10000 px, north is up. Kern County Medical is in the north-east corner,
    Taft is in the south-west where Taft Hwy meets Highway 33.
    v:1 = north-south road, c = centre line, w = width, a = [start, end] along the road.
    rural:1 = no sidewalks, lamps or pedestrians. fwy:1 = freeway with a concrete median. */
@@ -119,11 +119,11 @@ const ROADS=[
 // TOWN areas get houses and shops, OIL areas get pumpjacks, everything else is farmland
 const TOWN=[{x:10130,y:0,w:7870,h:7600},{x:0,y:7300,w:2700,h:2700}];
 const OIL=[{x:0,y:0,w:9880,h:3800},{x:0,y:3800,w:5400,h:3800}];
-const AREAS=[{n:'Taft',x:0,y:7300,w:2700,h:2700},{n:'County Medical',x:15650,y:0,w:2350,h:3640},{n:'Downtown',x:10130,y:0,w:3000,h:3640},
+const AREAS=[{n:'Taft',x:0,y:7300,w:2700,h:2700},{n:'Kern County Medical',x:15650,y:0,w:2350,h:3640},{n:'Downtown',x:10130,y:0,w:3000,h:3640},
  {n:'East Bakersfield',x:12400,y:0,w:5600,h:7600},{n:'South Bakersfield',x:10130,y:3640,w:7870,h:3960},{n:'Oil Fields',x:0,y:0,w:9880,h:3800},{n:'Oil Fields',x:0,y:3800,w:5400,h:3800}];
 // [x, y, width, height, label, roof colour, floors, kind]
 const PLACES=[
- // County Medical / Mount Vernon
+ // Kern County Medical / Mount Vernon
  [16200,390,190,120,'Steakhouse','#a8553f',2],
  [16200,540,190,90,'Cafe','#6f8f8a',2],
  [16200,660,190,100,'Wing Spot','#d08a2e',2],
@@ -138,7 +138,7 @@ const PLACES=[
  [16610,1585,380,270,'Public Health','#c8bfaa',4],
  [17040,1585,180,180,'Clinic','#aeb8b4',3],
  [16150,2300,240,180,'Medical Plaza','#ad9f86',3],
- [16610,2280,420,300,'County Medical','#d9d6cf',7,'hospital'],
+ [16610,2280,420,300,'Kern County Medical','#d9d6cf',7,'hospital'],
  [16610,2600,250,210,'Emergency','#d4d0c6',4,'er'],
  [17065,2280,165,330,'Parking','#8a8c90',5,'garage'],
  [16180,2990,200,130,'Pharmacy','#5d8a6a',2],
@@ -225,7 +225,7 @@ const MISSIONS=[
    {enter:'tank',say:'Grab the tanker in the Oil Yard on Supply Row.'},
    {go:'refinery',say:'Haul the crude to the Refinery off California Ave.',time:160,needs:'tank'}]},
  {name:'Westside Code 3',start:'taftclinic',reward:1500,spawn:{type:'ambulance',at:'taftbay',tag:'amb2'},steps:[
-   {enter:'amb2',say:'Patient needs County Medical. Take the ambulance.'},
+   {enter:'amb2',say:'Patient needs Kern County Medical. Take the ambulance.'},
    {go:'bay',say:'Run Taft Hwy east, then up Mount Vernon to the ER bay!',time:210,needs:'amb2'}]},
  {name:'Hot Rod',start:'motel',reward:1000,spawn:{type:'sports',at:'truckstop',tag:'hot2'},steps:[
    {enter:'hot2',say:'A trucker left a hot rod at the Truck Stop on Taft Hwy. Take it.',heat:240},
@@ -249,7 +249,7 @@ const MISSIONS=[
    {go:'tafthigh',say:'Forgot the permission slips! Rush them to Taft High.',time:170}]},
  {name:'Second Opinion',start:'sagebrush',reward:500,spawn:{type:'ambulance',at:'sagebay',tag:'amb3'},steps:[
    {enter:'amb3',say:'Transfer patient at Sagebrush. Take the ambulance in the lot.'},
-   {go:'bay',say:'Get them to the County Medical ER bay.',time:80,needs:'amb3'}]},
+   {go:'bay',say:'Get them to the Kern County Medical ER bay.',time:80,needs:'amb3'}]},
 ];
 const TAGNAME={amb:'ambulance',amb2:'ambulance',amb3:'ambulance',tank:'tanker',pk:'pickup',pk2:'pickup',rig:'truck'};
 const TYPES={
@@ -265,7 +265,7 @@ const TYPES={
  ambulance:{acc:340,brake:760,max:480,turn:2.7,w:50,h:24,hp:140},
  cop:{acc:440,brake:850,max:545,turn:3.1,w:42,h:20,hp:120},
 };
-const MAPLABELS=[{t:'TAFT',x:1350,y:8480},{t:'BAKERSFIELD',x:13700,y:4250},{t:'COUNTY MEDICAL',x:16600,y:1900,s:.7},{t:'OIL FIELDS',x:3800,y:2900},
+const MAPLABELS=[{t:'TAFT',x:1350,y:8480},{t:'BAKERSFIELD',x:13700,y:4250},{t:'KERN COUNTY MEDICAL',x:16600,y:1900,s:.7},{t:'OIL FIELDS',x:3800,y:2900},
  {t:'FARMLAND',x:7200,y:6300},{t:'HWY 99',x:10000,y:1150,s:.7,y2:1},{t:'TAFT HWY',x:5400,y:8560,s:.7,y2:1},{t:'HWY 33',x:900,y:6000,s:.7,y2:1}];
 /* East Bakersfield is stretched: everything east of SPLIT slides STRETCH px east,
    and the gap fills with neighbourhood streets (LOCAL_NS / LOCAL_EW). */
@@ -581,7 +581,7 @@ function spawnTraffic(minD,maxD){const s=roadSpot(P,minD,maxD);if(!s)return;cons
 function mkPed(x,y,a,st){return{x,y,r:5,a,sp:30+R()*25,st,t:st==='run'?5:0,o:outfit(x,y),ph:R()*9}}
 function spawnPed(minD){const cand=nearRoads(P,1050,r=>!r.rural);if(!cand.length)return;for(let n=0;n<12;n++){const r=ROADS[pick(cand)],side=R()<.5?-1:1,t=clamp((r.v?P.y:P.x)+(R()*2-1)*1000,r.a[0]+10,r.a[1]-10),o=r.c+side*(r.w/2+9),x=r.v?o:t,y=r.v?t:o,d=hyp(x-P.x,y-P.y);
  if(d<minD||d>1050||inSolid(x,y))continue;peds.push(mkPed(x,y,r.v?(R()<.5?PI/2:-PI/2):(R()<.5?0:PI),'walk'));return}}
-/* ---------- CMC security guards (owner-ordered) ---------- */
+/* ---------- KCM security guards (owner-ordered) ---------- */
 function guardOutfit(){const skin=pick(SKIN);return{shirt:'#232b3a',sleeve:'#232b3a',pants:'#161a22',skin,hair:pick(HAIR),style:'cap',cap:'#141a26',shoes:'#101010',bag:null,sz:(1+R()*.12)*1.3,zip:false,vest:true}}
 function guardStep(p,dt){
  if(p.st==='post'){p.a=p.baseA+Math.sin(G.t*.45+p.seed)*.55;p.ph+=dt*.8;return}
@@ -1078,7 +1078,7 @@ for(const b of document.querySelectorAll('#touch b')){const k=b.dataset.k,on=e=>
 addEventListener('resize',resize);resize();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>RC.clear());
 for(const p of PARKED){const c=mkCar(p[3]||'sedan',p[0],p[1],p[2],p[4]);c.keep=true;cars.push(c)}
-/* CMC security guards on post + patrol (owner-ordered) */
+/* KCM security guards on post + patrol (owner-ordered) */
 {const HB=BLD.find(b=>b.k==='hospital'),EB=BLD.find(b=>b.k==='er'),GB=BLD.find(b=>b.k==='garage'),BAYZ=ZONES.find(z=>z.k==='bay');
  const free=(x,y)=>{let n=0;while(inSolid(x,y)&&n<40){y+=6;n++}return[x,y]};
  const post=(x,y,a)=>{const q=free(x,y),g=mkPed(q[0],q[1],a,'post');g.o=guardOutfit();g.guard=true;g.home='post';g.post={x:q[0],y:q[1]};g.baseA=a;g.seed=R()*9;peds.push(g)};
@@ -1147,7 +1147,7 @@ body.ph .acts{grid-template-columns:repeat(3,66px)}
     <div class="ap-brand">🕹️ ANGELES PRODUCTIONS</div>
     <div class="ap-presents">PRESENTS</div>
     <h1 class="ap-title">MOUNT VERNON MAYHEM</h1>
-    <p class="ap-tag">Top-down chaos from County Medical in east Bakersfield, across town and out Taft Hwy to Highway 33. Steal rides, run jobs and stay ahead of the cops.</p>
+    <p class="ap-tag">Top-down chaos from Kern County Medical in east Bakersfield, across town and out Taft Hwy to Highway 33. Steal rides, run jobs and stay ahead of the cops.</p>
     <button class="ap-btn" id="apGo" type="button">▶ START</button>
     <div class="ap-free">FREE PLAY · NO QUARTERS NEEDED</div>
     <a class="ap-back" href="https://angeles-productions-arcade.onrender.com">🕹 Back to Arcade</a>
