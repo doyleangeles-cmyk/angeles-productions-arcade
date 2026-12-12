@@ -318,6 +318,7 @@
     <div class="titlebtns">
       <button id="btnContinue" type="button" class="primary" style="display:none">▶ CONTINUE</button>
       <button id="btnNewIsland" type="button">🆕 NEW ISLAND</button>
+      <button id="btnArcadeFromTitle" type="button">🕹️ RETURN TO ARCADE</button>
     </div>
     <p class="tnote">🔊 Sound starts on your first tap — the island is quiet until then.</p>
   </div>
@@ -1218,9 +1219,7 @@ var VH_TALL = 1200;
 /* session device layout: 'auto' = the classic width rule; the NOW
    LOADING chooser sets 'phone' or 'computer' and that pick wins over
    the window width for the whole session (resize included) */
-/* arcade launch: the homepage passes ?mode=pc|mobile — honor it and never ask twice */
-var arcadeMode = (function(){ try{ var m=(/[?&]mode=(mobile|phone|pc|computer)\b/i.exec(location.search)||[])[1]; if(!m) return null; m=m.toLowerCase(); return (m==='mobile'||m==='phone') ? 'phone' : 'computer'; }catch(e){ return null; } })();
-var layoutMode = arcadeMode || 'auto';
+var layoutMode = 'auto';
 function layoutIsPhone(){
   if(layoutMode === 'phone') return true;
   if(layoutMode === 'computer') return false;
@@ -5860,6 +5859,8 @@ function returnToArcade(){
 }
 var btnArcadePauseEl = document.getElementById('btnArcadeFromPause');
 if(btnArcadePauseEl) btnArcadePauseEl.addEventListener('click', returnToArcade);
+var btnArcadeTitleEl = document.getElementById('btnArcadeFromTitle');
+if(btnArcadeTitleEl) btnArcadeTitleEl.addEventListener('click', returnToArcade);
 var btnArcadeSetEl = document.getElementById('btnArcade');
 if(btnArcadeSetEl) btnArcadeSetEl.addEventListener('click', returnToArcade);
 /* 🏠 dock view toggle: jump between the surface stage and the nest view */
@@ -9010,7 +9011,6 @@ function skipVideo(){
 var chooserShown = false;
 function showChooser(){
   if(frontDone || chooserShown || bootStage === 'chooser') return;
-  if(arcadeMode){ chooserShown = true; bootStage = 'chooser'; pickDevice(arcadeMode); return; }
   chooserShown = true;
   bootStage = 'chooser';
   if(prodTimer){ clearTimeout(prodTimer); prodTimer = null; }
