@@ -103,6 +103,13 @@ kbd{font:700 .92em var(--body);color:var(--flood);background:var(--steel);border
 
 /* ---------- settings ---------- */
 #settings{background:rgba(9,6,4,.6)}
+#profOv{background:rgba(9,6,4,.6)}
+#profList{display:grid;gap:1.4cqh;max-height:36cqh;overflow:auto}
+#profList .pbtn{width:100%;text-align:left}
+#profList .pbtn.on{color:var(--hv)}
+#profName{font:700 max(16px,3cqh) var(--body);color:var(--flood);background:rgba(255,244,214,.08);border:0;box-shadow:inset 0 -.4cqh 0 rgba(255,244,214,.3);padding:1cqh 1.4cqh;min-height:44px;width:100%;text-transform:uppercase;letter-spacing:.06em}
+.prow2{display:flex;gap:max(8px,1.2cqw);align-items:center;flex-wrap:wrap}
+#pWho{font:700 max(13px,2.6cqh) var(--body);color:var(--hv);letter-spacing:.05em}
 .setp{width:min(100%,64cqw);padding:4cqh 4cqw 3.6cqh;display:flex;flex-direction:column;gap:2.2cqh;box-shadow:inset 0 .7cqh 0 var(--hv),inset 0 0 0 1px var(--line),0 2cqh 5cqh rgba(0,0,0,.5)}
 .setp h2{margin-bottom:1cqh}
 .srow{display:grid;grid-template-columns:minmax(0,15cqw) minmax(0,1fr) 9cqw;align-items:center;gap:2cqw;font:700 max(13px,2.7cqh) var(--body)}
@@ -420,6 +427,7 @@ body.touch:not(.nopad) #cb{bottom:25cqh}
    <div class="pres">Angeles Productions presents</div>
    <h1 class="logo"><span class="kmc">KCM</span><span class="mm">Monster Mayhem</span></h1>
   </div>
+  <div class="prow2"><span id="pWho">PLAYER: —</span><button class="btn sm" id="bPlayer" type="button">Switch player</button></div>
   <div class="np" id="nowP"><i><b></b></i><span>Monster Mayhem</span><small>by the KCM crew</small></div>
   <nav class="modes" aria-label="Game modes">
    <button class="mode" id="bCareer" type="button">Career<em>2 paths</em></button>
@@ -475,6 +483,17 @@ body.touch:not(.nopad) #cb{bottom:25cqh}
    <div class="srow"><span id="tcL">Touch controls</span><div class="seg" role="group" aria-labelledby="tcL" id="tcSeg"><button type="button" data-v="auto">Auto</button><button type="button" data-v="show">Show</button><button type="button" data-v="hide">Hide</button></div><output id="tcO"></output></div>
    <div class="srow"><span>Controls</span><button class="btn sm" id="bCtl" type="button">Change keys and buttons</button><output></output></div>
    <div class="row"><button class="btn pri" id="bSetDone" type="button">Done</button></div>
+  </div>
+ </section>
+
+<section class="scr" id="profOv" aria-labelledby="profH">
+  <div class="setp glass">
+   <h2 id="profH">Who's driving?</h2>
+   <p class="small" style="text-align:left;max-width:none">Every player keeps their own cash, garage upgrades, career, cups and settings on this device. Pick your name to play — or create a new one.</p>
+   <div id="profList"></div>
+   <div class="srow"><label for="profName">New player</label><input id="profName" maxlength="10" autocomplete="off" placeholder="YOUR NAME"></div>
+   <div class="row"><button class="btn pri" id="bProfCreate" type="button">Create &amp; play</button><button class="btn" id="bProfBack" type="button">Back</button></div>
+   <p class="onmsg" id="profMsg" role="status"></p>
   </div>
  </section>
 
@@ -625,7 +644,29 @@ function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 function circ(g,x,y,r){g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
 function ell(g,x,y,a,b){g.beginPath();g.ellipse(x,y,a,b,0,0,TAU);g.fill()}
 function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ================= player profiles (arcade standard) =================
+   Shared identity: localStorage 'angeles_player' (plain player-name string,
+   shared across the arcade origin). This game's own progress is namespaced
+   per player: every legacy kmcMt* key is stored as mm_<PLAYER>_<suffix>.
+   Legacy un-namespaced progress migrates into the first profile claimed
+   (flag mm_migrated) and is never wiped. If storage is blocked, state falls
+   back to per-profile in-memory storage (MEM) — never a shared global
+   default; before any player is picked, a throwaway in-memory guest
+   namespace is used and nothing is persisted. */
+const MEM={};
+function cleanName(n){return String(n||'').toUpperCase().replace(/[^A-Z0-9 ]/g,'').replace(/\s+/g,' ').trim().slice(0,10)}
+function pkeyName(n){return n.replace(/[^A-Z0-9]/g,'_')}
+const rawStore={get(k){try{const v=localStorage.getItem(k);if(v!=null)return v}catch(e){}return('R:'+k)in MEM?MEM['R:'+k]:null},set(k,v){MEM['R:'+k]=String(v);try{localStorage.setItem(k,String(v))}catch(e){}}};
+let PLAYER=null,PKEY='';
+function profKey(k){return k.startsWith('kmcMt')?'mm_'+(PLAYER?PKEY:'_guest')+'_'+k.slice(5):k}
+const store={get(k,d){const key=profKey(k);try{const v=localStorage.getItem(key);if(v!=null)return JSON.parse(v)}catch(e){}return key in MEM?MEM[key]:d},set(k,v){const key=profKey(k);MEM[key]=v;if(PLAYER||!k.startsWith('kmcMt'))try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}}};
+function profList(){try{return JSON.parse(rawStore.get('mm_profiles')||'[]')}catch(e){return[]}}
+function saveProfList(l){rawStore.set('mm_profiles',JSON.stringify(l))}
+const MM_SUFFIX=['Bank','Best','CC','CamH','CamZ','Career','Ctf','Cups','Derby','Gfx','Keys','Koth','Lap','Music','NetName','NetTitle','Pad','Pick','Scr','Sound','Stats','TouchUI','Upg','VolM','VolS'];
+function migrateLegacy(name){if(rawStore.get('mm_migrated'))return;const kn=pkeyName(name);let found=false;for(const s of MM_SUFFIX){let raw=null;try{raw=localStorage.getItem('kmcMt'+s)}catch(e){}if(raw==null)continue;found=true;const nk='mm_'+kn+'_'+s;let has=null;try{has=localStorage.getItem(nk)}catch(e){}if(has==null){try{localStorage.setItem(nk,raw)}catch(e){}try{MEM[nk]=JSON.parse(raw)}catch(e){}}}if(found)rawStore.set('mm_migrated',name)}
+function claimPlayer(name,create){name=cleanName(name);if(!name)return false;const l=profList();if(create&&!l.includes(name)){l.push(name);saveProfList(l)}migrateLegacy(name);rawStore.set('angeles_player',name);PLAYER=name;PKEY=pkeyName(name);reloadProfileState();updPlayerUI();return true}
+function initPlayer(){const cur=rawStore.get('angeles_player');if(!cur)return;const n=cleanName(cur);if(!n)return;if(!profList().includes(n)){const l=profList();l.push(n);saveProfList(l)}migrateLegacy(n);PLAYER=n;PKEY=pkeyName(n)}
+initPlayer();
 function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 
 /* ================= the crew (KM Crew Database) ================= */
@@ -2876,7 +2917,7 @@ function attractStart(){if(!gl||ATTRACT||state!=='menu'||!$('#title').classList.
 function attractStop(){if(!ATTRACT)return;ATTRACT=false;state='menu';document.body.classList.remove('attract')}
 function drawLineup(){const c=$('#lineupT');if(!c)return;const r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(!r.width)return;c.width=r.width*dpr;c.height=r.height*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);
  const n=9,list=[CREW[pick],...CREW.filter(x=>x!==CREW[pick])].slice(0,n),s=Math.min(r.height/175,r.width/(n*150));list.forEach((cc,i)=>{const x=r.width/2+(i%2?1:-1)*Math.ceil(i/2)*150*s-105*s,y=r.height-(i?8*s:0);drawTruck2D(g,cc,x,y,s*(i?1:1.12))})}
-$('#intro').addEventListener('click',()=>{initAudio();toTitle()});
+$('#intro').addEventListener('click',()=>{initAudio();enterTitle()});
 $('#ccSeg').innerHTML=CCS.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ccSel}">${esc(c.n)}</button>`).join('');
 $('#ccSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ccSel=+b.dataset.i;setTimeout(()=>modeInfo(lastMode));uiSfx('tick');store.set('kmcMtCC',ccSel);$('#ccSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function gfxLabel(){document.body.classList.toggle('hq',HQ);$('#gfxSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===(HQ?1:0))))}
@@ -2931,6 +2972,33 @@ function openSettings(from){setFrom=from;show('settings');setLabels();$('#volM')
 function closeSettings(){if(setFrom==='pause'){show('pause');$('#bSet2').focus()}else{show('title');$('#bSettings').focus()}}
 $('#bSettings').onclick=()=>openSettings('title');$('#bSet2').onclick=()=>openSettings('pause');$('#bSetDone').onclick=closeSettings;
 setLabels();
+// ---------- player profiles: UI + live re-sync ----------
+function enterTitle(){if(PLAYER)toTitle();else openProfiles()}
+function updPlayerUI(){const w=$('#pWho');if(w)w.textContent='PLAYER: '+(PLAYER||'—');const b=$('#bPlayer');if(b)b.textContent=PLAYER?'Switch player':'Pick player'}
+function reloadProfileState(){
+ HQ=store.get('kmcMtGfx','high')!=='low';
+ ccSel=store.get('kmcMtCC',1);pick=clamp(store.get('kmcMtPick',0)||0,0,CREW.length-1);
+ camLift=clamp(+store.get('kmcMtCamH',8)||0,-8,30);camZoom=clamp(+store.get('kmcMtCamZ',6)||0,0,30);
+ volS=clamp(+store.get('kmcMtVolS',store.get('kmcMtSound',true)?1:0)||0,0,1);volM=clamp(+store.get('kmcMtVolM',store.get('kmcMtMusic',true)?.3:0)||0,0,1);soundOn=volS>0;musicOn=volM>0;
+ if(master)master.gain.value=.55*volS;if(musG)musG.gain.value=.11*volM;
+ KB=loadMap('kmcMtKeys',KB_DEF,'');GPM=loadMap('kmcMtPad',GP_DEF,-1);
+ tcMode=['auto','show','hide'].includes(store.get('kmcMtTouchUI','auto'))?store.get('kmcMtTouchUI','auto'):'auto';
+ scrSize=clamp(+store.get('kmcMtScr',1)||1,.6,1);
+ $('#ccSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.i===ccSel)));
+ const bn=$('#onName'),bt=$('#onTitle');if(bn)bn.value='';if(bt)bt.value='';
+ setLabels();applyTC();applyScr();helpKeys();pzCamLabels();
+ const e=$('#gBankT');if(e)e.textContent='$'+bank().toLocaleString();
+ if($('#garage').classList.contains('on'))renderGarage();
+ if($('#title').classList.contains('on')){modeInfo(lastMode);drawLineup()}
+}
+function renderProfList(){const L=profList(),el=$('#profList');if(!el)return;el.innerHTML=L.length?L.map(n=>`<button class="btn pbtn${n===PLAYER?' on':''}" type="button" data-p="${esc(n)}">${esc(n)}${n===PLAYER?' · PLAYING':''}</button>`).join(''):'<p class="small" style="text-align:left;max-width:none">No players on this device yet. Create the first one below — any progress already on this device moves into it.</p>'}
+function openProfiles(){renderProfList();const m=$('#profMsg');if(m)m.textContent='';const i=$('#profName');if(i)i.value='';show('profOv');(document.querySelector('#profList .pbtn')||i)?.focus()}
+$('#bPlayer').onclick=()=>{uiSfx('tick');openProfiles()};
+$('#profList').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;if(claimPlayer(b.dataset.p,false)){uiSfx('ding');toTitle()}};
+$('#bProfCreate').onclick=()=>{const v=$('#profName').value;if(!cleanName(v)){$('#profMsg').textContent='Type a name first — letters and numbers, up to 10.';$('#profName').focus();return}if(claimPlayer(v,true)){uiSfx('ding');toTitle()}};
+$('#profName').addEventListener('keydown',e=>{e.stopPropagation();if(e.code==='Enter'){e.preventDefault();$('#bProfCreate').click()}});
+$('#bProfBack').onclick=()=>{if(PLAYER){uiSfx('tick');toTitle()}else $('#profMsg').textContent='Pick or create a player to start.'};
+updPlayerUI();
 // ---------- title: mode card ----------
 const MODEI={
  bCareer:{d:'Two careers. Road Crew is racing and rallies; Wrecking Crew is derbies, King of the Hill and mixed weekends. Finish top 3 in every cup to rank up.',L:()=>CAREERS.map(c=>`${c.name}: ${rankName(c.id)}`),r:()=>'Each rank sets the difficulty for its cups.'},
@@ -3208,7 +3276,7 @@ function menuNav(scr,e){const ae=document.activeElement;
  if(!L.length)return false;let i=L.indexOf(ae);i=i<0?0:(i+d+L.length)%L.length;L[i].focus();if(!L[i].classList.contains('mode'))uiSfx('tick');e.preventDefault();return true}
 addEventListener('keydown',e=>{
  if(bindWait){e.preventDefault();if(e.code==='Escape')setBind(undefined);else if(e.code==='Backspace'||e.code==='Delete')setBind(bindWait.t==='k'?'':-1);else if(bindWait.t==='k')setBind(e.code);return}
- if($('#intro').classList.contains('on')){initAudio();toTitle();e.preventDefault();return}
+ if($('#intro').classList.contains('on')){initAudio();enterTitle();e.preventDefault();return}
  if($('#settings').classList.contains('on')&&e.code==='Escape'){closeSettings();e.preventDefault();return}
  if(!$('#helpP').hidden&&e.code==='Escape'){$('#bHelp').click();$('#bHelp').focus();e.preventDefault();return}
  keys[e.code]=1;const scr=document.querySelector('.scr.on'),inR=!scr&&state!=='menu'&&!ATTRACT;
