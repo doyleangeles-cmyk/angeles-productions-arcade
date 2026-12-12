@@ -71,6 +71,16 @@ kbd{font:900 .85em Nunito,sans-serif;background:linear-gradient(#2c3a38,#1a2322)
 .seg button{font:900 max(11px,2cqh) Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;min-height:36px;padding:0 max(10px,1.6cqw);background:transparent;color:#dfe9e7;border:0;border-radius:99px;cursor:pointer}
 .seg button[aria-pressed=true]{background:linear-gradient(180deg,#ffe48f,#e7b94a);color:#1a1405;box-shadow:0 0 2cqh rgba(231,185,74,.4)}
 .chip{font:900 max(11px,2cqh) Nunito,sans-serif;letter-spacing:.06em;min-height:40px;padding:0 max(12px,1.6cqw);border-radius:99px;border:2px solid var(--line);background:rgba(10,14,15,.7);color:#fff;cursor:pointer}
+/* player profiles */
+#pWho{font:900 max(11px,2cqh) Nunito,sans-serif;letter-spacing:.06em;color:#e7b94a;padding:0 max(4px,.6cqw)}
+#profOv{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(3,7,7,.88);padding:max(10px,3cqh) max(12px,3.5cqw)}
+#profOv[hidden]{display:none}
+#profOv .panel{display:grid;gap:max(8px,1.6cqh);justify-items:stretch;text-align:left;max-height:94%;overflow:auto;width:min(100%,520px)}
+#profList{display:grid;gap:max(6px,1.2cqh);max-height:36cqh;overflow:auto}
+.pbtn{font:900 max(13px,2.6cqh)/1.1 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;min-height:48px;padding:max(8px,1.4cqh) max(14px,2.4cqw);border-radius:max(10px,1.5cqh);border:2px solid var(--line);background:rgba(10,14,15,.85);color:#fff;cursor:pointer;text-align:left}
+.pbtn small{display:block;font-size:.72em;color:#9fc0ba;letter-spacing:.04em;margin-top:2px}
+.pbtn.on{border-color:#e7b94a;color:#e7b94a}
+#profName{text-transform:uppercase}
 /* select */
 #select{justify-content:flex-start}
 .selwrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:max(10px,2cqw);width:100%;flex:1;min-height:0}
@@ -285,7 +295,7 @@ body.touch #spd{right:auto;left:50%;transform:translateX(-50%);bottom:2cqh}
  <section class="scr" id="title">
   <div class="tbar">
    <div class="tag">ANGELES PRODUCTIONS</div>
-   <div class="row"><div class="seg" role="group" aria-label="Speed class" id="ccSeg"></div><button class="chip" id="bScores" type="button">Scores</button><button class="chip" id="bSound" type="button">Sound: on</button></div>
+   <div class="row"><div class="seg" role="group" aria-label="Speed class" id="ccSeg"></div><span id="pWho">PLAYER: —</span><button class="chip" id="tPlayer" type="button">Switch player</button><button class="chip" id="bScores" type="button">Scores</button><button class="chip" id="bSound" type="button">Sound: on</button></div>
   </div>
   <div class="logo">
    <div class="kmc">KCM</div>
@@ -357,7 +367,7 @@ body.touch #spd{right:auto;left:50%;transform:translateX(-50%);bottom:2cqh}
  </section>
 
  <section class="scr" id="scores">
-  <div class="hd"><h2 class="gt">Scoreboard</h2><span class="step">Your career on this device</span></div>
+  <div class="hd"><h2 class="gt">Scoreboard</h2><span class="step">Your career — yours only, under your player name</span></div>
   <div class="scgrid"><div class="panel"><div class="stats" id="scStats"></div></div><div class="panel"><table><thead><tr><th>Event</th><th>Place</th><th class="n">Points</th></tr></thead><tbody id="scLog"></tbody></table></div></div>
   <div class="row"><button class="btn" id="bScBack" type="button">Back</button><button class="btn" id="bScReset" type="button">Reset scores</button></div>
  </section>
@@ -395,6 +405,16 @@ body.touch #spd{right:auto;left:50%;transform:translateX(-50%);bottom:2cqh}
   </div>
   <div class="row"><button class="btn pri" id="bResume" type="button">Resume</button><button class="btn" id="bRestart" type="button">Restart race</button><button class="btn" id="bQuit2" type="button">Quit</button><button class="btn" id="bArcadeK" type="button">Return to Arcade</button></div>
  </section>
+
+ <div id="profOv" hidden>
+  <div class="panel">
+   <h2 class="gt" style="font-size:max(22px,5.5cqh);margin:0">Who's playing?</h2>
+   <p class="small" style="margin:0">Your career, best times, driver and settings live under your name — nobody else's game gets touched.</p>
+   <div id="profList"></div>
+   <input id="profName" class="ontx" maxlength="10" autocomplete="off" placeholder="NEW PLAYER NAME" aria-label="New player name">
+   <div class="row"><button class="btn pri" id="profCreate" type="button">New player</button><button class="btn" id="profClose" type="button">Close</button></div>
+  </div>
+ </div>
 </div>
 <div id="pad" aria-label="Touch controls">
  <div class="joy" id="joy" aria-label="Steering stick"><div class="knob" id="knob"></div></div>
@@ -421,7 +441,30 @@ function circ(g,x,y,r){g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
 function ell(g,x,y,a,b){g.beginPath();g.ellipse(x,y,a,b,0,0,TAU);g.fill()}
 function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function abgr(h){const n=parseInt(h.slice(1),16);return(0xff000000|((n&255)<<16)|(n&0xff00)|(n>>16&255))>>>0}
-const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------------- player profiles (arcade-wide standard) ----------------
+   The current player lives in ONE origin-shared localStorage key,
+   'angeles_player' — a plain name string, written RAW (not JSON) because
+   every game on the arcade origin reads/writes it the same way. This
+   game's own progress is namespaced per player: gk_<PLAYER>_<key>.
+   Legacy un-namespaced keys migrate into the first profile claimed on
+   the device and are never wiped. If localStorage is blocked, state
+   falls back to per-profile in-memory storage (MEM) — never a shared
+   global default. */
+let PLAYER=null,PKEY='';
+const PERPLAYER=['kmcCareer','kmcKartBest','kmcModeBest','kmcKartCC','kmcKartPick','kmcKartSet','kmcKartSound','kmcKartNetName','kmcKartNetTitle'];
+const MEM={};
+function skey(k){return PKEY&&PERPLAYER.indexOf(k)>=0?'gk_'+PKEY+'_'+k:k}
+function rawGet(k){try{const v=localStorage.getItem(k);if(v!=null)return v}catch(e){}return k in MEM?MEM[k]:null}
+function rawSet(k,v){MEM[k]=String(v);try{localStorage.setItem(k,MEM[k])}catch(e){}}
+const store={get(k,d){const raw=rawGet(skey(k));if(raw!=null){try{return JSON.parse(raw)}catch(e){}}return d},set(k,v){let s;try{s=JSON.stringify(v)}catch(e){return}rawSet(skey(k),s)}};
+function cleanName(n){return String(n||'').toUpperCase().replace(/[^A-Z0-9 ]/g,'').replace(/\s+/g,' ').trim().slice(0,10)}
+function keyName(n){return n.replace(/[^A-Z0-9]/g,'_')}
+function profList(){const l=store.get('gk_profiles',[]);return Array.isArray(l)?l:[]}
+function saveProfList(l){store.set('gk_profiles',l)}
+function migrateLegacy(name){if(rawGet('gk_migrated')!=null)return;let has=false;for(const k of PERPLAYER){const v=rawGet(k);if(v!=null){has=true;rawSet('gk_'+keyName(name)+'_'+k,v)}}if(has)rawSet('gk_migrated',name)}
+function claimPlayer(name,create){name=cleanName(name);if(!name)return false;const l=profList();if(create&&l.indexOf(name)<0){l.push(name);saveProfList(l)}migrateLegacy(name);rawSet('angeles_player',name);PLAYER=name;PKEY=keyName(name);reloadPlayerState();return true}
+function initPlayer(){const cur=rawGet('angeles_player');if(!cur)return;const name=cleanName(cur);if(!name)return;const l=profList();if(l.indexOf(name)<0){l.push(name);saveProfList(l)}migrateLegacy(name);PLAYER=name;PKEY=keyName(name)}
+initPlayer();
 
 /* ---------------- the crew (from the KM Crew Database) ---------------- */
 const CREW=[
@@ -1577,7 +1620,7 @@ function renderLobby(){const inRoom=!!NET.code;$('#onJoin').hidden=inRoom;$('#on
  $('#onWait').textContent=host?(hum<2&&(!NET.cfg.fill||solo)?'Waiting for players. Share the room code, or turn on CPU carts to start now.':`${hum} player${hum>1?'s':''} in the room. ${what}.`):`Waiting for the host to start. ${what}${solo?'':NET.cfg.fill?', CPU carts fill empty seats':', no CPU carts'}.`}
 function openOnline(){show('online');{const n=$('#onName');if(!n.value)n.value=store.get('kmcKartNetName','')||'';const tt=$('#onTitle');if(!tt.value)tt.value=store.get('kmcKartNetTitle','')||''}renderLobby();
  if(NET.code){onStatus('Connected');if(netIsHost()&&NET.locked&&!NET.match)netSend({t:'lock',on:false});$('#bOnStart').hidden||$('#bOnStart').focus()}else{netConnect(()=>netSend({t:'list'}));$('#bOnCreate').focus()}}
-/* ---------------- career score: kept on this device ---------------- */
+/* ---------------- career score: kept per player profile ---------------- */
 function award(ev,place,n,pts,online){const C=store.get('kmcCareer',{pts:0,events:0,wins:0,podiums:0,online:0,log:[]});C.pts+=pts;C.events++;if(online)C.online=(C.online||0)+1;if(n>1&&place===0)C.wins++;if(n>1&&place>=0&&place<3)C.podiums++;
  C.log.unshift({ev,place:n>1&&place>=0?place+1:0,n,pts,on:online?1:0});C.log=C.log.slice(0,12);store.set('kmcCareer',C);return pts}
 function renderScores(){const C=store.get('kmcCareer',{pts:0,events:0,wins:0,podiums:0,online:0,log:[]}),B=store.get('kmcModeBest',{}),T=store.get('kmcKartBest',{});
@@ -1609,7 +1652,7 @@ function wireOnline(){
  $('#bOnStart').onclick=()=>netStart();$('#bOnDriver').onclick=()=>{onlinePick=true;pendingMode=null;openSelect()};$('#bBack5').onclick=toTitle;
  $('#onWhat').onchange=e=>{if(!netIsHost())return;const[k,v]=e.target.value.split(':');NET.cfg=netCfgClean({...NET.cfg,kind:k,id:k==='race'?+v:v});netCfgOut();netInfo();renderLobby()};
  $('#onFill').onclick=e=>{const b=e.target.closest('button');if(!b||!netIsHost())return;NET.cfg.fill=+b.dataset.v;netCfgOut();renderLobby();sfx('tick')};
- $('#bOnline').onclick=()=>{initAudio();openOnline()};$('#bScores').onclick=()=>{renderScores();show('scores')};$('#bScBack').onclick=toTitle;
+ $('#bOnline').onclick=()=>{const act=()=>{initAudio();openOnline()};if(needPlayer(act))return;act()};$('#bScores').onclick=()=>{renderScores();show('scores')};$('#bScBack').onclick=toTitle;
  $('#bScReset').onclick=()=>{const b=$('#bScReset');if(b.dataset.arm){store.set('kmcCareer',{pts:0,events:0,wins:0,podiums:0,online:0,log:[]});delete b.dataset.arm;b.textContent='Reset scores';renderScores()}else{b.dataset.arm=1;b.textContent='Press again to reset'}}}
 wireOnline();
 
@@ -1670,7 +1713,23 @@ $('#bSetReset').onclick=()=>{Object.assign(SET,{mus:30,sfx:55,zoom:68,hgt:26});s
 
 /* ---------------- menus ---------------- */
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
-function toTitle(){boot();paused=false;document.body.classList.remove('pz');NET.match=false;NET.lastOnline=false;onlinePick=false;$('#speedfx').classList.remove('on');$('#hud').classList.remove('on');document.body.classList.remove('inrace');show('title');startAttract();$('#bGP').focus()}
+function toTitle(){boot();paused=false;document.body.classList.remove('pz');NET.match=false;NET.lastOnline=false;onlinePick=false;$('#speedfx').classList.remove('on');$('#hud').classList.remove('on');document.body.classList.remove('inrace');show('title');startAttract();updPlayerUI();if(!PLAYER&&!profAutoShown){profAutoShown=true;openProf()}else $('#bGP').focus()}
+
+/* ---------------- player profile UI ---------------- */
+let profAutoShown=false,pendingAct=null;
+function updPlayerUI(){const w=$('#pWho');if(w)w.textContent='PLAYER: '+(PLAYER||'—')}
+function reloadPlayerState(){ccSel=store.get('kmcKartCC',1);pick=clamp(store.get('kmcKartPick',0),0,CREW.length-1);soundOn=store.get('kmcKartSound',true);Object.assign(SET,{mus:30,sfx:55,zoom:68,hgt:26},store.get('kmcKartSet',{}));document.querySelectorAll('#ccSeg button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===ccSel));soundLabel();applySet();const n=$('#onName');if(n)n.value='';const t=$('#onTitle');if(t)t.value='';updPlayerUI()}
+function openProf(){renderProfList();$('#profOv').hidden=false;setTimeout(()=>{const i=$('#profName');if(i)i.focus()},30)}
+function closeProf(){$('#profOv').hidden=true}
+function renderProfList(){$('#profList').innerHTML=profList().map(n=>`<button type="button" class="pbtn${n===PLAYER?' on':''}" data-p="${esc(n)}">${esc(n)}<small>${n===PLAYER?'NOW PLAYING':'TAP TO PLAY AS '+esc(n)}</small></button>`).join('')||'<p class="small" style="margin:0">No players yet — type a name below and hit New player.</p>'}
+function claimAndGo(name,create){if(!claimPlayer(name,create)){$('#profName').focus();return}closeProf();const a=pendingAct;pendingAct=null;if(a)a();else if($('#title').classList.contains('on'))$('#bGP').focus()}
+function needPlayer(act){if(PLAYER)return false;pendingAct=act;openProf();return true}
+$('#tPlayer').onclick=()=>{pendingAct=null;openProf()};
+$('#profList').addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(!b)return;claimAndGo(b.dataset.p,true)});
+$('#profCreate').onclick=()=>{const v=cleanName($('#profName').value);if(!v){$('#profName').focus();return}$('#profName').value='';claimAndGo(v,true)};
+$('#profName').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('#profCreate').click()});
+$('#profClose').onclick=()=>{pendingAct=null;closeProf();if($('#title').classList.contains('on'))$('#bGP').focus()};
+updPlayerUI();
 function drawLineup(){const c=$('#lineupT'),r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(!r.width)return;c.width=r.width*dpr;c.height=r.height*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);g.imageSmoothingEnabled=false;
  const n=CREW.length,s=Math.min(r.height*1.15,r.width/n*2.1);for(let i=0;i<n;i++){const x=(i+.5)*r.width/n,y=r.height-(i%2?s*.16:0);g.drawImage(SPR[CREW[i].id].front,x-s/2,y-s,s,s)}}
 $('#intro').addEventListener('click',()=>{initAudio();toTitle()});
@@ -1679,8 +1738,8 @@ $('#ccSeg').innerHTML=CCS.map((c,i)=>`<button type="button" data-i="${i}" aria-p
 $('#ccSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ccSel=+b.dataset.i;store.set('kmcKartCC',ccSel);$('#ccSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function soundLabel(){$('#bSound').textContent='Sound: '+(soundOn?'on':'off')}soundLabel();
 $('#bSound').onclick=()=>{initAudio();soundOn=!soundOn;store.set('kmcKartSound',soundOn);if(!soundOn)musicStop();else if(state==='attract')musicStart('title');if(master)master.gain.value=soundOn?SET.sfx/100:0;soundLabel()};
-$('#bGP').onclick=()=>{single=false;pendingMode=null;onlinePick=false;openSelect()};$('#bSingle').onclick=()=>{single=true;pendingMode=null;onlinePick=false;openSelect()};
-$('#bModes').onclick=()=>{show('modes');renderModes()};$('#bBack3').onclick=toTitle;
+$('#bGP').onclick=()=>{const act=()=>{single=false;pendingMode=null;onlinePick=false;openSelect()};if(needPlayer(act))return;act()};$('#bSingle').onclick=()=>{const act=()=>{single=true;pendingMode=null;onlinePick=false;openSelect()};if(needPlayer(act))return;act()};
+$('#bModes').onclick=()=>{const act=()=>{show('modes');renderModes()};if(needPlayer(act))return;act()};$('#bBack3').onclick=toTitle;
 function openSelect(){show('select');renderSel();setTimeout(()=>document.querySelector('.card[aria-checked=true]')?.focus(),30)}
 function renderSel(){
  const grid=$('#cgrid');if(!grid.children.length){grid.innerHTML=CREW.map((c,i)=>`<div class="card" role="radio" tabindex="0" data-i="${i}" aria-checked="false" style="--k:${esc(c.kart)}"><canvas width="96" height="96" aria-hidden="true"></canvas><span>${esc(c.short||c.name)}</span></div>`).join('');
