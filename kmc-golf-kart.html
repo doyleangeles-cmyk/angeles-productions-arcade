@@ -300,6 +300,7 @@ body.touch #spd{right:auto;left:50%;transform:translateX(-50%);bottom:2cqh}
     <button class="btn bigbtn" id="bModes" type="button"><b>Party Modes</b><small>Battle, tag, donuts, transport</small></button>
     <button class="btn bigbtn" id="bOnline" type="button"><b>Online</b><small>Host or join a room</small></button>
    </div>
+   <button class="btn" id="bArcadeTitle" type="button">Return to Arcade</button>
    <div class="tfoot">
     <div class="keys"><span><kbd>↑</kbd> gas</span><span><kbd>↓</kbd> brake</span><span><kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>Space</kbd> drift, let go to boost</span><span><kbd>E</kbd> item</span><span><kbd>P</kbd> pause</span></div>
     <div class="keys"><span>Hold gas as "1" fades for a rocket start</span></div>
@@ -1705,6 +1706,7 @@ $('#pauseB').onclick=togglePause;$('#padPause').addEventListener('pointerdown',e
 $('#bRestart').onclick=()=>{paused=false;if(MODE){startMode(MODE.id);return}for(const c of cup.chars)cup.pts[c.id]=cup.pts[c.id];loadRace()};
 $('#bQuit2').onclick=toTitle;
 $('#bArcadeK').onclick=()=>{location.href='https://angeles-productions-arcade.onrender.com/'};
+$('#bArcadeTitle').onclick=()=>{location.href='https://angeles-productions-arcade.onrender.com/'};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused&&(state==='race'||state==='count'))togglePause()});
 // keys
 const keys={};
