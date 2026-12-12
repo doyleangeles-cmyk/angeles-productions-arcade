@@ -4,10 +4,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: CMC arcade cabinet, crude ER humor, radio chatter, Pigeon talking about himself in third person
-   IDEA: a swing-shift CODE 7: Pigeon's 30-minute lunch, eaten on the run across the County Medical rooftops
+/* VOICE: KCM arcade cabinet, crude ER humor, radio chatter, Pigeon talking about himself in third person
+   IDEA: a swing-shift CODE 7: Pigeon's 30-minute lunch, eaten on the run across the Kern County Medical rooftops
    PICTURE: the game itself, sunset over east Bakersfield, Pigeon in black with the gold badge and orange kneepads
-   COLOUR and TYPE: security black, badge gold, hospital teal; Archivo Black + Nunito (the CMC games' own type)
+   COLOUR and TYPE: security black, badge gold, hospital teal; Archivo Black + Nunito (the KCM games' own type)
    LAYOUT: studio band, game cabinet up top, then how to play, the hazards, and Pigeon's badge */
 :root{color-scheme:light dark;--bg:light-dark(#e6f1ef,#0e1a19);--ink:light-dark(#10302d,#e6f1ef);--card:light-dark(#fff,#16302c);--line:light-dark(#10302d,#3a5a55);--mute:light-dark(#4a6662,#a9c2bd);--gold:#e7b94a;--teal:#1f7a74;--blk:#141414}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -318,7 +318,7 @@ function drawSky(){const t=S?S.t:0,sky=g.createLinearGradient(0,0,0,H);sky.addCo
  const mx=S?S.midX:0;for(let k=0;k<2;k++)for(const b of mid){const x=b.x-mx+k*MIDW;if(x>W+20||x+b.w<-60)continue;const top=ROOF_MAX-b.h*2.2;
   g.fillStyle=b.kmc?'#22403d':'#2a3a40';g.fillRect(x,top,b.w,H-top);
   g.fillStyle='rgba(255,214,120,.45)';for(let wy=top+16;wy<ROOF_MAX;wy+=22)for(let wx=x+10;wx<x+b.w-12;wx+=20)if(((wx*7+wy*13+b.seed*31)|0)%5<2)g.fillRect(wx,wy,9,11);
-  if(b.kmc){g.fillStyle='#141414';rr(x+30,top-46,b.w-60,38,6);g.fill();g.fillStyle=GOLD;g.font='20px "Archivo Black",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('COUNTY MEDICAL',x+b.w/2,top-26);g.fillStyle='#c8281e';g.fillRect(x+b.w/2-4,top-70,8,24);g.fillRect(x+b.w/2-12,top-62,24,8)}
+  if(b.kmc){g.fillStyle='#141414';rr(x+30,top-46,b.w-60,38,6);g.fill();g.fillStyle=GOLD;g.font='20px "Archivo Black",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('KERN COUNTY MEDICAL',x+b.w/2,top-26);g.fillStyle='#c8281e';g.fillRect(x+b.w/2-4,top-70,8,24);g.fillRect(x+b.w/2-12,top-62,24,8)}
   if(b.palm){const px=x+b.w+14;g.strokeStyle='#22302f';g.lineWidth=5;g.beginPath();g.moveTo(px,ROOF_MAX+6);g.quadraticCurveTo(px-6,ROOF_MAX-44,px+4,ROOF_MAX-100);g.stroke();g.fillStyle='#22302f';for(let i=0;i<6;i++){g.save();g.translate(px+4,ROOF_MAX-100);g.rotate(i*1.05);g.beginPath();g.ellipse(18,0,22,5,0,0,7);g.fill();g.restore()}}}
 }
 function drawRoof(r){g.fillStyle='#172120';g.fillRect(r.x,r.y,r.w,H-r.y+10);
@@ -398,7 +398,7 @@ function star(cx,cy,r){g.beginPath();for(let i=0;i<10;i++){const a=i/10*6.283-1.
 function drawCar(c){const x=c.x,y=c.y;
  // staff parking stripes and sign
  g.fillStyle='rgba(255,255,255,.55)';g.fillRect(x-24,y-1,4,3);g.fillRect(x+208,y-1,4,3);
- g.fillStyle='#4d5655';g.fillRect(x-58,y-78,4,78);g.fillStyle='#1f7a74';rr(x-86,y-104,62,30,4);g.fill();g.fillStyle='#fff';g.font='900 10px Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('CMC STAFF',x-55,y-95);g.fillText('PARKING',x-55,y-83);
+ g.fillStyle='#4d5655';g.fillRect(x-58,y-78,4,78);g.fillStyle='#1f7a74';rr(x-86,y-104,62,30,4);g.fill();g.fillStyle='#fff';g.font='900 10px Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('KCM STAFF',x-55,y-95);g.fillText('PARKING',x-55,y-83);
  g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.ellipse(x+96,y-1,100,6,0,0,7);g.fill();
  const beam=g.createLinearGradient(x+186,0,x+340,0);beam.addColorStop(0,'rgba(235,245,255,.5)');beam.addColorStop(1,'rgba(235,245,255,0)');g.fillStyle=beam;g.beginPath();g.moveTo(x+184,y-40);g.lineTo(x+340,y-62);g.lineTo(x+340,y-4);g.closePath();g.fill();
  g.save();g.translate(x+144,y-16);g.rotate(c.pitch||0);g.translate(-(x+144),-(y-16));g.translate(0,y);g.scale(1.04,.86);g.translate(0,-y);
