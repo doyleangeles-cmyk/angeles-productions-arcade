@@ -124,35 +124,7 @@ body.intro-lock{overflow:hidden}
     <div class="card wide"><small>Now playing</small><b id="groupLabel" style="font-size:18px">ROUND 1</b><div style="font-size:13px;color:var(--muted);margin-top:4px"><span id="bombsLeft">10 dishes • 1 pt each</span> &nbsp;•&nbsp; <span id="turnLabel">Player 1's turn</span></div></div>
   </div>
 
-  <div class="infohead">
-    <div class="topbar"><div class="brand">Angeles Productions <span>• after the 1981 arcade classic</span></div><div class="pill">Starring Penut • He drops it — you catch it</div></div>
-    <h1>PEANUTS <i>POTLUCK</i></h1>
-    <p class="sub">Potluck day in the Serenity Room — and Penut is working the line, dropping dish after dish over the briefing room. Slide your stack of <strong>three serving trays</strong> under every falling dish and catch it clean. <strong>One miss — the dish splats all over the floor</strong> and you lose the bottom tray. The crew is seated in the back, eating, drinking and chatting — try not to splatter them.</p>
-  </div>
-
-  <div class="grid">
-    <div class="panel">
-      <h2>How Peanuts Potluck plays</h2>
-      <ul>
-        <li><strong>No mid-round pause</strong> — just like the original. The breather is the wait for a button press before each round and after a miss.</li>
-        <li><strong>Miss = regression:</strong> miss in Round 2 or higher and you restart <strong>one round lower, with only half that round</strong> to re-clear. Miss in Round 1 and you simply restart Round 1. <em>Example: miss in Round 4 → catch 15 in Round 3 → back to Round 4.</em></li>
-        <li><strong>Extra tray every 1,000 points</strong> — only if you're missing one, never more than 3, and none are banked.</li>
-        <li><strong>Penut stays where he stopped.</strong> The first dish of a new round drops from the spot he ended the last round — so line up under him before you press the button.</li>
-        <li><strong>His face tells the story:</strong> all concentration while you catch, a big grin when you miss — and at <strong>10,000 points</strong> he's impressed (watch for the surprised “O” face; from then on he stops grinning at your misses). The nose always knows.</li>
-        <li><strong>Max score 999,999.</strong> Clearing Rounds 1–6 cleanly lands on exactly 1,000 points.</li>
-        <li><strong>No music</strong> — the original had none either. Only the sizzle as a dish leaves Penut's hand, the soft plop on a catch, and the chained <em>splat-splat-splat</em> on a miss.</li>
-      </ul>
-      <p style="font-size:13px;color:var(--muted)">Per-round speeds are tuned to the original's ramp — only the Round 8 top rate (≈13 dishes/sec) follows the documented ceiling rate of the game this is based on.</p>
-    </div>
-    <div class="panel">
-      <h2>The 8 Potluck Rounds</h2>
-      <table><thead><tr><th>Round</th><th>Dishes</th><th>Pts / dish</th><th>Full round</th></tr></thead>
-      <tbody id="groupTable"></tbody></table>
-      <p>Round 8 is the ceiling — it repeats forever at the same speed and 8 points a dish until you run out of trays.</p>
-      <h2 style="margin-top:16px">Controls</h2>
-      <p><span class="kbd">Mouse / Touch</span> move — absolute paddle position<br><span class="kbd">←</span> <span class="kbd">→</span> or <span class="kbd">A</span> <span class="kbd">D</span> move fast<br><span class="kbd">Space</span> / tap screen = paddle button<br>Difficulty <strong>A</strong> halves tray width — only advanced catchers.</p>
-    </div>
-  </div>
+  
 
   
 </div>
@@ -175,9 +147,8 @@ var canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 var els={s1:document.getElementById('score1'),s2:document.getElementById('score2'),b1:document.getElementById('buckets1'),b2:document.getElementById('buckets2'),st1:document.getElementById('status1'),st2:document.getElementById('status2'),g:document.getElementById('groupLabel'),left:document.getElementById('bombsLeft'),turn:document.getElementById('turnLabel'),msg:document.getElementById('message'),fire:document.getElementById('fireBtn')};
 
 // group table
-var cum=0,tb=document.getElementById('groupTable'),html='';
-for(var gi=1;gi<=8;gi++){var gg=GROUPS[gi];html+='<tr><td>'+gi+(gi===8?' ∞':'')+'</td><td>'+gg.n+'</td><td>'+gg.pts+'</td><td>'+(gg.n*gg.pts)+'</td></tr>';}
-tb.innerHTML=html;
+var tb=document.getElementById('groupTable');
+if(tb){var cum=0,html='';for(var gi=1;gi<=8;gi++){var gg=GROUPS[gi];html+='<tr><td>'+gi+(gi===8?' ∞':'')+'</td><td>'+gg.n+'</td><td>'+gg.pts+'</td><td>'+(gg.n*gg.pts)+'</td></tr>';}tb.innerHTML=html;}
 
 function makePlayer(idx){return{idx:idx,score:0,buckets:3,group:1,total:GROUPS[1].n,half:false,returnGroup:0,out:false,nextThousand:1000};}
 var players=[makePlayer(0),makePlayer(1)];
