@@ -14,6 +14,7 @@
 a{color:#8ec1ff}
 .wrap{max-width:1440px;margin:0 auto;padding:10px 12px 36px}
 .cabinet{width:min(100%,max(300px,calc((100dvh - 150px)*4/3)));margin:0 auto}
+#slidepad{height:92px;margin:10px 0 2px;border-radius:10px;background:rgba(0,0,0,.20);box-shadow:inset 0 2px 8px rgba(0,0,0,.35);touch-action:none;cursor:ew-resize}
 .hud,.msg,.footer,.infohead{max-width:900px;margin-left:auto;margin-right:auto}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .brand{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow);font-weight:800}
@@ -104,6 +105,7 @@ body.intro-lock{overflow:hidden}
 <div class="wrap">
   <div class="cabinet">
   <div class="stage" id="stage"><canvas id="game" width="800" height="600" aria-label="Peanuts Potluck game screen"></canvas><button class="fs-btn" id="fsBtn" type="button" aria-label="Toggle full screen">⛶ FULLSCREEN</button><div class="rot-hint" id="rotHint" aria-hidden="true">↻ Rotate your phone for a bigger game</div></div>
+  <div id="slidepad" aria-hidden="true"></div>
 
   <div class="controls">
     <button class="btn btn-primary" id="fireBtn">🔴 PRESS PADDLE BUTTON — START</button>
@@ -571,6 +573,10 @@ function pointerToBucket(e){var r=canvas.getBoundingClientRect();var cx=(e.touch
 canvas.addEventListener('mousemove',pointerToBucket);
 canvas.addEventListener('touchstart',function(e){pointerToBucket(e);if(state!=='playing')startWave();e.preventDefault();},{passive:false});
 canvas.addEventListener('touchmove',function(e){pointerToBucket(e);e.preventDefault();},{passive:false});
+var slidepad=document.getElementById('slidepad');
+slidepad.addEventListener('mousemove',pointerToBucket);
+slidepad.addEventListener('touchstart',function(e){pointerToBucket(e);if(state!=='playing')startWave();e.preventDefault();},{passive:false});
+slidepad.addEventListener('touchmove',function(e){pointerToBucket(e);e.preventDefault();},{passive:false});
 canvas.addEventListener('mousedown',function(){if(state!=='playing')startWave();});
 window.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keysDown.left=true;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keysDown.right=true;if(e.code==='Space'){e.preventDefault();if(state!=='playing')startWave();}});
 window.addEventListener('keyup',function(e){if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keysDown.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keysDown.right=false;});
