@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
-<title>Kaboom! — Angeles Productions</title>
+<title>Peanuts Potluck — Angeles Productions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Press+Start+2P&family=Inter:ital,wght@0,400;0,600;0,800;1,400&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0c0e07;--panel:#171a10;--panel2:#1f2314;--olive:#6f7d2e;--olive2:#5a6823;--grey:#8a8a86;--yellow:#ffd923;--red:#ff3b30;--blue:#2f7bff;--cream:#f3ead0;--muted:#a8a48f;--line:#2e331f}
-*{box-sizing:border-box} body{margin:0;background:radial-gradient(900px 500px at 50% -100px, #2a3016 0%, #0c0e07 55%);color:var(--cream);font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(900px 500px at 50% -100px, #33200f 0%, #0c0e07 55%);color:var(--cream);font-family:Inter,system-ui,sans-serif}
 a{color:#8ec1ff}
 .wrap{max-width:1440px;margin:0 auto;padding:10px 12px 36px}
 .cabinet{width:min(100%,max(300px,calc((100dvh - 150px)*4/3)));margin:0 auto}
@@ -88,8 +88,8 @@ body.intro-lock{overflow:hidden}
 </style>
 </head>
 <body>
-<!-- Opening cinematic: studio card, title card, then the bomb barrage -->
-<div class="intro" id="intro" role="dialog" aria-label="Opening: Angeles Productions presents Kaboom!">
+<!-- Opening cinematic: studio card, title card, then the dish barrage -->
+<div class="intro" id="intro" role="dialog" aria-label="Opening: Angeles Productions presents Peanuts Potluck!">
   <canvas id="introCanvas" aria-hidden="true"></canvas>
   <div class="intro-text">
     <div class="intro-studio">
@@ -97,13 +97,13 @@ body.intro-lock{overflow:hidden}
       <div class="studio-rule" aria-hidden="true"></div>
       <div class="presents">presents</div>
     </div>
-    <div class="intro-title" aria-hidden="true">KABOOM<i>!</i></div>
+    <div class="intro-title" aria-hidden="true">PEANUTS<br><i>POTLUCK</i></div>
   </div>
   <button class="skip-intro" id="skipIntro" type="button">Skip intro ›</button>
 </div>
 <div class="wrap">
   <div class="cabinet">
-  <div class="stage" id="stage"><canvas id="game" width="800" height="600" aria-label="Kaboom game screen"></canvas><button class="fs-btn" id="fsBtn" type="button" aria-label="Toggle full screen">⛶ FULLSCREEN</button><div class="rot-hint" id="rotHint" aria-hidden="true">↻ Rotate your phone for a bigger game</div></div>
+  <div class="stage" id="stage"><canvas id="game" width="800" height="600" aria-label="Peanuts Potluck game screen"></canvas><button class="fs-btn" id="fsBtn" type="button" aria-label="Toggle full screen">⛶ FULLSCREEN</button><div class="rot-hint" id="rotHint" aria-hidden="true">↻ Rotate your phone for a bigger game</div></div>
 
   <div class="controls">
     <button class="btn btn-primary" id="fireBtn">🔴 PRESS PADDLE BUTTON — START</button>
@@ -111,50 +111,50 @@ body.intro-lock{overflow:hidden}
     <button class="btn btn-ghost" id="apPauseBtn" type="button">&#9208; Pause</button>
     <button class="btn btn-ghost" id="replayIntroBtn" type="button">🎬 Replay Intro</button>
     <div class="seg" role="group" aria-label="Players"><button id="mode1" class="on">1 PLAYER</button><button id="mode2">2 PLAYERS</button></div>
-    <div class="seg" role="group" aria-label="Difficulty"><button id="diffB" class="on">Difficulty B — Full buckets</button><button id="diffA">Difficulty A — Half buckets</button></div>
+    <div class="seg" role="group" aria-label="Difficulty"><button id="diffB" class="on">Difficulty B — Full trays</button><button id="diffA">Difficulty A — Half trays</button></div>
     <button class="btn btn-ghost" id="soundBtn">🔊 Sound ON</button>
     <a class="btn btn-ghost" href="https://angeles-productions-arcade.onrender.com" style="text-decoration:none">🕹 Back to Arcade</a>
   </div>
   </div><!-- /cabinet -->
-  <div class="msg" id="message"><strong>How to start:</strong> Position your buckets under the Bomber, then press the red paddle button (or tap the screen / press <span class="kbd">Space</span>). Move with your <strong>mouse or finger</strong> — like the original paddle, your position <em>is</em> the bucket position. Arrow keys work too.</div>
+  <div class="msg" id="message"><strong>How to start:</strong> Position your trays under Penut, then press the red paddle button (or tap the screen / press <span class="kbd">Space</span>). Move with your <strong>mouse or finger</strong> — like the original paddle, your position <em>is</em> the tray position. Arrow keys work too.</div>
 
   <div class="hud">
-    <div class="card p1"><small>Player 1 — Yellow</small><b id="score1">0</b> <span id="buckets1" style="font-size:18px">🪣🪣🪣</span><div style="font-size:12px;color:var(--muted);margin-top:4px" id="status1">Ready</div></div>
+    <div class="card p1"><small>Player 1 — Yellow</small><b id="score1">0</b> <span id="buckets1" style="font-size:18px">🍽️🍽️🍽️</span><div style="font-size:12px;color:var(--muted);margin-top:4px" id="status1">Ready</div></div>
     <div class="card p2"><small>Player 2 — Red</small><b id="score2">—</b> <span id="buckets2" style="font-size:18px"></span><div style="font-size:12px;color:var(--muted);margin-top:4px" id="status2">1-player game</div></div>
-    <div class="card wide"><small>Now playing</small><b id="groupLabel" style="font-size:18px">GROUP 1</b><div style="font-size:13px;color:var(--muted);margin-top:4px"><span id="bombsLeft">10 bombs • 1 pt each</span> &nbsp;•&nbsp; <span id="turnLabel">Player 1's turn</span></div></div>
+    <div class="card wide"><small>Now playing</small><b id="groupLabel" style="font-size:18px">ROUND 1</b><div style="font-size:13px;color:var(--muted);margin-top:4px"><span id="bombsLeft">10 dishes • 1 pt each</span> &nbsp;•&nbsp; <span id="turnLabel">Player 1's turn</span></div></div>
   </div>
 
   <div class="infohead">
-    <div class="topbar"><div class="brand">Angeles Productions <span>• Activision, 1981 — recreated</span></div><div class="pill">Designed by Larry Kaplan • Bomber by David Crane</div></div>
-    <h1>KABOOM<i>!</i></h1>
-    <p class="sub">The Mad Bomber is loose on the prison wall. Slide your stack of <strong>three water buckets</strong> under every lit bomb and douse the fuse. <strong>One miss — every bomb on screen explodes</strong> and you lose the bottom bucket.</p>
+    <div class="topbar"><div class="brand">Angeles Productions <span>• after the 1981 arcade classic</span></div><div class="pill">Starring Penut • He drops it — you catch it</div></div>
+    <h1>PEANUTS <i>POTLUCK</i></h1>
+    <p class="sub">Potluck day in the Serenity Room — and Penut is working the line, dropping dish after dish over the briefing room. Slide your stack of <strong>three serving trays</strong> under every falling dish and catch it clean. <strong>One miss — the dish splats all over the floor</strong> and you lose the bottom tray. The crew is seated in the back, eating, drinking and chatting — try not to splatter them.</p>
   </div>
 
   <div class="grid">
     <div class="panel">
-      <h2>Faithful to the 1981 original</h2>
+      <h2>How Peanuts Potluck plays</h2>
       <ul>
-        <li><strong>No mid-wave pause</strong> — just like the 2600. The breather is the wait for a button press before each group and after a miss.</li>
-        <li><strong>Miss = regression:</strong> miss in Group 2 or higher and you restart <strong>one group lower, with only half that group</strong> to re-clear. Miss in Group 1 and you simply restart Group 1. <em>Manual example: miss in Group 4 → catch 15 in Group 3 → back to Group 4.</em></li>
-        <li><strong>Extra bucket every 1,000 points</strong> — only if you're missing one, never more than 3, and none are banked.</li>
-        <li><strong>The Bomber stays where he stopped.</strong> The first bomb of a new group drops from the spot he ended the last group — so line up under him before you press the button.</li>
-        <li><strong>His face tells the story:</strong> frown while you catch, grin &amp; giggle when you miss — and at <strong>10,000 points</strong> he's impressed (watch for the surprised “O” face; from then on he stops smiling at your misses).</li>
-        <li><strong>Max score 999,999.</strong> Clearing Groups 1–6 cleanly lands on exactly 1,000 points. 3,000 points was the score for Activision's “Bucket Brigade” patch.</li>
-        <li><strong>No music</strong> — the 2600 original had none. Only fuse fizzle, the splash on a catch, and the chained <em>ka-ka-kaboom</em> on a miss. (The 1812 Overture belongs to the later 5200 / 8-bit version — not this one.)</li>
+        <li><strong>No mid-round pause</strong> — just like the original. The breather is the wait for a button press before each round and after a miss.</li>
+        <li><strong>Miss = regression:</strong> miss in Round 2 or higher and you restart <strong>one round lower, with only half that round</strong> to re-clear. Miss in Round 1 and you simply restart Round 1. <em>Example: miss in Round 4 → catch 15 in Round 3 → back to Round 4.</em></li>
+        <li><strong>Extra tray every 1,000 points</strong> — only if you're missing one, never more than 3, and none are banked.</li>
+        <li><strong>Penut stays where he stopped.</strong> The first dish of a new round drops from the spot he ended the last round — so line up under him before you press the button.</li>
+        <li><strong>His face tells the story:</strong> all concentration while you catch, a big grin when you miss — and at <strong>10,000 points</strong> he's impressed (watch for the surprised “O” face; from then on he stops grinning at your misses). The nose always knows.</li>
+        <li><strong>Max score 999,999.</strong> Clearing Rounds 1–6 cleanly lands on exactly 1,000 points.</li>
+        <li><strong>No music</strong> — the original had none either. Only the sizzle as a dish leaves Penut's hand, the soft plop on a catch, and the chained <em>splat-splat-splat</em> on a miss.</li>
       </ul>
-      <p style="font-size:13px;color:var(--muted)">Per-group pixel/frame speeds were never published — only the Group 8 top rate (≈13 bombs/sec) is documented — so the speeds for Groups 1–7 here are tuned by feel to the original's ramp, as any recreation must.</p>
+      <p style="font-size:13px;color:var(--muted)">Per-round speeds are tuned to the original's ramp — only the Round 8 top rate (≈13 dishes/sec) follows the documented ceiling rate of the game this is based on.</p>
     </div>
     <div class="panel">
-      <h2>The 8 Bomb Groups</h2>
-      <table><thead><tr><th>Group</th><th>Bombs</th><th>Pts / bomb</th><th>Full group</th></tr></thead>
+      <h2>The 8 Potluck Rounds</h2>
+      <table><thead><tr><th>Round</th><th>Dishes</th><th>Pts / dish</th><th>Full round</th></tr></thead>
       <tbody id="groupTable"></tbody></table>
-      <p>Group 8 is the ceiling — it repeats forever at the same speed and 8 points a bomb until you run out of buckets.</p>
+      <p>Round 8 is the ceiling — it repeats forever at the same speed and 8 points a dish until you run out of trays.</p>
       <h2 style="margin-top:16px">Controls</h2>
-      <p><span class="kbd">Mouse / Touch</span> move — absolute paddle position<br><span class="kbd">←</span> <span class="kbd">→</span> or <span class="kbd">A</span> <span class="kbd">D</span> move fast<br><span class="kbd">Space</span> / tap screen = paddle button<br>Difficulty <strong>A</strong> halves bucket width — “only advanced players,” per the manual.</p>
+      <p><span class="kbd">Mouse / Touch</span> move — absolute paddle position<br><span class="kbd">←</span> <span class="kbd">→</span> or <span class="kbd">A</span> <span class="kbd">D</span> move fast<br><span class="kbd">Space</span> / tap screen = paddle button<br>Difficulty <strong>A</strong> halves tray width — only advanced catchers.</p>
     </div>
   </div>
 
-  <p class="footer">Sources — original 1981 manual: <a href="https://www.atariage.com/2600/manuals_old/kaboom!.html" target="_blank" rel="noopener">AtariAge transcription</a> and <a href="https://www.gamingalexandria.com/highquality/atari2600/Kaboom%20(Atari%202600)/Kaboom!%20-%20Manual.pdf" target="_blank" rel="noopener">Gaming Alexandria scan (AG-010-03 Rev 1)</a> • Layout verified in a live emulator run, 2026-10-29: <a href="https://atarionline.org/atari-2600/kaboom" target="_blank" rel="noopener">AtariOnline / Javatari</a> • Kaplan interview: <a href="https://retroisle.com/atari/vcs/Articles/larrykaplaninterview.php" target="_blank" rel="noopener">Retro Isle / Digital Press</a> • Look &amp; motion checked against original gameplay footage (0:30 mark): <a href="https://www.youtube.com/watch?v=QZv9NV_Whmo" target="_blank" rel="noopener">YouTube — Kaboom! gameplay</a> • Contemporary reviews: <a href="http://vgpavilion.com/mags/1982/12/joystik/kaboom/" target="_blank" rel="noopener">Joystik, Dec 1982</a>, <a href="https://www.honestgamers.com/7651/atari-2600/kaboom/review.html" target="_blank" rel="noopener">HonestGamers (2008)</a>. Unofficial fan recreation for play — not affiliated with Activision.</p>
+  <p class="footer">Sources — original 1981 manual: <a href="https://www.atariage.com/2600/manuals_old/kaboom!.html" target="_blank" rel="noopener">AtariAge transcription</a> and <a href="https://www.gamingalexandria.com/highquality/atari2600/Kaboom%20(Atari%202600)/Kaboom!%20-%20Manual.pdf" target="_blank" rel="noopener">Gaming Alexandria scan (AG-010-03 Rev 1)</a> • Layout verified in a live emulator run, 2026-10-29: <a href="https://atarionline.org/atari-2600/kaboom" target="_blank" rel="noopener">AtariOnline / Javatari</a> • Kaplan interview: <a href="https://retroisle.com/atari/vcs/Articles/larrykaplaninterview.php" target="_blank" rel="noopener">Retro Isle / Digital Press</a> • Look &amp; motion checked against original gameplay footage (0:30 mark): <a href="https://www.youtube.com/watch?v=QZv9NV_Whmo" target="_blank" rel="noopener">YouTube — original gameplay</a> • Contemporary reviews: <a href="http://vgpavilion.com/mags/1982/12/joystik/kaboom/" target="_blank" rel="noopener">Joystik, Dec 1982</a>, <a href="https://www.honestgamers.com/7651/atari-2600/kaboom/review.html" target="_blank" rel="noopener">HonestGamers (2008)</a>. Unofficial fan recreation for play — not affiliated with Activision.</p>
 </div>
 
 <script>
@@ -185,7 +185,10 @@ var mode=1,current=0,difficulty='B',soundOn=true;
 var state='idle'; // idle | playing | missWait | groupWait | turnWait | gameover
 var bomber={x:400,dir:1,face:'frown',faceUntil:0,run:0};
 var flash=0;
-var bombs=[],particles=[],splashes=[];
+var bombs=[],particles=[],splashes=[],splats=[];
+var DISHES=['spaghetti','chicken','koolaid','watermelon','sandwich','taco','burrito'];
+var DISH_COLORS={spaghetti:['#c23b22','#e8c07a','#fff2c0'],chicken:['#a85f24','#8a4d1a','#e8c07a'],koolaid:['#d92c20','#ff5a4d','#ffb3ab'],watermelon:['#2f8f3e','#e33f4e','#1d5c28'],sandwich:['#e8c07a','#7fae4c','#fff2c0'],taco:['#e0aa3e','#c23b22','#7fae4c'],burrito:['#d9a75a','#8a5a22','#e8c07a']};
+var PENUT_LINES=['Yep. Yep. Yep.','No hair, no problem. Nothing to grab.','The nose knows.','Hey there.','Overtime is drying up. Pick it up while you can.'];
 var bucketX=400,keys={};
 var dropped=0,caught=0,dropTimer=0,reversalTimer=0,shake=0,time=0,lastTs=0;
 var keysDown={};
@@ -207,7 +210,7 @@ function sfxGiggle(){tone(700,950,.09,.07,'square');setTimeout(function(){tone(8
 function sfxBucket(){tone(300,600,.15,.14);setTimeout(function(){tone(450,750,.15,.12);},90);}
 
 // ---------- game flow ----------
-function resetGame(){players=[makePlayer(0),makePlayer(1)];current=0;bombs=[];particles=[];dropped=0;caught=0;bomber.x=400;bomber.dir=1;bomber.face='frown';bucketX=400;state='idle';updateHUD();say('<strong>Ready.</strong> Buckets under the Bomber, then press the red paddle button — Group 1, 10 bombs, 1 point each.');els.fire.textContent='🔴 PRESS PADDLE BUTTON — START';}
+function resetGame(){players=[makePlayer(0),makePlayer(1)];current=0;bombs=[];particles=[];splats=[];dropped=0;caught=0;bomber.x=400;bomber.dir=1;bomber.face='frown';bucketX=400;state='idle';updateHUD();say('<strong>Ready.</strong> Trays under Penut, then press the red paddle button — Round 1, 10 dishes, 1 point each. Penut says: <em>&quot;Yep. Yep. Yep.&quot;</em>');els.fire.textContent='🔴 PRESS PADDLE BUTTON — START';}
 function startWave(){
   if(kbPaused)return;
   if(state==='playing')return;
@@ -215,25 +218,25 @@ function startWave(){
   ac();
   bombs=[];particles=[];dropped=0;caught=0;dropTimer=350;reversalTimer=0;
   state='playing';bomber.face=(P().score>=10000?'wow':'frown');
-  say('<strong>Group '+P().group+' — go!</strong> Catch all '+P().total+' bombs. '+GROUPS[P().group].pts+' point'+(GROUPS[P().group].pts>1?'s':'')+' each.');
-  els.fire.textContent='💣 BOMBS AWAY…';updateHUD();
+  say('<strong>Round '+P().group+' — go!</strong> Catch all '+P().total+' dishes. '+GROUPS[P().group].pts+' point'+(GROUPS[P().group].pts>1?'s':'')+' each.');
+  els.fire.textContent='🍽️ DISHES AWAY…';updateHUD();
 }
 function completeGroup(){
   state='groupWait';bombs=[];
   var p=P();
   var nextMsg='';
-  if(p.half){p.group=p.returnGroup;p.total=GROUPS[p.group].n;p.half=false;nextMsg='Half-group cleared — back up to <strong>Group '+p.group+'</strong> ('+p.total+' bombs).';}
-  else if(p.group<8){p.group++;p.total=GROUPS[p.group].n;nextMsg='Next: <strong>Group '+p.group+'</strong> — '+p.total+' bombs at '+GROUPS[p.group].pts+' pts each. Faster.';}
-  else{p.total=GROUPS[8].n;nextMsg='<strong>Group 8 again</strong> — top speed, 150 bombs, 8 pts each. It never gets faster. It never stops.';}
+  if(p.half){p.group=p.returnGroup;p.total=GROUPS[p.group].n;p.half=false;nextMsg='Half-round cleared — back up to <strong>Round '+p.group+'</strong> ('+p.total+' dishes).';}
+  else if(p.group<8){p.group++;p.total=GROUPS[p.group].n;nextMsg='Next: <strong>Round '+p.group+'</strong> — '+p.total+' dishes at '+GROUPS[p.group].pts+' pts each. Faster.';}
+  else{p.total=GROUPS[8].n;nextMsg='<strong>Round 8 again</strong> — top speed, 150 dishes, 8 pts each. It never gets faster. It never stops.';}
   bomber.face=(p.score>=10000?'wow':'frown');
-  say('<strong>Group cleared!</strong> Score: '+fmt(p.score)+'. '+nextMsg+' Press the paddle button when ready — the Bomber starts from where he\'s standing.');
-  els.fire.textContent='🔴 PRESS PADDLE BUTTON — NEXT GROUP';updateHUD();
+  say('<strong>Round cleared!</strong> Score: '+fmt(p.score)+'. '+nextMsg+' Press the paddle button when ready — Penut starts from where he\'s standing.');
+  els.fire.textContent='🔴 PRESS PADDLE BUTTON — NEXT ROUND';updateHUD();
 }
 function miss(){
   var n=Math.max(1,bombs.length);
   // explosions for every bomb on screen — footage: chained flickering flash at ground + each bomb
-  bombs.forEach(function(b){spawnExplosion(b.x,b.y);});
-  spawnExplosion(bombs.length?bombs[bombs.length-1].x:400,WALL_BOTTOM-10);
+  bombs.forEach(function(b){spawnSplat(b.x,b.type);spawnExplosion(b.x,WALL_BOTTOM-16,DISH_COLORS[b.type]);});
+  if(!bombs.length)spawnSplat(400,'koolaid');
   bombs=[];shake=16;flash=260;sfxExplode(n);
   var p=P();p.buckets--;
   var impressed=p.score>=10000;
@@ -241,26 +244,27 @@ function miss(){
   else bomber.face='wow';
   if(p.buckets<=0){
     p.out=true;
-    if(mode===2&&!players[1-current].out){state='turnWait';setTimeout(switchTurn,1400);say('<strong>KA-KA-KABOOM!</strong> Player '+(current+1)+' is out of buckets! Switching turns…');}
-    else{state='gameover';var w=mode===2?(players[0].score===players[1].score?'Tie game!':(players[0].score>players[1].score?'Player 1':'Player 2')+' wins!'):'';say('<strong>KA-KA-KABOOM! Game over.</strong> Final score: '+fmt(p.score)+'. '+w+' Press Game Reset to play again.');}
+    if(mode===2&&!players[1-current].out){state='turnWait';setTimeout(switchTurn,1400);say('<strong>SPLAT!</strong> Player '+(current+1)+' is out of trays! Switching turns…');}
+    else{state='gameover';var w=mode===2?(players[0].score===players[1].score?'Tie game!':(players[0].score>players[1].score?'Player 1':'Player 2')+' wins!'):'';say('<strong>SPLAT! Game over.</strong> Final score: '+fmt(p.score)+'. '+w+' Penut: <em>&quot;'+PENUT_LINES[(Math.random()*PENUT_LINES.length)|0]+'&quot;</em> Press Game Reset to play again.');}
   }else{
     state='missWait';
     var missedGroup=p.group;
     if(missedGroup>1){p.returnGroup=missedGroup;p.group=missedGroup-1;p.total=Math.ceil(GROUPS[p.group].n/2);p.half=true;}
     else{p.group=1;p.total=GROUPS[1].n;p.half=false;}
-    say('<strong>KA-KA-KABOOM!</strong> Every bomb on screen exploded — bottom bucket gone ('+p.buckets+' left). '+(missedGroup>1?'You drop to <strong>Group '+p.group+'</strong> — catch just '+p.total+' to climb back to Group '+missedGroup+'.':'You restart <strong>Group 1</strong>.')+' Press the paddle button to go again.');
+    say('<strong>SPLAT!</strong> Every dish on screen splatted all over the floor — bottom tray gone ('+p.buckets+' left). Penut: <em>&quot;'+PENUT_LINES[(Math.random()*PENUT_LINES.length)|0]+'&quot;</em> '+(missedGroup>1?'You drop to <strong>Round '+p.group+'</strong> — catch just '+p.total+' to climb back to Round '+missedGroup+'.':'You restart <strong>Round 1</strong>.')+' Press the paddle button to go again.');
   }
   els.fire.textContent='🔴 PRESS PADDLE BUTTON — GO AGAIN';updateHUD();
 }
-function switchTurn(){current=1-current;bucketX=bomber.x;state='idle';bomber.face='frown';say('<strong>Player '+(current+1)+'\'s turn.</strong> Group '+P().group+', score '+fmt(P().score)+'. Line up under the Bomber and press the paddle button.');els.fire.textContent='🔴 PRESS PADDLE BUTTON — START';updateHUD();}
+function switchTurn(){current=1-current;bucketX=bomber.x;state='idle';bomber.face='frown';say('<strong>Player '+(current+1)+'\'s turn.</strong> Round '+P().group+', score '+fmt(P().score)+'. Line up under Penut and press the paddle button.');els.fire.textContent='🔴 PRESS PADDLE BUTTON — START';updateHUD();}
 function checkThousand(p){
   if(p.score>=p.nextThousand){
     var crossed=p.nextThousand;p.nextThousand+=1000;
-    if(p.buckets<3){p.buckets++;sfxBucket();say('<strong>'+fmt(crossed)+' points — bucket restored!</strong> Back to '+p.buckets+' buckets. Keep catching!');}
+    if(p.buckets<3){p.buckets++;sfxBucket();say('<strong>'+fmt(crossed)+' points — tray restored!</strong> Back to '+p.buckets+' trays. Keep catching!');}
   }
 }
-function spawnExplosion(x,y){for(var i=0;i<16;i++){var a=Math.random()*Math.PI*2,s=40+Math.random()*170;particles.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,life:.55+Math.random()*.3,t:0,col:['#ffd923','#ff7a1a','#ff3b30','#fff2c0'][i%4],r:3+Math.random()*5});}}
-function spawnSplash(x,y){for(var i=0;i<16;i++){particles.push({x:x+(Math.random()*36-18),y:y,vx:Math.random()*130-65,vy:-70-Math.random()*140,life:.45,t:0,col:i%3?'#7fd4ff':'#dff4ff',r:2+Math.random()*3,water:true});}}
+function spawnExplosion(x,y,cols){cols=cols||['#c23b22','#e8c07a','#7fae4c','#fff2c0'];for(var i=0;i<16;i++){var a=Math.random()*Math.PI*2,s=40+Math.random()*170;particles.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,life:.55+Math.random()*.3,t:0,col:cols[i%cols.length],r:3+Math.random()*5});}}
+function spawnSplat(x,type){var cols=DISH_COLORS[type]||DISH_COLORS.spaghetti;splats.push({x:x,y:WALL_BOTTOM-4,type:type,t:0,life:4.5,r:17+Math.random()*11,seed:Math.random()*20,cols:cols});for(var k=0;k<3;k++){splats.push({x:x+(Math.random()*76-38),y:WALL_BOTTOM-3,type:type,t:0,life:3.6+Math.random(),r:6+Math.random()*6,seed:Math.random()*20,cols:cols});}}
+function spawnSplash(x,y){for(var i=0;i<16;i++){particles.push({x:x+(Math.random()*36-18),y:y,vx:Math.random()*130-65,vy:-70-Math.random()*140,life:.45,t:0,col:i%3?'#ffe9a8':'#fff6da',r:2+Math.random()*3,water:true});}}
 
 // ---------- update ----------
 function update(dt){
@@ -272,6 +276,7 @@ function update(dt){
   var bw=bucketW();bucketX=Math.max(bw/2+6,Math.min(W-bw/2-6,bucketX));
   // particles
   particles=particles.filter(function(pt){pt.t+=dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vy+=(pt.water?340:520)*dt;return pt.t<pt.life;});
+  splats=splats.filter(function(sp){sp.t+=dt;return sp.t<sp.life;});
   if(shake>0)shake=Math.max(0,shake-dt*30);
   if(flash>0)flash-=dt*1000;
   if(state!=='playing')return;
@@ -292,7 +297,7 @@ function update(dt){
   // dropping
   if(dropped<p.total){
     dropTimer-=dt*1000;
-    if(dropTimer<=0){bombs.push({x:bomber.x+26*bomber.dir,y:82,vy:cfg.fall*(0.94+Math.random()*0.12)});dropped++;dropTimer=cfg.drop;sfxFizzle();}
+    if(dropTimer<=0){bombs.push({x:bomber.x+26*bomber.dir,y:82,vy:cfg.fall*(0.94+Math.random()*0.12),type:DISHES[(Math.random()*DISHES.length)|0]});dropped++;dropTimer=cfg.drop;sfxFizzle();}
   }
   // bombs fall straight down
   var bw2=bucketW(),tops=bucketTops();
@@ -311,90 +316,258 @@ function update(dt){
 function bucketTops(){var tops=[],bottomY=WALL_BOTTOM-26;for(var i=0;i<3;i++)tops.push(bottomY-(2-i)*24-16);return tops;} // top bucket first
 
 // ---------- drawing ----------
-function drawBomber(x){
+// ---------- the crew in the background: Serenity Room potluck ----------
+// Seated figures are drawn dimmed (globalAlpha .6) behind the play field.
+function drawSeatedFig(x,ty,s,kind,phase){
+  var skins={burger:'#d9a77f',gurty:'#e1a882',belbo:'#b57a4c',ballstrum:'#c08a5e',crystal:'#7a4a2c',dezzy:'#c08a5e',garcia:'#b57a4c'};
+  var skin=skins[kind]||'#d9a77f';
+  var bobY=Math.sin(time*0.0011+phase)*1.6;
+  var headY=ty-46*s+bobY;
+  var lift=Math.max(0,Math.sin(time*0.0009+phase*1.7));
+  ctx.save();ctx.translate(x,0);
+  // chair back
+  ctx.fillStyle='#3a2c1e';ctx.fillRect(-20*s,ty-56*s,40*s,42*s);
+  // torso
+  var tw=(kind==='gurty'?27:(kind==='garcia'?25:(kind==='burger'?24:(kind==='ballstrum'?17:20))))*s;
+  ctx.fillStyle=kind==='crystal'?'#5b2a72':(kind==='belbo'?'#191919':'#2b3040');
+  ctx.beginPath();ctx.moveTo(-tw,ty);ctx.lineTo(-tw*0.82,ty-32*s);ctx.quadraticCurveTo(0,ty-41*s,tw*0.82,ty-32*s);ctx.lineTo(tw,ty);ctx.closePath();ctx.fill();
+  if(kind==='crystal'){ctx.strokeStyle='#e0ae35';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,ty-24*s,8*s,0.2*Math.PI,0.8*Math.PI);ctx.stroke();} // gold chain
+  // arm lifting a cup / fork / hand on a slow cycle
+  var hx=17*s,hy=ty-13*s-lift*15*s;
+  ctx.strokeStyle=skin;ctx.lineWidth=4.5*s;ctx.beginPath();ctx.moveTo(11*s,ty-25*s);ctx.lineTo(hx,hy);ctx.stroke();
+  if(kind==='dezzy'||kind==='gurty'){
+    ctx.fillStyle='#f4f1e6';ctx.fillRect(hx-3.5,hy-9,7,9);ctx.fillStyle='#6b4a2a';ctx.fillRect(hx-3.5,hy-9,7,2.5); // coffee / mug
+  }else if(kind==='crystal'||kind==='ballstrum'){
+    ctx.fillStyle=skin;ctx.beginPath();ctx.arc(hx,hy,3*s,0,7);ctx.fill(); // gesturing hand
+  }else{
+    ctx.strokeStyle='#cfd3da';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx+2,hy-8);ctx.stroke(); // fork
+  }
+  // ---- head ----
+  if(kind==='crystal'){ctx.fillStyle='#17100c';ctx.beginPath();ctx.arc(0,headY-3*s,17.5*s,0,7);ctx.fill(); // huge afro behind the face
+    ctx.fillStyle='#e0ae35';ctx.fillRect(9*s,headY-19*s,3,8*s);} // gold afro pick
+  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(0,headY,12.5*s,0,7);ctx.fill();
+  if(kind==='burger'){
+    ctx.fillStyle='#9a6a3e';ctx.beginPath();ctx.ellipse(0,headY+6.5*s,10*s,7.5*s,0,0,7);ctx.fill(); // big fluffy beard
+    ctx.fillStyle='#22262f';ctx.beginPath();ctx.arc(0,headY-6*s,12.5*s,Math.PI,0);ctx.fill();ctx.fillRect(-13*s,headY-7*s,26*s,3*s); // cap, always on
+  }else if(kind==='gurty'){
+    ctx.fillStyle='#1d1410';ctx.beginPath();ctx.arc(0,headY-5*s,12.5*s,Math.PI,0);ctx.fill(); // short hair
+    ctx.fillStyle='#3a2416';ctx.fillRect(-9*s,headY+4*s,18*s,8.5*s); // square beard
+    ctx.strokeStyle='#241a12';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-8*s,headY-6*s);ctx.lineTo(-3*s,headY-7.5*s);ctx.moveTo(3*s,headY-7.5*s);ctx.lineTo(8*s,headY-6*s);ctx.stroke(); // brows shot way up — always surprised
+  }else if(kind==='belbo'){
+    ctx.fillStyle='#0e0b0a';ctx.beginPath();ctx.ellipse(0,headY-11*s,11.5*s,6.5*s,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(0,headY-5*s,12.5*s,Math.PI,0);ctx.fill(); // slick pompadour
+  }else if(kind==='ballstrum'){
+    ctx.fillStyle='#120c0a';ctx.beginPath();ctx.arc(0,headY-5*s,12.5*s,Math.PI,0);ctx.fill(); // short black hair
+    ctx.fillStyle='rgba(240,120,120,.55)';ctx.beginPath();ctx.arc(-8*s,headY+4*s,3.4*s,0,7);ctx.arc(8*s,headY+4*s,3.4*s,0,7);ctx.fill(); // rosy cheeks
+    ctx.strokeStyle='#120c0a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-7*s,headY+3.5*s);ctx.quadraticCurveTo(0,headY+6.5*s,7*s,headY+2.5*s);ctx.stroke(); // upturned curly mustache
+    ctx.fillStyle='#120c0a';ctx.beginPath();ctx.moveTo(-2.6*s,headY+8*s);ctx.lineTo(2.6*s,headY+8*s);ctx.lineTo(0,headY+12.5*s);ctx.closePath();ctx.fill(); // pointy little goatee
+  }else if(kind==='crystal'){
+    ctx.fillStyle='#111';ctx.fillRect(-12*s,headY-4*s,24*s,6*s); // sunglasses
+  }else if(kind==='dezzy'){
+    ctx.fillStyle='#5a3a22';[-7,0,7].forEach(function(dx){ctx.beginPath();ctx.arc(dx*s,headY-9*s,5*s,0,7);ctx.fill();}); // curly top
+    ctx.strokeStyle='#4a2c14';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(0,headY+2*s,6.5*s,0.15*Math.PI,0.85*Math.PI);ctx.stroke(); // big silly grin
+  }else if(kind==='garcia'){
+    ctx.fillStyle='#141414';ctx.beginPath();ctx.arc(0,headY-5*s,12.5*s,Math.PI,0);ctx.fill();ctx.fillRect(-21*s,headY-7*s,9*s,3.5*s); // backwards cap, brim behind
+  }
+  if(kind!=='crystal'&&kind!=='dezzy'){ // eyes (Dezzy's grin + Crystal's shades carry their faces)
+    ctx.fillStyle='#241a12';ctx.beginPath();ctx.arc(-4.5*s,headY-1*s,1.7*s,0,7);ctx.arc(4.5*s,headY-1*s,1.7*s,0,7);ctx.fill();
+  }
+  if(kind==='garcia'){ // Crackers the tuxedo cat, on his shoulder, always touching him
+    var cx=tw*0.78,cy=ty-38*s+bobY;
+    ctx.strokeStyle='#151515';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(cx+7*s,cy+6*s);ctx.quadraticCurveTo(cx+13*s,cy+2*s,cx+11*s,cy-6*s);ctx.stroke(); // tail
+    ctx.fillStyle='#151515';ctx.beginPath();ctx.ellipse(cx,cy,8*s,6*s,0,0,7);ctx.fill(); // body
+    ctx.fillStyle='#f4f1e6';ctx.beginPath();ctx.ellipse(cx-2*s,cy+2*s,3.4*s,3.8*s,0,0,7);ctx.fill(); // white chest
+    ctx.beginPath();ctx.arc(cx-4*s,cy-7*s,4.6*s,0,7);ctx.fillStyle='#151515';ctx.fill(); // head
+    ctx.beginPath();ctx.moveTo(cx-8*s,cy-10*s);ctx.lineTo(cx-6.4*s,cy-13.5*s);ctx.lineTo(cx-4.4*s,cy-10.6*s);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(cx-1*s,cy-10.6*s);ctx.lineTo(cx+0.6*s,cy-13.5*s);ctx.lineTo(cx+2.4*s,cy-10*s);ctx.closePath();ctx.fill(); // ears
+    ctx.fillStyle='#f4f1e6';ctx.beginPath();ctx.arc(cx-4*s,cy-6*s,1.9*s,0,7);ctx.fill(); // white muzzle blaze
+  }
+  // chat bubble on a slow rotation — eating, drinking, chatting
+  var cyc=((time*0.001)+phase)%6;
+  if(cyc<1.4){
+    var bt=['…','ha!','yum','☕','♪','lol'][((kind.length+((phase*10)|0))%6)];
+    ctx.save();ctx.translate(15*s,headY-25*s);
+    ctx.fillStyle='rgba(246,242,228,.92)';ctx.beginPath();ctx.ellipse(0,0,15,10,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.moveTo(-4,8);ctx.lineTo(-8,14);ctx.lineTo(3,9);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#333';ctx.font='700 9px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(bt,0,3);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function drawTable(cx,ty,w){
+  ctx.save();ctx.translate(cx,ty);
+  ctx.fillStyle='#8e887a';ctx.fillRect(-w/2,0,w,26); // front drape
+  ctx.fillStyle='#a39c8b';ctx.fillRect(-w/2,0,w,5);
+  ctx.fillStyle='#cfc8b4';ctx.beginPath();ctx.ellipse(0,0,w/2,11,0,0,7);ctx.fill(); // tabletop
+  ctx.fillStyle='#e6e0cd';ctx.beginPath();ctx.ellipse(0,-1.5,w/2-6,8.5,0,0,7);ctx.fill();
+  ctx.fillStyle='#f4f1e6';[-0.32,0.3].forEach(function(f){ctx.beginPath();ctx.ellipse(w*f,-1,13,4.2,0,0,7);ctx.fill();}); // plates
+  ctx.fillStyle='#c23b22';ctx.beginPath();ctx.ellipse(0,-2,10,3.6,0,0,7);ctx.fill(); // shared dish
+  ctx.fillStyle='#f4f1e6';ctx.fillRect(-w*0.12,-9,5,7);ctx.fillRect(w*0.16,-9,5,7); // cups
+  ctx.restore();
+}
+function drawCrewRoom(){
+  ctx.save();ctx.globalAlpha=0.6; // background: dimmer than the action, behind everything
+  drawSeatedFig(128,302,1.0,'burger',0.0);
+  drawSeatedFig(218,302,1.0,'gurty',2.1);
+  drawTable(173,302,190);
+  drawSeatedFig(556,268,0.92,'belbo',4.0);
+  drawSeatedFig(626,262,0.60,'ballstrum',5.2);
+  drawSeatedFig(690,268,0.98,'crystal',1.2);
+  drawTable(623,268,215);
+  drawSeatedFig(350,408,1.0,'dezzy',3.3);
+  drawSeatedFig(452,408,1.0,'garcia',5.8);
+  drawTable(401,408,195);
+  ctx.restore();
+}
+function drawSplat(sp){
+  var a=sp.t>sp.life-1?Math.max(0,sp.life-sp.t):1;
+  ctx.save();ctx.globalAlpha=a;ctx.translate(sp.x,sp.y);
+  ctx.fillStyle=sp.cols[0];
+  ctx.beginPath();ctx.ellipse(0,0,sp.r,sp.r*0.30,0,0,7);ctx.fill();
+  for(var k=0;k<4;k++){var ang=sp.seed+k*1.7,dx=Math.cos(ang)*sp.r*0.75,dy=Math.sin(ang)*sp.r*0.10+1;ctx.beginPath();ctx.ellipse(dx,dy,sp.r*0.34,sp.r*0.13,0,0,7);ctx.fill();}
+  ctx.fillStyle=sp.cols[1];
+  ctx.beginPath();ctx.ellipse(sp.r*0.2,-1,sp.r*0.45,sp.r*0.16,0,0,7);ctx.fill();
+  ctx.restore();
+}
+
+function drawPenut(x){
   var running=(state==='playing');
   var bob=running?Math.abs(Math.sin(bomber.run))*2.2:0;
   var y=GREY-6-bob,face=bomber.face;
   ctx.save();ctx.translate(x,y);ctx.scale(bomber.dir,1);
-  // running legs — alternating stride when playing (footage: short, fast steps hugging the wall top), still when idle
+  // running legs — alternating stride when playing, still when idle
   var s=running?Math.sin(bomber.run)*7:0;
-  ctx.fillStyle='#222';
+  ctx.fillStyle='#26262e';
   ctx.fillRect(-11+s,-16,8,16-Math.max(0,s)*0.4);ctx.fillRect(4-s,-16,8,16-Math.max(0,-s)*0.4);
   ctx.fillStyle='#111';ctx.fillRect(-13+s,-2,12,3);ctx.fillRect(2-s,-2,12,3);
-  // striped prison torso
-  ctx.fillStyle='#f2f2f2';ctx.fillRect(-16,-42,32,28);
-  ctx.fillStyle='#161616';for(var s=0;s<3;s++)ctx.fillRect(-16,-40+s*9,32,4.5);
-  // arms
-  ctx.fillStyle='#f2f2f2';ctx.fillRect(-23,-40,7,20);ctx.fillRect(16,-40,7,20);
-  ctx.fillStyle='#161616';ctx.fillRect(-23,-31,7,4);ctx.fillRect(16,-31,7,4);
-  // bomb in hand
-  ctx.fillStyle='#111';ctx.beginPath();ctx.arc(26,-18,7,0,7);ctx.fill();ctx.fillStyle='#ffcf3f';ctx.fillRect(25,-29,2,5);
-  // head
-  ctx.fillStyle='#f0b98a';ctx.beginPath();ctx.arc(0,-54,14,0,7);ctx.fill();
-  ctx.fillStyle='#3a2a1a';ctx.fillRect(-14,-68,28,6); // crew cut
-  // mask
-  ctx.fillStyle='#111';ctx.fillRect(-14,-60,28,8);
-  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-6,-56,2.6,0,7);ctx.arc(6,-56,2.6,0,7);ctx.fill();
+  // guard shirt — medium build, not fat
+  ctx.fillStyle='#2b3040';ctx.fillRect(-15,-42,30,28);
+  ctx.fillStyle='#1d212e';ctx.fillRect(-15,-42,30,5);
+  ctx.fillStyle='#e0ae35';ctx.beginPath();ctx.arc(8,-33,2.6,0,7);ctx.fill(); // little gold badge
+  // arms: sleeves, then skin hands
+  ctx.fillStyle='#2b3040';ctx.fillRect(-22,-40,7,15);ctx.fillRect(15,-40,7,15);
+  ctx.fillStyle='#d9a77f';ctx.fillRect(-22,-25,7,6);ctx.fillRect(15,-25,7,6);
+  // the next dish in hand, on a plate, ready to drop
+  ctx.fillStyle='#f4f1e6';ctx.beginPath();ctx.ellipse(26,-16,10,3.6,0,0,7);ctx.fill();
+  ctx.fillStyle='#c23b22';ctx.beginPath();ctx.arc(26,-18,4.4,0,7);ctx.fill();
+  // head — BALD: no hair anywhere, no brows, no beard
+  ctx.fillStyle='#d9a77f';ctx.beginPath();ctx.arc(0,-54,14,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(-14,-53,3.4,0,7);ctx.arc(14,-53,3.4,0,7);ctx.fill(); // ears
+  // eyes (deliberately no eyebrows)
+  ctx.fillStyle='#241a12';ctx.beginPath();ctx.arc(-5,-58,1.9,0,7);ctx.arc(4,-58.5,1.9,0,7);ctx.fill();
+  // THE NOSE — kind of a big one, pointing the way he runs
+  ctx.fillStyle='#cf9869';ctx.beginPath();ctx.ellipse(13,-51,7.5,5,0,0,7);ctx.fill();
+  ctx.fillStyle='#b57f4e';ctx.beginPath();ctx.arc(17.5,-49.5,1.6,0,7);ctx.fill();
   // mouth by face state
-  ctx.strokeStyle='#5a3010';ctx.lineWidth=2;ctx.beginPath();
-  if(face==='smile'){ctx.arc(0,-46,6,0.15*Math.PI,0.85*Math.PI);}
-  else if(face==='wow'){ctx.fillStyle='#5a3010';ctx.beginPath();ctx.arc(0,-43,3.6,0,7);ctx.fill();}
-  else{ctx.arc(0,-38,6,1.15*Math.PI,1.85*Math.PI);}
+  ctx.strokeStyle='#7a4a22';ctx.lineWidth=2;ctx.beginPath();
+  if(face==='smile'){ctx.arc(0,-45,6,0.15*Math.PI,0.85*Math.PI);}
+  else if(face==='wow'){ctx.fillStyle='#7a4a22';ctx.beginPath();ctx.arc(0,-43,3.6,0,7);ctx.fill();}
+  else{ctx.arc(0,-37,6,1.15*Math.PI,1.85*Math.PI);}
   ctx.stroke();
   ctx.restore();
 }
-function drawBomb(b){
-  ctx.save();ctx.translate(b.x,b.y);
-  ctx.fillStyle='#101010';ctx.beginPath();ctx.arc(0,0,10,0,7);ctx.fill();
-  ctx.fillStyle='#3d3d3d';ctx.beginPath();ctx.arc(-3,-3,3.5,0,7);ctx.fill();
-  ctx.strokeStyle='#7a4a1f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(2,-9);ctx.quadraticCurveTo(6,-14,9,-15);ctx.stroke();
-  // flickering spark
-  var fl=Math.random();
-  ctx.fillStyle=fl>.45?'#ffd923':'#ff7a1a';
-  ctx.beginPath();var r=2.5+Math.random()*2.5;ctx.arc(10,-16,r,0,7);ctx.fill();
-  if(fl>.7){ctx.fillRect(9,-21,2,3);ctx.fillRect(12,-18,3,2);}
+function drawDish(b){
+  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.sin(b.y*0.045)*0.14);
+  switch(b.type){
+    case 'spaghetti':
+      ctx.fillStyle='#f4f1e6';ctx.beginPath();ctx.ellipse(0,3,13,5,0,0,7);ctx.fill();
+      ctx.fillStyle='#e8c07a';ctx.beginPath();ctx.arc(-5,-1,5,0,7);ctx.arc(4,-2,5.5,0,7);ctx.arc(0,-4,5,0,7);ctx.fill();
+      ctx.fillStyle='#c23b22';ctx.beginPath();ctx.arc(0,-3,3.6,0,7);ctx.fill();
+      break;
+    case 'chicken':
+      ctx.save();ctx.rotate(-0.5);
+      ctx.fillStyle='#a85f24';ctx.beginPath();ctx.ellipse(-2,-1,7,10,0,0,7);ctx.fill();
+      ctx.fillStyle='#c97b36';ctx.beginPath();ctx.ellipse(-4,-3,3.5,5,0,0,7);ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle='#f4f1e6';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(3,6);ctx.lineTo(8,11);ctx.stroke();
+      ctx.fillStyle='#f4f1e6';ctx.beginPath();ctx.arc(9,12,2.6,0,7);ctx.arc(6.5,12.5,2.2,0,7);ctx.fill();
+      break;
+    case 'koolaid':
+      ctx.fillStyle='#d92c20';ctx.beginPath();ctx.moveTo(-8,-10);ctx.lineTo(8,-10);ctx.lineTo(6,11);ctx.lineTo(-6,11);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#a31c14';ctx.fillRect(-8,-12,16,3.5);
+      ctx.strokeStyle='#a31c14';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(10,-2,5,-1.1,1.1);ctx.stroke();
+      ctx.fillStyle='#ff8a80';ctx.fillRect(-5,-7,3.5,13);
+      break;
+    case 'watermelon':
+      ctx.fillStyle='#2f8f3e';ctx.beginPath();ctx.arc(0,-2,12,0,Math.PI);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#f4f1e6';ctx.beginPath();ctx.arc(0,-2,9.5,0,Math.PI);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#e33f4e';ctx.beginPath();ctx.arc(0,-2,8,0,Math.PI);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#26221c';[[-4,2],[0,4.5],[4,2]].forEach(function(sd){ctx.beginPath();ctx.arc(sd[0],sd[1],1.2,0,7);ctx.fill();});
+      break;
+    case 'sandwich':
+      ctx.fillStyle='#7fae4c';ctx.fillRect(-11,-1,22,3.5);
+      ctx.fillStyle='#e8c07a';ctx.beginPath();ctx.moveTo(-12,4);ctx.lineTo(12,4);ctx.lineTo(0,-10);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='#b57f4e';ctx.lineWidth=1.6;ctx.stroke();
+      ctx.fillStyle='#c23b22';ctx.beginPath();ctx.arc(0,0,2.4,0,7);ctx.fill();
+      break;
+    case 'taco':
+      ctx.fillStyle='#e0aa3e';ctx.beginPath();ctx.arc(0,4,12,Math.PI,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#7fae4c';ctx.beginPath();ctx.arc(-7,-6,3.4,0,7);ctx.arc(0,-8,3.8,0,7);ctx.arc(7,-6,3.4,0,7);ctx.fill();
+      ctx.fillStyle='#c23b22';ctx.beginPath();ctx.arc(-3.5,-7,2.2,0,7);ctx.arc(4,-7.5,2.2,0,7);ctx.fill();
+      break;
+    default: // burrito
+      ctx.save();ctx.rotate(0.35);
+      ctx.fillStyle='#d9a75a';ctx.beginPath();ctx.ellipse(0,0,13,6.5,0,0,7);ctx.fill();
+      ctx.strokeStyle='#b57f4e';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(8,0,3.6,-1.2,1.2);ctx.stroke();
+      ctx.fillStyle='#b57f4e';ctx.beginPath();ctx.arc(-5,-2,1.3,0,7);ctx.arc(1,2,1.3,0,7);ctx.arc(-1,-3,1.1,0,7);ctx.fill();
+      ctx.restore();
+  }
   ctx.restore();
 }
-function drawBucket(x,top,idx){
+function drawTray(x,top,idx){
   var bw=bucketW();
   ctx.save();ctx.translate(x,top);
-  // tray body with striped bands — reads as the multi-colour emulator buckets
   var cols=['#c94f2e','#e8a33d','#3f7fbf'];
-  ctx.fillStyle='#a9743f';ctx.beginPath();ctx.moveTo(-bw/2,0);ctx.lineTo(bw/2,0);ctx.lineTo(bw/2-8,17);ctx.lineTo(-bw/2+8,17);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='#241505';ctx.lineWidth=2;ctx.stroke();
-  ctx.fillStyle=cols[idx%3];ctx.fillRect(-bw/2+3,6,bw-6,5);
-  ctx.fillStyle='#2b2b2b';ctx.fillRect(-bw/2+1,14,bw-2,3);
-  // water line
-  ctx.fillStyle='#8fd8ff';ctx.fillRect(-bw/2,-3,bw,4);
-  ctx.fillStyle='#dff4ff';ctx.fillRect(-bw/2,-3,bw,1.5);
+  // serving tray: wide silver platter with a raised rim and side handles
+  ctx.fillStyle='#9fa3ad';ctx.beginPath();ctx.ellipse(0,8,bw/2,8.5,0,0,7);ctx.fill();
+  ctx.fillStyle='#c9ccd4';ctx.beginPath();ctx.ellipse(0,6.5,bw/2,8,0,0,7);ctx.fill();
+  ctx.fillStyle='#e8eaef';ctx.beginPath();ctx.ellipse(0,5,bw/2-5,6,0,0,7);ctx.fill();
+  // coloured band per tray in the stack (keeps the old stack readability)
+  ctx.fillStyle=cols[idx%3];ctx.beginPath();ctx.ellipse(0,5,Math.max(4,bw/2-12),3.6,0,0,7);ctx.fill();
+  // handles
+  ctx.strokeStyle='#7d828c';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.arc(-bw/2-1,7,4,Math.PI*0.5,Math.PI*1.5);ctx.stroke();
+  ctx.beginPath();ctx.arc(bw/2+1,7,4,Math.PI*1.5,Math.PI*0.5);ctx.stroke();
   ctx.restore();
 }
 function draw(){
   ctx.save();
   if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake*.6);
-  // black surround + grey band
+  // black surround, then the SERENITY ROOM — the crew's briefing room
   ctx.fillStyle='#0a0a0a';ctx.fillRect(-20,-20,W+40,H+40);
-  ctx.fillStyle='#8f8f8b';ctx.fillRect(0,0,W,GREY);
-  // olive wall — flat solid slab, no bricks, per original
-  ctx.fillStyle='#6f7d2e';ctx.fillRect(0,GREY,W,WALL_BOTTOM-GREY);
-  ctx.fillStyle='#67742a';ctx.fillRect(0,WALL_BOTTOM-8,W,8);
+  var wall=ctx.createLinearGradient(0,0,0,WALL_BOTTOM);wall.addColorStop(0,'#4a4238');wall.addColorStop(.75,'#55483a');wall.addColorStop(1,'#3d342a');ctx.fillStyle=wall;ctx.fillRect(0,0,W,WALL_BOTTOM);
+  // the room sign
+  ctx.fillStyle='#241f19';ctx.fillRect(216,14,368,42);ctx.strokeStyle='#c9a86a';ctx.lineWidth=2;ctx.strokeRect(216,14,368,42);
+  ctx.font='800 23px Cinzel,Georgia,serif';ctx.textAlign='center';ctx.fillStyle='#e8c766';ctx.fillText('SERENITY ROOM',400,43);
+  ctx.font='600 9px Inter,sans-serif';ctx.fillStyle='#a8a48f';ctx.fillText('KCM CREW BRIEFING • POTLUCK IN PROGRESS',400,68);
+  // wall trim + Penut's serving ledge along the top
+  ctx.fillStyle='#2e2822';ctx.fillRect(0,GREY-14,W,4);
+  ctx.fillStyle='#6b4a2a';ctx.fillRect(0,GREY-10,W,10);
+  ctx.fillStyle='#54381e';ctx.fillRect(0,GREY-3,W,3);
+  drawCrewRoom();
+  // floorboards at the bottom of the room
+  ctx.fillStyle='#4a3826';ctx.fillRect(0,WALL_BOTTOM-26,W,26);
+  ctx.fillStyle='#3a2c1e';for(var fb=0;fb<W;fb+=64)ctx.fillRect(fb,WALL_BOTTOM-26,2,26);
+  ctx.fillStyle='#2c2015';ctx.fillRect(0,WALL_BOTTOM-26,W,2);
   var p=P();
-  if(flash>0){ctx.fillStyle=(Math.floor(flash/45)%2?'rgba(255,70,30,.28)':'rgba(255,220,60,.32)');ctx.fillRect(0,GREY,W,WALL_BOTTOM-GREY);}
-  drawBomber(bomber.x);
+  if(flash>0){ctx.fillStyle=(Math.floor(flash/45)%2?'rgba(214,48,32,.25)':'rgba(255,240,200,.30)');ctx.fillRect(0,GREY,W,WALL_BOTTOM-GREY);}
+  splats.forEach(drawSplat);
+  drawPenut(bomber.x);
   // score in grey band — yellow P1 / red P2, top-left so the Bomber never runs under it (drawn last, on top)
   ctx.font='800 32px "JetBrains Mono",monospace';ctx.textAlign='left';
+  ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=5;
   ctx.fillStyle=current===0?'#ffd923':'#ff4a42';
   ctx.fillText(String(p.score),18,40);
+  ctx.shadowBlur=0;
   if(mode===2){ctx.font='700 11px Inter,sans-serif';ctx.fillStyle='#3c3c38';ctx.fillText('PLAYER '+(current+1),20,58);}
   if(state==='idle'||state==='groupWait'||state==='missWait'){
     ctx.font='700 13px Inter,sans-serif';ctx.textAlign='center';
     ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(W/2-118,GREY+14,236,26);
     ctx.fillStyle='#ffe95a';ctx.fillText('PRESS THE PADDLE BUTTON',W/2,GREY+32);
   }
-  bombs.forEach(drawBomb);
+  bombs.forEach(drawDish);
   // buckets
   var tops=bucketTops(),pb=P();
-  for(var i=0;i<pb.buckets;i++){drawBucket(bucketX,tops[2-i],i);} // draw bottom-up order visually identical; tops array top-first, map index
+  for(var i=0;i<pb.buckets;i++){drawTray(bucketX,tops[2-i],i);} // draw bottom-up order visually identical; tops array top-first, map index
   // particles
   particles.forEach(function(pt){ctx.globalAlpha=1-pt.t/pt.life;ctx.fillStyle=pt.col;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,7);ctx.fill();});
   ctx.globalAlpha=1;
@@ -402,7 +575,7 @@ function draw(){
   ctx.fillStyle='#000';ctx.fillRect(0,WALL_BOTTOM,W,H-WALL_BOTTOM);
   ctx.font='800 30px Inter,sans-serif';ctx.textAlign='center';
   ctx.fillStyle='#2f7bff';ctx.fillText('D O Y L E V I S I O N',W/2,WALL_BOTTOM+42);
-  ctx.font='600 10px Inter,sans-serif';ctx.fillStyle='#555';ctx.fillText('fan recreation • kaboom! © 1981 activision',W/2,WALL_BOTTOM+58);
+  ctx.font='600 10px Inter,sans-serif';ctx.fillStyle='#555';ctx.fillText('fan recreation • a 1981 arcade tribute',W/2,WALL_BOTTOM+58);
   if(state==='gameover'){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,GREY,W,WALL_BOTTOM-GREY);ctx.fillStyle='#ffd923';ctx.font='800 34px "Press Start 2P",monospace';ctx.fillText('GAME OVER',W/2,300);ctx.font='700 16px Inter,sans-serif';ctx.fillStyle='#fff';ctx.fillText('Press Game Reset to play again',W/2,332);}
   ctx.restore();
 }
@@ -410,15 +583,15 @@ function loop(ts){var dt=Math.min(.033,(ts-lastTs)/1000||0);lastTs=ts;if(!kbPaus
 requestAnimationFrame(loop);
 
 // ---------- HUD ----------
-function bucketIcons(n){return n>0?'🪣'.repeat(n):'—';}
+function bucketIcons(n){return n>0?'🍽️'.repeat(n):'—';}
 function updateHUD(){
   els.s1.textContent=fmt(players[0].score);els.b1.textContent=bucketIcons(players[0].buckets);
-  els.st1.textContent=players[0].out?'Out of buckets':'Group '+players[0].group+(current===0?' • playing':'');
-  if(mode===2){els.s2.textContent=fmt(players[1].score);els.b2.textContent=bucketIcons(players[1].buckets);els.st2.textContent=players[1].out?'Out of buckets':'Group '+players[1].group+(current===1?' • playing':'');}
+  els.st1.textContent=players[0].out?'Out of trays':'Round '+players[0].group+(current===0?' • playing':'');
+  if(mode===2){els.s2.textContent=fmt(players[1].score);els.b2.textContent=bucketIcons(players[1].buckets);els.st2.textContent=players[1].out?'Out of trays':'Round '+players[1].group+(current===1?' • playing':'');}
   else{els.s2.textContent='—';els.b2.textContent='';els.st2.textContent='1-player game';}
-  var p=P();els.g.textContent='GROUP '+p.group+(p.half?' (half — recovery)':'');
+  var p=P();els.g.textContent='ROUND '+p.group+(p.half?' (half — recovery)':'');
   var remaining=Math.max(0,p.total-dropped+bombs.length===0?p.total-dropped:p.total-dropped);
-  els.left.textContent=(state==='playing'?(p.total-dropped)+' to drop • '+bombs.length+' falling • ':'')+p.total+' bombs • '+GROUPS[p.group].pts+' pt'+(GROUPS[p.group].pts>1?'s':'')+' each';
+  els.left.textContent=(state==='playing'?(p.total-dropped)+' to drop • '+bombs.length+' falling • ':'')+p.total+' dishes • '+GROUPS[p.group].pts+' pt'+(GROUPS[p.group].pts>1?'s':'')+' each';
   els.turn.textContent=mode===2?('Player '+(current+1)+'\'s turn'):'Player 1';
 }
 
@@ -433,9 +606,9 @@ window.addEventListener('keyup',function(e){if(e.key==='ArrowLeft'||e.key==='a'|
 els.fire.addEventListener('click',startWave);
 document.getElementById('resetBtn').addEventListener('click',resetGame);
 document.getElementById('mode1').addEventListener('click',function(){mode=1;this.classList.add('on');document.getElementById('mode2').classList.remove('on');resetGame();});
-document.getElementById('mode2').addEventListener('click',function(){mode=2;this.classList.add('on');document.getElementById('mode1').classList.remove('on');resetGame();say('<strong>2-player game.</strong> Players take turns — Player 1 (yellow) first. Each keeps their own score, group, and buckets. When one loses all 3 buckets, the other plays on; highest score wins.');});
+document.getElementById('mode2').addEventListener('click',function(){mode=2;this.classList.add('on');document.getElementById('mode1').classList.remove('on');resetGame();say('<strong>2-player game.</strong> Players take turns — Player 1 (yellow) first. Each keeps their own score, round, and trays. When one loses all 3 trays, the other plays on; highest score wins.');});
 document.getElementById('diffB').addEventListener('click',function(){difficulty='B';this.classList.add('on');document.getElementById('diffA').classList.remove('on');});
-document.getElementById('diffA').addEventListener('click',function(){difficulty='A';this.classList.add('on');document.getElementById('diffB').classList.remove('on');say('<strong>Difficulty A:</strong> buckets are half size. Advanced players only — per the manual.');});
+document.getElementById('diffA').addEventListener('click',function(){difficulty='A';this.classList.add('on');document.getElementById('diffB').classList.remove('on');say('<strong>Difficulty A:</strong> trays are half size. Advanced catchers only.');});
 document.getElementById('soundBtn').addEventListener('click',function(){soundOn=!soundOn;this.textContent=soundOn?'🔊 Sound ON':'🔇 Sound OFF';if(soundOn)ac();});
 /* ---- AP pause menu (arcade-wide standard) ---- */
 var kbPaused = false;
@@ -453,7 +626,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 window.addEventListener('keydown', function(e){
   if((e.code === 'Escape' || e.code === 'KeyP') && state !== 'idle' && state !== 'gameover') apSetPaused(!kbPaused);
 });
-window.__kbDebug = function(){ return { state: state, paused: kbPaused, bombs: bombs.map(function(b){ return [Math.round(b.x), Math.round(b.y)]; }), bomberX: Math.round(bomber.x), bucketX: Math.round(bucketX) }; };
+window.__kbDebug = function(){ return { state: state, paused: kbPaused, score: P().score, trays: P().buckets, splats: splats.length, bombs: bombs.map(function(b){ return [Math.round(b.x), Math.round(b.y), b.type]; }), bomberX: Math.round(bomber.x), bucketX: Math.round(bucketX) }; };
 
 resetGame();
 })();
@@ -478,16 +651,16 @@ function clearTimers(){for(var i=0;i<timers.length;i++)clearTimeout(timers[i]);t
 
 function spawnBomb(now){
   var size=13+Math.random()*16;
-  bombs.push({x:Math.random()*W,y:-30-Math.random()*60,vx:(Math.random()*70-35),vy:340+Math.random()*360,size:size,spin:Math.random()*6.28,target:40+Math.random()*(H-70),born:now});
+  bombs.push({x:Math.random()*W,y:-30-Math.random()*60,vx:(Math.random()*70-35),vy:340+Math.random()*360,size:size,spin:Math.random()*6.28,target:40+Math.random()*(H-70),born:now,col:['#c23b22','#e8c07a','#7fae4c','#d92c20','#a85f24'][(Math.random()*5)|0]});
 }
 function explode(x,y,big){
   var maxR=big?90+Math.random()*90:48+Math.random()*62;
   booms.push({x:x,y:y,r:8,maxR:maxR,t:0,life:.5+Math.random()*.25});
   scorches.push({x:x,y:y,r:maxR*(1.15+Math.random()*.5),a:.5+Math.random()*.3});
-  smokes.push({x:x+(Math.random()*30-15),y:y-8,r:maxR*.45,maxR:maxR*(1.7+Math.random()*.8),t:0,life:2.6+Math.random()*1.4,col:Math.random()<.5?'70,62,52':'96,84,66'});
+  smokes.push({x:x+(Math.random()*30-15),y:y-8,r:maxR*.45,maxR:maxR*(1.7+Math.random()*.8),t:0,life:2.6+Math.random()*1.4,col:Math.random()<.5?'238,232,218':'225,218,200'});
   for(var i=0;i<(big?26:17);i++){
     var a=Math.random()*Math.PI*2,s=70+Math.random()*300;
-    parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-70,t:0,life:.45+Math.random()*.5,r:2+Math.random()*4.5,col:['#ffd923','#ff7a1a','#ff3b30','#fff2c0','#ffffff'][i%5]});
+    parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-70,t:0,life:.45+Math.random()*.5,r:2+Math.random()*4.5,col:['#c23b22','#e8c07a','#7fae4c','#d92c20','#fff2c0'][i%5]});
   }
 }
 function buildGrid(){
@@ -498,12 +671,9 @@ function buildGrid(){
   gridIdx=0;
 }
 function drawBomb(b){
-  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.sin(b.spin)*.18);
-  ctx.fillStyle='#101010';ctx.beginPath();ctx.arc(0,0,b.size,0,7);ctx.fill();
-  ctx.fillStyle='#454545';ctx.beginPath();ctx.arc(-b.size*.32,-b.size*.32,b.size*.34,0,7);ctx.fill();
-  ctx.strokeStyle='#8a5a22';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(b.size*.2,-b.size*.85);ctx.quadraticCurveTo(b.size*.6,-b.size*1.3,b.size*.95,-b.size*1.35);ctx.stroke();
-  var fl=Math.random();
-  ctx.fillStyle=fl>.4?'#ffd923':'#ff7a1a';ctx.beginPath();ctx.arc(b.size*1.02,-b.size*1.4,3+Math.random()*3.5,0,7);ctx.fill();
+  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.sin(b.spin)*.3);
+  ctx.fillStyle='#f4f1e6';ctx.beginPath();ctx.ellipse(0,2,b.size,b.size*.42,0,0,7);ctx.fill();
+  ctx.fillStyle=b.col;ctx.beginPath();ctx.arc(-b.size*.3,-b.size*.1,b.size*.42,0,7);ctx.arc(b.size*.25,-b.size*.2,b.size*.5,0,7);ctx.arc(0,-b.size*.45,b.size*.4,0,7);ctx.fill();
   ctx.restore();
 }
 function loop(ts){
@@ -521,13 +691,13 @@ function loop(ts){
   }
   // lingering scorch + smoke — this is what steadily covers the screen
   var i;
-  for(i=0;i<scorches.length;i++){var sc=scorches[i];var gr=ctx.createRadialGradient(sc.x,sc.y,2,sc.x,sc.y,sc.r);gr.addColorStop(0,'rgba(8,5,2,'+sc.a+')');gr.addColorStop(.65,'rgba(24,14,5,'+(sc.a*.65)+')');gr.addColorStop(1,'rgba(24,14,5,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(sc.x,sc.y,sc.r,0,7);ctx.fill();}
+  for(i=0;i<scorches.length;i++){var sc=scorches[i];var gr=ctx.createRadialGradient(sc.x,sc.y,2,sc.x,sc.y,sc.r);gr.addColorStop(0,'rgba(122,32,16,'+sc.a+')');gr.addColorStop(.65,'rgba(96,52,14,'+(sc.a*.65)+')');gr.addColorStop(1,'rgba(96,52,14,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(sc.x,sc.y,sc.r,0,7);ctx.fill();}
   for(i=smokes.length-1;i>=0;i--){var sm=smokes[i];sm.t+=dt;sm.r+=(sm.maxR-sm.r)*dt*.9;sm.y-=9*dt;var sa=Math.max(0,.34*(1-sm.t/sm.life));if(sa<=0){smokes.splice(i,1);continue;}ctx.fillStyle='rgba('+sm.col+','+sa+')';ctx.beginPath();ctx.arc(sm.x,sm.y,sm.r,0,7);ctx.fill();}
   // falling bombs
   for(i=bombs.length-1;i>=0;i--){var b=bombs[i];b.y+=b.vy*dt;b.x+=b.vx*dt;b.spin+=dt*7;drawBomb(b);if(b.y>=b.target){explode(b.x,b.y,false);bombs.splice(i,1);}}
   // fireballs
   for(i=booms.length-1;i>=0;i--){var bo=booms[i];bo.t+=dt;var bp=Math.min(1,bo.t/bo.life);bo.r=8+(bo.maxR-8)*(1-Math.pow(1-bp,2));var ba=1-bp;
-  var fg=ctx.createRadialGradient(bo.x,bo.y,1,bo.x,bo.y,bo.r);fg.addColorStop(0,'rgba(255,255,235,'+(.95*ba)+')');fg.addColorStop(.35,'rgba(255,190,40,'+(.9*ba)+')');fg.addColorStop(.7,'rgba(255,92,22,'+(.75*ba)+')');fg.addColorStop(1,'rgba(160,20,5,0)');ctx.fillStyle=fg;ctx.beginPath();ctx.arc(bo.x,bo.y,bo.r,0,7);ctx.fill();if(bp>=1)booms.splice(i,1);}
+  var fg=ctx.createRadialGradient(bo.x,bo.y,1,bo.x,bo.y,bo.r);fg.addColorStop(0,'rgba(255,255,235,'+(.95*ba)+')');fg.addColorStop(.35,'rgba(240,110,60,'+(.9*ba)+')');fg.addColorStop(.7,'rgba(200,50,30,'+(.75*ba)+')');fg.addColorStop(1,'rgba(140,30,10,0)');ctx.fillStyle=fg;ctx.beginPath();ctx.arc(bo.x,bo.y,bo.r,0,7);ctx.fill();if(bp>=1)booms.splice(i,1);}
   // sparks / debris
   for(i=parts.length-1;i>=0;i--){var pt=parts[i];pt.t+=dt;if(pt.t>=pt.life){parts.splice(i,1);continue;}pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vy+=520*dt;ctx.globalAlpha=1-pt.t/pt.life;ctx.fillStyle=pt.col;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,7);ctx.fill();}
   ctx.globalAlpha=1;
