@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>BurgerTime</title>
+<title>BURGERMAN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -152,12 +152,12 @@
         <div class="chip score"><span>Score</span><b id="hudScore">0</b></div>
         <div class="chip"><span>Best</span><b id="hudBest">0</b></div>
         <div class="chip"><span>Stage</span><b id="hudLevel">1</b></div>
-        <div class="chip"><span>Chefs</span><b id="hudLives">3</b></div>
-        <div class="chip pepper"><span>Pepper</span><b id="hudPepper">5</b></div>
+        <div class="chip"><span>Guards</span><b id="hudLives">3</b></div>
+        <div class="chip pepper"><span>Pepper spray</span><b id="hudPepper">5</b></div>
         <div class="chip"><span>Burgers</span><b id="hudBurgers">0 / 4</b></div>
       </div>
       <div class="screen">
-        <canvas id="game" width="720" height="720" aria-label="BurgerTime game screen"></canvas>
+        <canvas id="game" width="720" height="720" aria-label="BURGERMAN game screen"></canvas>
       </div>
       <div class="msg" id="msg" role="status"></div>
       <div class="controls-row">
@@ -173,144 +173,12 @@
           <button class="right" data-k="right" aria-label="Right">▶</button>
           <button class="down" data-k="down" aria-label="Down">▼</button>
         </div>
-        <button class="pepper-btn" id="btnPepper">Shake<br>Pepper</button>
+        <button class="pepper-btn" id="btnPepper">Pepper<br>Spray</button>
       </div>
     </div>
   </div>
 
-  <div class="info-head">
-    <div class="topline">
-      <div class="tag">Data East · <b>1982</b> · Bally Midway in the US · DECO Cassette System</div>
-      <div class="tag">Vertical 240 × 240 · 57 Hz · mono AY sound</div>
-    </div>
 
-    <h1>Burger<span class="red">Time</span> <span class="yel">— order up!</span></h1>
-    <p class="lede">You are chef <b>Peter Pepper</b>. Walk clear across each giant ingredient and it drops a level —
-    knock the whole stack down onto the plates to build every burger on the board, while <b>Mr. Hot Dog, Mr. Egg</b> and
-    (from Stage 3) <b>Mr. Pickle</b> hunt you through the planks and ladders. Your only weapon: a shaker of pepper, <b>5 shots</b> to start.</p>
-  </div>
-
-  <aside class="side">
-      <div class="card">
-        <h2>How to <span class="red">play</span></h2>
-        <ul>
-          <li><kbd>←</kbd><kbd>→</kbd> walk · <kbd>↑</kbd><kbd>↓</kbd> climb · <kbd>Space</kbd> pepper · <kbd>P</kbd> pause. (WASD works too.)</li>
-          <li>Walk the <b>full length</b> of an ingredient — every section you cross dips down. Cross them all and the whole layer falls one level.</li>
-          <li><b>Ladders are exact:</b> line up with the ladder's centre to get on, and you can only step off at the very top or bottom. One step too high or low and you stay on. That's the original's rule — and its #1 killer.</li>
-          <li>You <b>can</b> stop and wait mid-ladder — a classic way to lure the pack onto a floor below you.</li>
-          <li>No jump. There is no jump. Peter Pepper has never jumped.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h2>The <span class="red">chasers</span></h2>
-        <div class="enemy-list">
-          <div class="row"><div class="dot hd"></div><div><b>Mr. Hot Dog — crush 100 pts</b>The most numerous. First board: 3 of him, plus one Mr. Egg.</div></div>
-          <div class="row"><div class="dot eg"></div><div><b>Mr. Egg — crush 300 pts</b>A walking fried egg — eggs on burgers are common in Japan, hence his existence.</div></div>
-          <div class="row"><div class="dot pk"></div><div><b>Mr. Pickle — crush 200 pts</b>Doesn't show up until Stage 3, when the crew grows to six.</div></div>
-        </div>
-        <p class="small" style="margin-top:10px">All three use the same platforms, ladders and chase logic in the 1982 arcade game — claims that each has its own distinct AI pattern come from the 2019 sequel <i>BurgerTime Party!</i>, not the original. They can't reverse instantly, and a freshly appeared enemy can be passed through for about ¼ second.</p>
-      </div>
-
-      <div class="card">
-        <h2>Big <span class="red">money</span> moves</h2>
-        <ul>
-          <li><b>Let them ride:</b> wait on the last section of an ingredient until enemies climb on, then finish the crossing. A falling ingredient drops <b>2 extra levels per rider</b> — and pays 500 / 1,000 / 2,000 / 4,000 / 8,000 / 16,000 for 1–6 riders.</li>
-          <li><b>Work top-down:</b> a falling layer knocks the layer below it down too — one good drop can cascade a whole burger.</li>
-          <li><b>Herd the pack:</b> duck slightly up or down a ladder and the chasers take the first ladder that reaches you — bunch them up, then pepper or drop them all at once.</li>
-          <li><b>Bonus food</b> appears near the centre of the maze after enough ingredients reach the bottom (Stage 1: after 4, 8 and 12). Grab it for points <b>and +1 pepper</b>.</li>
-        </ul>
-      </div>
-  </aside>
-
-  <section class="below">
-    <h2>The score <span class="red">card</span></h2>
-    <p class="intro">The exact arcade table, identical across Arcade-History / Arcade Escape Zone, the GamesDatabase MAME listing, and the ColecoVision manual. Note what's <i>not</i> on it: there's no separate "completed burger" bonus in the arcade game — a finished burger pays only the drops and bonuses earned on the way down.</p>
-    <div class="cols">
-      <div class="card">
-        <table class="score">
-          <tr><th>Action</th><th style="text-align:right">Points</th></tr>
-          <tr><td>Drop an ingredient one level</td><td class="pts">50</td></tr>
-          <tr><td>Crush Mr. Hot Dog</td><td class="pts">100</td></tr>
-          <tr><td>Crush Mr. Pickle</td><td class="pts">200</td></tr>
-          <tr><td>Crush Mr. Egg</td><td class="pts">300</td></tr>
-          <tr><td>Ice Cream bonus</td><td class="pts">500 +1 pepper</td></tr>
-          <tr><td>Coffee bonus</td><td class="pts">1,000 +1 pepper</td></tr>
-          <tr><td>French Fries bonus</td><td class="pts">1,500 +1 pepper</td></tr>
-        </table>
-      </div>
-      <div class="card">
-        <table class="score">
-          <tr><th>Enemies riding a dropped ingredient</th><th style="text-align:right">Points</th></tr>
-          <tr><td>1 rider</td><td class="pts">500</td></tr>
-          <tr><td>2 riders</td><td class="pts">1,000</td></tr>
-          <tr><td>3 riders</td><td class="pts">2,000</td></tr>
-          <tr><td>4 riders</td><td class="pts">4,000</td></tr>
-          <tr><td>5 riders</td><td class="pts">8,000</td></tr>
-          <tr><td>6 riders</td><td class="pts">16,000</td></tr>
-          <tr><td>Extra life</td><td class="pts">every 20,000</td></tr>
-        </table>
-        <p class="small" style="margin-top:8px">Tournament/DIP standard settings: 3 chefs, extra life every 20,000, 4 pursuers, bonus pepper at the end of each rack ON — so clearing a stage also earns +1 pepper. One wording variant exists: the TI-99 manual phrases the ingredient value as "50 points for each level it falls"; this build pays 50 per drop event, the arcade table's primary reading.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="below">
-    <h2>Faithful bits — and the <span class="red">honest gaps</span></h2>
-    <p class="intro">Built from a study of the 1982 arcade original (Data East, distributed by Bally Midway in the US; designer credited as Yuji Gondo; Japan Aug 25 1982 as <i>Hamburger</i>, North America Nov 1982). Where the record is solid, this game follows it exactly. Where it isn't, the gap is printed here rather than papered over.</p>
-    <div class="cols">
-      <div class="card">
-        <h2>Straight from <span class="red">the record</span></h2>
-        <ul>
-          <li><b>Segmented dips:</b> each ingredient is divided into sections; every section you pass sags a bit and stays sagged, and only a full crossing drops the layer — one pass, no hit-points. Half-trampled ingredients flatten again if Peter dies (reported by a player of the arcade, via a faithful remake's comments).</li>
-          <li><b>Chain falls:</b> a layer landing on the layer below knocks that one down a level too, staggered in flight rather than teleporting as a column.</li>
-          <li><b>Riding falls:</b> an ingredient carrying enemies falls farther — the arcade/Wikipedia formula used here is <b>1 + 2n levels</b> for n riders, capped at the plate. Riders sit out the fall and aren't dangerous again until they step off.</li>
-          <li><b>Pepper:</b> 5 shots at start, thrown as a short cloud in the direction Peter faces; every enemy touching it is stunned and can be walked through. One puff can stun the whole bunched pack.</li>
-          <li><b>Enemies are never gone:</b> crush one and another appears at a platform edge; dropped riders resume from where they landed.</li>
-          <li><b>Six boards, then it loops</b> with faster, more accurate pursuers — and enemies also speed up the longer a single board drags on. Peter's speed never changes, ever.</li>
-          <li><b>The mercy bug:</b> die at the exact moment the final ingredient completes the last burger and the game does <i>not</i> take the life. It's in here.</li>
-          <li><b>No spawn protection</b> for Peter is documented in the 1982 game — so none is given. (The ~10-second invulnerable respawn belongs to the 2019 sequel.)</li>
-          <li><b>Stage 28 anomaly (documented, deep in the loop):</b> from Stage 28 enemies move about 2½× faster — then, after 90 seconds on one chef, slow to one step every 5 seconds.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h2>Open <span class="red">questions</span></h2>
-        <ul class="gap-list">
-          <li><b>Exact speeds were never published</b> — no px/second figures exist for Peter or the enemies at any difficulty. The speeds in this build are tuned to the documented behaviour (Peter constant; enemies faster per board, per cycle, and over time on a board), not copied numbers.</li>
-          <li><b>Pepper stun duration:</b> every source says only "a few seconds." This build uses ~2.5 s as a design choice.</li>
-          <li><b>Dip segments per ingredient:</b> sources say only "several sections." This build uses 4.</li>
-          <li><b>Riding-fall formula conflict:</b> the Intellivision manual (a port) says a ride drops 3 levels with one enemy, +1 per extra enemy (n + 2). This build uses the arcade/Wikipedia 1 + 2n.</li>
-          <li><b>Bonus-trigger off-by-one:</b> two MAME-info sources give Stage 3's last trigger as 13 and Stage 4's as 29; a faithful-remake thread says 14 and 28. This build uses the MAME-info table (L1 4/8/12 · L2 5/7/13 · L3 4/8/13 · L4 6/16/22/29 · L5 3/6/9 · L6 3/7/12/14).</li>
-          <li><b>Boards 2–6 exact tile maps</b> were not published in text sources — only their documented character (Stage 3: 6 burgers of 3 layers and the first Mr. Pickle; Stage 4: 4 burgers of 8 layers with staircase ladders; Stage 5: 2 burgers, 6 enemies, few routes; Stage 6: side burgers on dead ends). Boards here follow those counts and characters; their precise plank-and-ladder maps are this build's arrangement, and Stage 1 follows its documented stack exactly: <b>Top Bun – Lettuce – Patty – Bottom Bun</b>, four burgers, layers at most five floors from the plate.</li>
-          <li><b>Palette size conflict:</b> 16 colours in the Bally Midway hardware listing vs. 32 in the DECO Cassette listing — likely a real hardware-revision difference, unresolved in the sources. Either way: flat, saturated arcade colour, no gradients.</li>
-          <li><b>Exact respawn positions</b> for Peter and reset enemies after a death are not published; this build restarts Peter at centre with enemies reset to the edges.</li>
-          <li><b>Music:</b> the original loops a short, cheerful AY-chip tune with distinct jingles for start, drops, pepper, squash, bonus, level complete and death. The exact loop length is not published (the "~5-second loop" figure describes the NES port). The tune here is an original square-wave loop in that style, not the arcade melody.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="below">
-    <h2><span class="red">Sources</span></h2>
-    <p class="intro">Everything above traces to the study of the arcade game — manuals, the MAME record, and walkthroughs — read Oct 29–30, 2026 (PDT). Two supplied starting references yielded no facts: the Reddit r/nostalgia post was blocked by a bot challenge, and the ClassicFreeArcade Flash version is defunct technology.</p>
-    <div class="card">
-      <ul class="src-list">
-        <li>KLOV / Museum of the Game — specs, gameplay, death-on-final-drop quirk — <a href="https://www.arcade-museum.com/Videogame/burgertime" target="_blank" rel="noopener">arcade-museum.com</a></li>
-        <li>Wikipedia — core loop, 5 peppers, riding formula, 6 boards, history — <a href="https://en.wikipedia.org/wiki/BurgerTime" target="_blank" rel="noopener">en.wikipedia.org</a></li>
-        <li>Arcade Escape Zone (Arcade-History transcription) — scoring table, bonus triggers, hardware — <a href="https://www.arcadeescapezone.com/arcadegames/burger-time-1982-data-east" target="_blank" rel="noopener">arcadeescapezone.com</a></li>
-        <li>Arcade-History walkthrough — stage-by-stage layouts, enemy counts, Stage 28 behaviour — <a href="https://www.arcade-history.com/game/355/burger-time" target="_blank" rel="noopener">arcade-history.com</a></li>
-        <li>GamesDatabase — DECO Cassette MAME info, 240×240 / 57 Hz — <a href="https://www.gamesdatabase.org/mame-rom/cbtime" target="_blank" rel="noopener">gamesdatabase.org</a></li>
-        <li>MobyGames — segmented ingredients, chain reaction — <a href="https://www.mobygames.com/game/467/burgertime/" target="_blank" rel="noopener">mobygames.com</a></li>
-        <li>C64-Wiki — per-segment dip description — <a href="http://www.c64-wiki.com/wiki/Burger_Time" target="_blank" rel="noopener">c64-wiki.com</a></li>
-        <li>The Game Hoard — 2–6 burgers per level, enemy-behaviour impressions and caveat — <a href="https://thegamehoard.com/2021/11/24/burgertime-arcade/" target="_blank" rel="noopener">thegamehoard.com</a></li>
-        <li>MoeGamer — ladder-exit precision, no gravity/jump — <a href="http://moegamer.net/2020/07/13/burgertime-the-original-foot-lettuce/" target="_blank" rel="noopener">moegamer.net</a></li>
-        <li>Take on the NES Library — ladder top/bottom rule — <a href="https://takeontheneslibrary.com/finished/48-burgertime/" target="_blank" rel="noopener">takeontheneslibrary.com</a></li>
-        <li>RetroGames tips — "don't drop until completely walked over" — <a href="http://tips.retrogames.com/gamepage/burger.html" target="_blank" rel="noopener">tips.retrogames.com</a></li>
-        <li>Aurcade format — DIP: 3 chefs, bonus every 20,000, end-of-rack pepper — <a href="http://www.aurcade.com/games/format.aspx?id=358" target="_blank" rel="noopener">aurcade.com</a></li>
-      </ul>
-    </div>
-    <p class="footnote">BurgerTime © 1982 Data East / Bally Midway. This is a fan recreation for play — mechanics, scoring and layout facts are as documented in the sources above; where the record disagrees or runs out, the page says so instead of guessing.</p>
-  </section>
 </div>
 
 <script>
@@ -393,19 +261,35 @@ var BONUS_TYPES = [
   {key:'coffee',label:'Coffee',    pts:1000},
   {key:'fries', label:'Fries',     pts:1500}
 ];
+/* BURGERMAN pass: every board ships its OWN ladder layout (fractions of
+   the play width, one array per floor gap, top gap first). Six distinct
+   layouts cycle with the boards: classic, zigzag, staircase up, staircase
+   down, chokepoints, edges. HARD RULE kept for every layout: each gap has
+   at least one ladder, so every floor — and every ingredient on it — is
+   reachable, and ingredients drop/stack exactly as before. */
 var BOARDS = [
   { cols:4, layers:['topbun','lettuce','patty','botbun'],
-    enemies:['hotdog','hotdog','hotdog','egg'], triggers:[4,8,12], variant:0 },
+    enemies:['hotdog','hotdog','hotdog','egg'], triggers:[4,8,12], variant:0,
+    ladders:[[0.14,0.38,0.62,0.86],[0.24,0.50,0.76],[0.14,0.38,0.62,0.86],
+             [0.24,0.50,0.76],[0.14,0.38,0.62,0.86],[0.24,0.50,0.76]] },
   { cols:4, layers:['topbun','lettuce','patty','botbun'],
-    enemies:['hotdog','hotdog','hotdog','egg'], triggers:[5,7,13], variant:1 },
+    enemies:['hotdog','hotdog','hotdog','egg'], triggers:[5,7,13], variant:1,
+    ladders:[[0.10,0.36,0.64],[0.36,0.64,0.90],[0.10,0.36,0.64],
+             [0.36,0.64,0.90],[0.10,0.36,0.64],[0.36,0.64,0.90]] },
   { cols:6, layers:['topbun','patty','botbun'],
-    enemies:['hotdog','hotdog','egg','egg','pickle','pickle'], triggers:[4,8,13], variant:2 },
+    enemies:['hotdog','hotdog','egg','egg','pickle','pickle'], triggers:[4,8,13], variant:2,
+    ladders:[[0.10,0.28],[0.28,0.46],[0.46,0.64],[0.64,0.82],[0.18,0.50,0.84]] },
   { cols:4, layers:['topbun','cheese','lettuce','tomato','patty','cheese','lettuce','botbun'],
-    enemies:['hotdog','hotdog','egg','egg','pickle','hotdog'], triggers:[6,16,22,29], variant:3 },
+    enemies:['hotdog','hotdog','egg','egg','pickle','hotdog'], triggers:[6,16,22,29], variant:3,
+    ladders:[[0.76,0.90],[0.68,0.82],[0.60,0.74],[0.52,0.66],[0.44,0.58],
+             [0.36,0.50],[0.28,0.42],[0.20,0.34],[0.12,0.26],[0.14,0.50,0.86]] },
   { cols:2, layers:['topbun','lettuce','patty','botbun'],
-    enemies:['hotdog','hotdog','egg','egg','pickle','pickle'], triggers:[3,6,9], variant:1 },
+    enemies:['hotdog','hotdog','egg','egg','pickle','pickle'], triggers:[3,6,9], variant:1, colMargin:168,
+    ladders:[[0.50],[0.28,0.72],[0.50],[0.28,0.72],[0.50],[0.22,0.50,0.78]] },
   { cols:4, layers:['topbun','lettuce','patty','botbun'],
-    enemies:['hotdog','hotdog','egg','egg','pickle','pickle'], triggers:[3,7,12,14], variant:2 }
+    enemies:['hotdog','hotdog','egg','egg','pickle','pickle'], triggers:[3,7,12,14], variant:2, colMargin:64,
+    ladders:[[0.07,0.93],[0.07,0.50,0.93],[0.07,0.93],
+             [0.07,0.50,0.93],[0.07,0.93],[0.07,0.50,0.93]] }
 ];
 var CRUSH_PTS = { hotdog:100, pickle:200, egg:300 };
 var RIDE_PTS  = [0,500,1000,2000,4000,8000,16000];
@@ -466,23 +350,27 @@ function boardCfg(lv){
   var cycle = Math.floor((lv - 1) / 6);
   var c = BOARDS[idx];
   return { cols:c.cols, layers:c.layers.slice(), enemies:c.enemies.slice(),
-           triggers:c.triggers.slice(), variant:c.variant, cycle:cycle, idx:idx };
+           triggers:c.triggers.slice(), variant:c.variant, cycle:cycle, idx:idx,
+           ladders:(c.ladders || null), colMargin:(c.colMargin || 78) };
 }
+var colMarginPx = 78;
 function colCenter(col, cols){
-  var margin = 78, span = W - margin*2;
-  return margin + span * (cols === 1 ? 0.5 : col/(cols-1)) - (cols===1?0:0);
+  var margin = colMarginPx, span = W - margin*2;
+  return margin + span * (cols === 1 ? 0.5 : col/(cols-1));
 }
 function ingWidth(cols){ return cols >= 6 ? 76 : (cols <= 2 ? 128 : 104); }
 
 function buildBoard(lv){
   var cfg = boardCfg(lv);
   board = cfg;
+  colMarginPx = cfg.colMargin || 78;
   var layers = cfg.layers.length;
   N = layers + 3; // ingredient floors + one spare + plate floor
   var top = 86, plateY = H - 64;
   floorsY = [];
   for(var i=0;i<N;i++){ floorsY.push(Math.round(top + (plateY - top) * i/(N-1))); }
-  // Ladders: 4-5 per gap, positions shift by gap + board variant (staggered).
+  // Ladders: the board's own layout (see BOARDS); the old rotating base
+  // sets remain only as a fallback for any gap a board ever omits.
   laddersByGap = [];
   var baseSets = [
     [0.14,0.38,0.62,0.86],
@@ -491,7 +379,8 @@ function buildBoard(lv){
     [0.10,0.34,0.58,0.82]
   ];
   for(var g=0; g<N-1; g++){
-    var set = baseSets[(g + cfg.variant) % baseSets.length];
+    var set = (cfg.ladders && cfg.ladders[g]) ? cfg.ladders[g]
+            : baseSets[(g + cfg.variant) % baseSets.length];
     laddersByGap.push(set.map(function(f){ return Math.round(60 + f*(W-120)); }));
   }
   // Ingredients
@@ -540,8 +429,8 @@ function addScore(pts, x, y, col){
   if(x !== undefined) floats.push({x:x, y:y, text:'+'+pts, t:0, col:col||'#ffd94d'});
   while(score >= nextExtraAt){
     lives++; nextExtraAt += 20000;
-    floats.push({x:W/2, y:120, text:'EXTRA CHEF!', t:0, col:'#7dff6a'});
-    sfx('extra'); say('Extra chef at 20,000!');
+    floats.push({x:W/2, y:120, text:'EXTRA GUARD!', t:0, col:'#7dff6a'});
+    sfx('extra'); say('Extra guard at 20,000!');
   }
 }
 function say(t){ msgEl.textContent = t; }
@@ -767,7 +656,7 @@ function completeLevel(){
   state = 'clear'; clearTimer = 2.4;
   peppers += 1; // DIP: end-of-level pepper ON (tournament standard)
   sfx('clear');
-  say('Stage ' + level + ' complete! +1 pepper. Next stage coming up…');
+  say('Stage ' + level + ' complete! +1 pepper spray. Next stage coming up…');
 }
 
 
@@ -778,7 +667,7 @@ function tryPepper(){
   pepperCooldown = 0.35;
   if(peppers <= 0){
     sfx('empty'); // Bally Midway version: a special sound when out of pepper
-    floats.push({x:player.x, y:player.y-58, text:'NO PEPPER!', t:0, col:'#ff6b5e'});
+    floats.push({x:player.x, y:player.y-58, text:'NO SPRAY!', t:0, col:'#ff6b5e'});
     return;
   }
   peppers--;
@@ -832,7 +721,7 @@ function updatePlayer(dt){
     var lx2 = nearestLadderX(player.floor, player.x, 11);
     if(lx2 !== null){ player.x = lx2; player.ladder = {gap: player.floor}; player.y = floorsY[player.floor]; return; }
   }
-  // Ingredient trampling: mark dipped segments under Peter's feet.
+  // Ingredient trampling: mark dipped segments under Burger Man's feet.
   for(var i=0;i<ingredients.length;i++){
     var ing = ingredients[i];
     if(ing.state !== 'rest' || ing.onPlate) continue;
@@ -860,7 +749,7 @@ function die(){
   }
   state = 'dying'; deathTimer = 1.3;
   sfx('death');
-  say('Caught! Peter Pepper is down…');
+  say('Caught! Burger Man is down…');
 }
 function respawn(){
   lives--;
@@ -882,7 +771,7 @@ function respawn(){
   spawnQueue = board.enemies.map(function(t,i){ return {type:t, delay:0.5 + i*0.8}; });
   clouds = [];
   state = 'playing';
-  say('Chef ' + lives + ' — back on the line!');
+  say('Burger Man — back on post! ' + lives + ' left.');
 }
 
 /* ---------------- Main update ---------------- */
@@ -953,7 +842,7 @@ function update(dt){
         addScore(bonus.pts, bonus.x, bonus.y - 50, '#ffd94d');
         peppers++;
         sfx('bonus');
-        say(bonus.label + '! +' + bonus.pts + ' and +1 pepper.');
+        say(bonus.label + '! +' + bonus.pts + ' and +1 pepper spray.');
         bonus = null;
       }
     }
@@ -1178,14 +1067,17 @@ function nearestEnemyDist(){
   return bd;
 }
 function drawPlayer(){
-  /* PASS 1 BONES: big-head cartoon skeleton — head r=10, chunky torso,
-     clear arms, legs ending in wide shoes; feet stay exactly on `feet`. */
+  /* BURGERMAN reskin: Burger Man of the KM crew — a WIDE security guard in
+     uniform, cap ALWAYS on, big fluffy beard, radio mic on his shoulder,
+     pepper spray in hand. Same skeleton, bob and swing math as the old
+     chef draw — costume only; nothing here touches mechanics. Colours from
+     his crew card: skin #f1c9a5 / #d9a07a, hair #9a6a3e / #3b2416. */
   var x = player.x, feet = player.y - (player.ladder ? 0 : liftAt(player.x, player.floor));
   var moving = keys.left || keys.right;
   var climbing = !!player.ladder && (keys.up || keys.down);
   var phase = player.anim;
-  /* PASS 2: weighty bob — two-step bounce when walking, rung-by-rung
-     bob + side sway when climbing, gentle idle breathing otherwise. */
+  /* weighty bob — two-step bounce when walking, rung-by-rung bob + side
+     sway when climbing, gentle idle breathing otherwise. */
   var bob = 0, sway = 0;
   if(player.ladder){ bob = climbing ? Math.abs(Math.sin(phase*1.15))*1.6 : 0; sway = climbing ? Math.sin(phase*1.15)*1.4 : 0; }
   else if(moving){ bob = Math.abs(Math.sin(phase))*2.4; }
@@ -1194,7 +1086,7 @@ function drawPlayer(){
   var top = feet - HGT - bob;
   ctx.save(); ctx.translate(x + sway, top);
   if(state === 'dying'){
-    /* PASS 2 death: full cartoon spin + flop, stars handled by particles */
+    /* death: full cartoon spin + flop, stars handled by particles */
     var dp = 1 - Math.max(0, deathTimer)/1.3;
     ctx.translate(0, 24); ctx.rotate(dp*Math.PI*1.6); ctx.translate(0, -24);
     ctx.globalAlpha = Math.max(0.3, 1 - dp*0.5);
@@ -1202,73 +1094,97 @@ function drawPlayer(){
   var f = player.facing;
   var legSwing = player.ladder ? (climbing ? Math.sin(phase*1.15)*5 : 3) : (moving ? Math.sin(phase)*6.5 : 0);
   var armSwing = player.ladder ? -legSwing*0.7 : (moving ? -Math.sin(phase)*5 : Math.sin(gTime*2.4)*1.2);
-  /* back arm */
-  ctx.strokeStyle = '#e8e4d8'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(-f*9, 27); ctx.lineTo(-f*13, 36 + armSwing*0.5); ctx.stroke();
-  ctx.fillStyle = '#f2b183'; ctx.beginPath(); ctx.arc(-f*13, 37 + armSwing*0.5, 3.2, 0, 7); ctx.fill();
-  /* legs + big cartoon shoes, planted alternately */
-  ctx.strokeStyle = '#39435c'; ctx.lineWidth = 7;
-  ctx.beginPath(); ctx.moveTo(-4, 40); ctx.lineTo(-4 + legSwing*0.55, 49); ctx.moveTo(4, 40); ctx.lineTo(4 - legSwing*0.55, 49); ctx.stroke();
-  ctx.fillStyle = '#23232a'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 1.4;
-  rr(-11 + legSwing*0.55, 48, 11, 6, 3); ctx.fill(); ctx.stroke();
-  rr(1 - legSwing*0.55, 48, 11, 6, 3); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(-9 + legSwing*0.55, 49.5, 6, 1.6); ctx.fillRect(3 - legSwing*0.55, 49.5, 6, 1.6);
-  /* torso: chef whites with shaded side, apron line, bold outline */
-  ctx.fillStyle = '#ffffff'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2.2;
-  rr(-13, 22, 26, 20, 7); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e9edf5'; rr(f > 0 ? 3 : -13, 24, 10, 16, 6); ctx.fill();
-  ctx.fillStyle = '#fff'; rr(-13, 22, 26, 7, 6); ctx.fill();
-  ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.arc(-3.5, 31, 1.6, 0, 7); ctx.arc(-3.5, 37, 1.6, 0, 7); ctx.fill();
-  ctx.strokeStyle = '#c3cadb'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(5, 28); ctx.lineTo(5, 41); ctx.stroke();
-  /* neckerchief with knot */
-  ctx.fillStyle = '#e83224'; ctx.strokeStyle = '#8f130a'; ctx.lineWidth = 1.4;
-  ctx.beginPath(); ctx.moveTo(-8, 21); ctx.lineTo(8, 21); ctx.lineTo(1, 29); ctx.lineTo(-3, 25); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, 22.5, 2.6, 0, 7); ctx.fillStyle = '#ff5347'; ctx.fill(); ctx.stroke();
-  /* head: big round, ears, rosy cheek, expressive face (Pass 4) */
-  ctx.fillStyle = '#f6b183'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(-10.5, 13, 3, 0, 7); ctx.arc(10.5, 13, 3, 0, 7); ctx.fill();
-  ctx.beginPath(); ctx.arc(0, 12, 10.5, 0, 7); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,110,80,.55)'; ctx.beginPath(); ctx.arc(-6.5, 16.5, 2.8, 0, 7); ctx.arc(6.5, 16.5, 2.8, 0, 7); ctx.fill();
+  var SKIN = '#f1c9a5', SKIND = '#d9a07a', HAIR = '#9a6a3e', HAIRD = '#3b2416';
+  var UNI = '#2e3d59', UNID = '#1f2a40';
+  /* back arm: uniform sleeve + hand */
+  ctx.strokeStyle = UNID; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-f*12, 27); ctx.lineTo(-f*16, 36 + armSwing*0.5); ctx.stroke();
+  ctx.fillStyle = SKIN; ctx.beginPath(); ctx.arc(-f*16, 37 + armSwing*0.5, 3.2, 0, 7); ctx.fill();
+  /* legs: dark uniform trousers + black boots, planted alternately */
+  ctx.strokeStyle = '#20242e'; ctx.lineWidth = 7.5;
+  ctx.beginPath(); ctx.moveTo(-5, 40); ctx.lineTo(-5 + legSwing*0.55, 49); ctx.moveTo(5, 40); ctx.lineTo(5 - legSwing*0.55, 49); ctx.stroke();
+  ctx.fillStyle = '#17181d'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 1.4;
+  rr(-12 + legSwing*0.55, 48, 12, 6, 3); ctx.fill(); ctx.stroke();
+  rr(1 - legSwing*0.55, 48, 12, 6, 3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(-10 + legSwing*0.55, 49.5, 6, 1.6); ctx.fillRect(3 - legSwing*0.55, 49.5, 6, 1.6);
+  /* torso: WIDE guard uniform — shaded side, belly, belt, pockets, badge */
+  ctx.fillStyle = UNI; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2.2;
+  rr(-17, 21, 34, 21, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = UNID; rr(f > 0 ? 5 : -17, 23, 12, 17, 6); ctx.fill();
+  ctx.fillStyle = UNI; ctx.beginPath(); ctx.ellipse(0, 37, 11.5, 6, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#14161c'; rr(-16, 40, 32, 4.5, 2); ctx.fill();
+  ctx.fillStyle = '#f7b500'; rr(-2.5, 40.8, 5, 3, 1); ctx.fill();
+  ctx.fillStyle = UNID; rr(-13, 31, 8, 5.5, 1.5); ctx.fill(); rr(5, 31, 8, 5.5, 1.5); ctx.fill();
+  ctx.fillStyle = '#ffd94d'; ctx.strokeStyle = '#8a5a00'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(-8.5, 26.5, 2.7, 0, 7); ctx.fill(); ctx.stroke();
+  /* radio mic on the back shoulder, antenna up, cord curling to the chest */
+  ctx.strokeStyle = '#10131a'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(-f*13, 25); ctx.quadraticCurveTo(-f*7, 33, -f*2, 30); ctx.stroke();
+  ctx.fillStyle = '#14161c'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 1.3;
+  rr(-f*13 - 4, 17, 8, 9, 2); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#14161c'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(-f*13, 17); ctx.lineTo(-f*13, 11); ctx.stroke();
+  ctx.fillStyle = '#3a3f4a'; ctx.fillRect(-f*13 - 2.5, 20, 5, 1.6);
+  /* head: big round, ears, rosy cheeks */
+  ctx.fillStyle = SKIN; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(-11, 13, 3, 0, 7); ctx.arc(11, 13, 3, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 12, 11, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,110,80,.5)';
+  ctx.beginPath(); ctx.arc(-7.5, 15.5, 2.6, 0, 7); ctx.arc(7.5, 15.5, 2.6, 0, 7); ctx.fill();
+  /* BIG FLUFFY BEARD: a cloud of overlapping puffs over the whole jaw,
+     dark texture strokes worked through it */
+  ctx.fillStyle = HAIR;
+  var puffs = [[-8.5,17,4.6],[-6,22,5.6],[-3,26,6.2],[0,27.5,6.6],[3,26,6.2],[6,22,5.6],[8.5,17,4.6],[0,21,6.8]];
+  for(var pi=0; pi<puffs.length; pi++){ ctx.beginPath(); ctx.arc(puffs[pi][0], puffs[pi][1], puffs[pi][2], 0, 7); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(59,36,22,.55)'; ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.arc(-3, 24, 4.4, 0.5, 2.2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(3.5, 25, 4, 2.8, 4.6); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 20, 5, 0.4, 1.6); ctx.stroke();
+  /* moustache riding on top of the beard, nose poking out over both */
+  ctx.fillStyle = HAIRD;
+  ctx.beginPath(); ctx.ellipse(-3.2, 16.8, 3.6, 1.9, 0.35, 0, 7); ctx.ellipse(3.2, 16.8, 3.6, 1.9, -0.35, 0, 7); ctx.fill();
+  ctx.fillStyle = SKIND; ctx.beginPath(); ctx.arc(f*1.5, 14.6, 1.8, 0, 7); ctx.fill();
+  /* eyes + brows — the beard hides the mouth, so the brows do the acting */
   var danger = nearestEnemyDist();
   ctx.fillStyle = OUTLINE; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 1.7; ctx.lineCap = 'round';
   if(state === 'dying'){
     ctx.font = '900 9px Archivo, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('×  ×', 0, 13);
-    ctx.beginPath(); ctx.arc(0, 19, 3, 0, 7); ctx.stroke();
   } else {
     var look = f*2.2;
+    if(danger < 95){ /* worried: whites showing */
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(-3.8, 11, 2.7, 0, 7); ctx.arc(3.8, 11, 2.7, 0, 7); ctx.fill();
+      ctx.fillStyle = OUTLINE;
+    }
     ctx.beginPath(); ctx.arc(-3.8+look, 11.5, 1.9, 0, 7); ctx.arc(3.8+look, 11.5, 1.9, 0, 7); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-3.1+look, 10.7, 0.7, 0, 7); ctx.arc(4.5+look, 10.7, 0.7, 0, 7); ctx.fill();
     ctx.strokeStyle = OUTLINE;
-    if(danger < 95){ /* worried: brows up, open mouth */
+    if(danger < 95){ /* brows up */
       ctx.beginPath(); ctx.moveTo(-6.5, 6.2); ctx.lineTo(-1.5, 7.6); ctx.moveTo(6.5, 6.2); ctx.lineTo(1.5, 7.6); ctx.stroke();
-      ctx.beginPath(); ctx.arc(0.8, 18.6, 2.4, 0, 7); ctx.fillStyle = '#7d2a12'; ctx.fill();
-    } else { /* determined: angled brows, confident grin */
+    } else { /* determined: angled brows */
       ctx.beginPath(); ctx.moveTo(-6.8, 7.4); ctx.lineTo(-1.4, 6); ctx.moveTo(6.8, 7.4); ctx.lineTo(1.4, 6); ctx.stroke();
-      ctx.beginPath(); ctx.arc(0.6, 16.8, 3.6, 0.25, Math.PI-0.5); ctx.stroke();
     }
-    /* nose + moustache hint */
-    ctx.fillStyle = '#e8935c'; ctx.beginPath(); ctx.arc(f*1.5, 14.8, 1.7, 0, 7); ctx.fill();
   }
-  /* tall puffy chef hat with lagging bounce (follow-through) */
-  var hatLag = moving ? Math.sin(phase - 0.7)*1.6 : Math.sin(gTime*2.4 - 0.5)*0.6;
-  ctx.save(); ctx.translate(hatLag*0.4, Math.abs(hatLag)*0.3); ctx.rotate(hatLag*0.02);
-  ctx.fillStyle = '#ffffff'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2.2;
-  rr(-8.5, -1, 17, 6, 3); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.arc(-5, -2, 5.6, 0, 7); ctx.arc(5, -2, 5.6, 0, 7); ctx.arc(0, -5, 6.4, 0, 7); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e9edf5'; ctx.beginPath(); ctx.arc(4.5, -3.5, 3.6, 0, 7); ctx.fill();
-  ctx.restore();
-  /* front arm + pepper shaker: shakes hard during pepperPose (Pass 2) */
+  /* security cap — ALWAYS on: dark dome, band, front brim, gold dot */
+  ctx.fillStyle = UNID; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-11, 7); ctx.quadraticCurveTo(-10, -3.5, 0, -4);
+  ctx.quadraticCurveTo(10, -3.5, 11, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#12172a'; rr(-11, 5, 22, 4.5, 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#0d1017'; rr(f > 0 ? 3 : -16.5, 8, 13.5, 3.6, 1.8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffd94d'; ctx.beginPath(); ctx.arc(0, 0.5, 1.7, 0, 7); ctx.fill();
+  /* front arm + pepper-spray canister: shakes hard during pepperPose */
   var shaking = player.pepperPose > 0;
-  var shX = f*13, shY = 33 + (shaking ? Math.sin(gTime*70)*2.6 : armSwing*0.45);
-  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6.5;
-  ctx.beginPath(); ctx.moveTo(f*9, 27); ctx.lineTo(shX, shY); ctx.stroke();
+  var shX = f*15, shY = 33 + (shaking ? Math.sin(gTime*70)*2.6 : armSwing*0.45);
+  ctx.strokeStyle = UNI; ctx.lineWidth = 6.5;
+  ctx.beginPath(); ctx.moveTo(f*12, 27); ctx.lineTo(shX, shY); ctx.stroke();
   ctx.strokeStyle = OUTLINE; ctx.lineWidth = 1.2;
-  ctx.fillStyle = '#f6b183'; ctx.beginPath(); ctx.arc(shX, shY+1, 3.4, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = SKIN; ctx.beginPath(); ctx.arc(shX, shY+1, 3.4, 0, 7); ctx.fill(); ctx.stroke();
   ctx.save(); ctx.translate(shX + f*3, shY - 3); ctx.rotate(f * (shaking ? Math.sin(gTime*70)*0.5 : 0.25));
-  ctx.fillStyle = shaking ? '#ffd94d' : '#d5dae3'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 1.6;
-  rr(-3.5, -8, 7.5, 11, 2.5); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#8a93a5'; rr(-3.5, -11, 7.5, 3.5, 1.5); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.arc(-1.2, -9.4, 0.7, 0, 7); ctx.arc(1.6, -9.4, 0.7, 0, 7); ctx.fill();
+  ctx.fillStyle = '#23262e'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 1.6;
+  rr(-4, -8, 8.5, 12, 2.5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#d92b1f'; rr(-4, -3.5, 8.5, 3.6, 1); ctx.fill();
+  ctx.fillStyle = '#c8ccd4'; rr(-2, -12, 4.5, 4, 1.2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#8a93a5'; rr(-2, -13.5, 4.5, 1.8, 0.8); ctx.fill();
   ctx.restore();
   ctx.restore();
   if(state === 'dying'){
@@ -1276,6 +1192,7 @@ function drawPlayer(){
     ctx.fillText('✦ ✦ ✦', x, top - 12 + Math.sin(gTime*9)*2);
   }
 }
+
 function drawEnemy(e){
   if(e.mode === 'gone') return;
   /* PASS 1 BONES: one shared cartoon skeleton for all three — squat body
@@ -1332,7 +1249,7 @@ function drawEnemy(e){
     for(var bi=0; bi<bumps.length; bi++){ ctx.beginPath(); ctx.arc(bumps[bi][0], bumps[bi][1], 1.7, 0, 7); ctx.fill(); }
     ctx.fillStyle = '#2f8f22'; ctx.beginPath(); ctx.arc(0, 0.5, 3, 0, 7); ctx.fill();
   }
-  /* PASS 4 faces: sneaky half-lidded eyes tracking Peter, smirk;
+  /* PASS 4 faces: sneaky half-lidded eyes tracking Burger Man, smirk;
      stunned = spiral-dizzy X eyes + wobble mouth */
   var lookX = Math.max(-2, Math.min(2, (player.x - e.x)*0.02));
   var faceY = e.type === 'egg' ? 13 : 14;
@@ -1455,12 +1372,12 @@ function draw(){
     ctx.font = '54px Bungee, cursive';
     ctx.lineWidth = 9; ctx.strokeStyle = OUTLINE; ctx.lineJoin = 'round';
     ctx.strokeText('BURGER', W/2, 232); ctx.fillStyle = '#ffb020'; ctx.fillText('BURGER', W/2, 232);
-    ctx.strokeText('TIME', W/2, 292); ctx.fillStyle = '#ff5347'; ctx.fillText('TIME', W/2, 292);
+    ctx.strokeText('MAN', W/2, 292); ctx.fillStyle = '#ff5347'; ctx.fillText('MAN', W/2, 292);
     ctx.fillStyle = '#fdf6da'; ctx.font = '700 19px Archivo, sans-serif';
     ctx.fillText('Walk the ingredients. Drop the burgers. Dodge the food.', W/2, 338);
     ctx.font = '600 16px Archivo, sans-serif'; ctx.fillStyle = '#cbb98f';
-    ctx.fillText('Arrows / WASD to move · Space for pepper', W/2, 372);
-    ctx.fillText('3 chefs · 5 peppers · extra chef every 20,000', W/2, 398);
+    ctx.fillText('Arrows / WASD to move · Space for pepper spray', W/2, 372);
+    ctx.fillText('3 guards · 5 sprays · extra guard every 20,000', W/2, 398);
     var pulse = 1 + Math.sin(gTime*4)*0.035;
     ctx.save(); ctx.translate(W/2, 450); ctx.scale(pulse, pulse);
     ctx.fillStyle = '#d92b1f'; ctx.strokeStyle = OUTLINE; ctx.lineWidth = 2.5;
@@ -1469,6 +1386,8 @@ function draw(){
     ctx.fillStyle = '#fff'; ctx.font = '26px Bungee, cursive';
     ctx.fillText('START', 0, 9);
     ctx.restore();
+    ctx.fillStyle = '#ffd94d'; ctx.font = 'italic 600 17px Archivo, sans-serif';
+    ctx.fillText('"Hat stays on. Hat ALWAYS stays on."', W/2, 512);
   }
   if(state === 'over'){
     ctx.fillStyle = 'rgba(5,4,2,.78)'; ctx.fillRect(0,0,W,H);
@@ -1478,6 +1397,8 @@ function draw(){
     ctx.fillText('Final score: ' + score.toLocaleString(), W/2, 348);
     ctx.font = '600 16px Archivo, sans-serif'; ctx.fillStyle = '#cbb98f';
     ctx.fillText('Press Start (or Enter) to play again', W/2, 384);
+    ctx.fillStyle = '#ffd94d'; ctx.font = 'italic 600 16px Archivo, sans-serif';
+    ctx.fillText('"I\'m gonna need a sandwich after this one."', W/2, 424);
   }
   if(state === 'clear'){
     ctx.fillStyle = 'rgba(5,4,2,.45)'; ctx.fillRect(0,0,W,H);
@@ -1486,7 +1407,7 @@ function draw(){
     ctx.strokeText('ORDER UP!', W/2, 326 + cbob);
     ctx.fillStyle = '#7dff6a'; ctx.fillText('ORDER UP!', W/2, 326 + cbob);
     ctx.fillStyle = '#fdf6da'; ctx.font = '700 19px Archivo, sans-serif';
-    ctx.fillText('Stage ' + level + ' complete — +1 pepper', W/2, 368);
+    ctx.fillText('Stage ' + level + ' complete — +1 pepper spray', W/2, 368);
   }
   if(state === 'paused'){
     ctx.fillStyle = 'rgba(5,4,2,.6)'; ctx.fillRect(0,0,W,H);
@@ -1587,7 +1508,6 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-
 /* ---- AP pause menu (arcade-wide standard) ---- */
 function apPauseSync(){ var o = document.getElementById('apOverlay'); if(o) o.classList.toggle('on', state === 'paused'); }
 function apWire(){
@@ -1603,8 +1523,24 @@ document.addEventListener('keydown', function(ev){
   if(ev.code === 'Escape' && (state === 'playing' || state === 'paused')) togglePause();
 });
 window.__btDebug = function(){ return { state: state, gTime: gTime, px: player ? Math.round(player.x) : -1, ex: enemies.map(function(e){ return Math.round(e.x); }) }; };
+window.__btDebug.full = function(){
+  return { state:state, level:level, score:score, lives:lives, peppers:peppers,
+    player: player ? { x:player.x, y:player.y, floor:player.floor,
+      ladder:(player.ladder ? player.ladder.gap : -1), facing:player.facing } : null,
+    floorsY: floorsY.slice(),
+    ladders: laddersByGap.map(function(a){ return a.slice(); }),
+    ingredients: ingredients.map(function(o){ return { x:o.x, w:o.w, floor:o.floor,
+      segs:o.segs.slice(), state:o.state, onPlate:o.onPlate, col:o.col, type:o.type }; }),
+    enemies: enemies.map(function(e){ return { x:e.x, y:e.y, floor:e.floor, mode:e.mode, type:e.type }; }),
+    N:N };
+};
+window.__btDebug.startAt = function(lv){
+  score = 0; lives = 3; peppers = 5; level = lv; nextExtraAt = 20000;
+  buildBoard(lv); state = 'playing'; updateHUD();
+};
 })();
 </script>
+
 
 <style>
 #apOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(4,4,8,.72)}
