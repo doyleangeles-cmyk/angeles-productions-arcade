@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F Ward: Rook's Overtime</title>
-<meta name="claude:search" content="F Ward: Rook's Overtime is a first-person hospital horror game with endless rooms and jumpscares, in the style of haunted-house jumpscare games. Rook, a security guard from the KM crew, picks up an overtime shift sweeping F Ward, an abandoned psych wing now used for storage, door by door until 6:30 AM. Crew members talk over the radio and leave cardboard cutout pranks, while patients in gowns, ceiling hangers, crawlers, runaway gurneys, red-light rooms and chasing monsters provide the scares. It has a pixelated raycaster look with peeling hospital walls.">
+<title>F Ward: Bish-up's Overtime</title>
+<meta name="claude:search" content="F Ward: Bish-up's Overtime is a first-person hospital horror game with endless rooms and jumpscares, in the style of haunted-house jumpscare games. Bish-up, a security guard from the KM crew, picks up an overtime shift sweeping F Ward, an abandoned psych wing now used for storage, door by door until 6:30 AM. Crew members talk over the radio and leave cardboard cutout pranks, while patients in gowns, ceiling hangers, crawlers, runaway gurneys, red-light rooms and chasing monsters provide the scares. It has a pixelated raycaster look with peeling hospital walls.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@400;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0e0f0f;--ink:#e9ece6;--dim:#9aa59f;--gold:#e7b94a;--teal:#1f7a74;--red:#c8281e}
@@ -78,7 +78,7 @@ footer b{color:var(--ink)}
 body.phone header,body.phone footer{display:none}
 body.phone #wrap{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;aspect-ratio:auto;z-index:50}
 </style>
-<header><h1>F Ward: <span>Rook's Overtime</span></h1><p>The old psych wing at Kern County Medical. Locked up, storage only. Rook picked up OT in there.</p></header>
+<header><h1>F Ward: <span>Bish-up's Overtime</span></h1><p>The old psych wing at Kern County Medical. Locked up, storage only. Bish-up picked up OT in there.</p></header>
 <div id="wrap">
 <canvas id="v"></canvas><canvas id="js"></canvas>
 <div class="hud" id="rm">F-001<small>10:30 PM</small></div>
@@ -87,8 +87,8 @@ body.phone #wrap{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none
 <button id="fs" type="button">Fullscreen</button>
 <div class="ov" id="ov" hidden><div>
 <p class="pre">ANGELES PRODUCTIONS presents</p>
-<h2>F WARD</h2><h3>Rook's Overtime</h3>
-<p>Rook picked up overtime. The post: sweep F Ward, the old psych wing they locked up and turned into storage. Every door, every room, until 6:30 AM. Nobody goes in there unless they have to.</p>
+<h2>F WARD</h2><h3>Bish-up's Overtime</h3>
+<p>Bish-up picked up overtime. The post: sweep F Ward, the old psych wing they locked up and turned into storage. Every door, every room, until 6:30 AM. Nobody goes in there unless they have to.</p>
 <p class="warn">Loud sounds, sudden flashing images and jumpscares. A lot of them.</p>
 <button class="go" id="go" type="button">Clock in</button>
 <p class="k" id="bestline"></p>
@@ -151,13 +151,13 @@ let best=0;
 const roomName=n=>'F-'+String(n).padStart(3,'0');
 function saveBest(){pset('best',best)}
 function loadBest(){best=PLAYER?(+pget('best')||0):0;updBestLine()}
-function updBestLine(){const el=document.getElementById('bestline');if(el)el.textContent=best?`Rook's best: room ${roomName(best)}`:''}
+function updBestLine(){const el=document.getElementById('bestline');if(el)el.textContent=best?`Bish-up's best: room ${roomName(best)}`:''}
 let scores=[];
 function loadScores(){scores=[];if(!PLAYER)return;try{scores=JSON.parse(pget('scores')||'[]')}catch(e){scores=[]}}
 function saveScores(){pset('scores',JSON.stringify(scores))}
 function scoreQualifies(r,w){if(!PLAYER)return false;if(scores.length<10)return true;const last=scores[scores.length-1];return r>last.r||(w&&!last.w&&r>=last.r)}
 function addScore(ini,r,w){scores.push({i:ini||'???',r:r,w:w?1:0});scores.sort((a,b)=>b.r-a.r||b.w-a.w);scores=scores.slice(0,10);saveScores()}
-function scoresHTML(){if(!scores.length)return '<p class="k">No shifts logged yet. Clock in.</p>';let h='<table class="scTab"><tr><th>#</th><th>GUARD</th><th>ROOM</th><th>RESULT</th></tr>';scores.forEach((s,i)=>{h+=`<tr><td>${i+1}</td><td>${s.i}</td><td>${roomName(s.r)}</td><td>${s.w?'SHIFT CLEARED':'ROOK DOWN'}</td></tr>`});return h+'</table>'}
+function scoresHTML(){if(!scores.length)return '<p class="k">No shifts logged yet. Clock in.</p>';let h='<table class="scTab"><tr><th>#</th><th>GUARD</th><th>ROOM</th><th>RESULT</th></tr>';scores.forEach((s,i)=>{h+=`<tr><td>${i+1}</td><td>${s.i}</td><td>${roomName(s.r)}</td><td>${s.w?'SHIFT CLEARED':'BISH-UP DOWN'}</td></tr>`});return h+'</table>'}
 function migrateLegacy(name){if(store.get('fw_migrated'))return;let lb=0;try{lb=+localStorage.getItem('fward-best')||0}catch(e){}if(lb>0){const kn='fw_'+keyName(name)+'_best';if(lb>(+store.get(kn)||0))store.set(kn,lb)}store.set('fw_migrated',name)}
 function claimPlayer(name,create){name=cleanName(name);if(!name)return false;const l=profList();if(create&&!l.includes(name)){l.push(name);saveProfList(l)}store.set('angeles_player',name);if(!store.get('fw_migrated'))migrateLegacy(name);PLAYER=name;PKEY=keyName(name);deviceMode=pget('device');loadBest();loadScores();applyDevice();updPlayerUI();return true}
 function initPlayer(){const cur=store.get('angeles_player');if(cur){const n=cleanName(cur);if(n){if(!profList().includes(n)){const l=profList();l.push(n);saveProfList(l)}claimPlayer(n,false);return}}updPlayerUI()}
@@ -176,7 +176,7 @@ const THEMES=[
  {name:'Seclusion wing',floor:'#3a3832',ceil:'#22211d',signs:['SECLUSION','OBSERVE Q15','5150 ONLY','NO SHARPS'],base(g){g.fillStyle='#d6d0bf';g.fillRect(0,0,64,64);g.strokeStyle='#a9a290';g.lineWidth=1;g.beginPath();for(let k=-64;k<128;k+=16){g.moveTo(k,0);g.lineTo(k+64,64);g.moveTo(k+64,0);g.lineTo(k,64)}g.stroke();g.fillStyle='#8f8878';for(let y=0;y<64;y+=16)for(let x=0;x<64;x+=16){g.fillRect(x+7,y+7,2,2)}}},
  {name:'Hydrotherapy',floor:'#2c3a3e',ceil:'#1b2427',signs:['HYDRO','TUB ROOM 2','DRAIN','WET FLOOR'],base(g){g.fillStyle='#9fb3b8';g.fillRect(0,0,64,64);g.fillStyle='#6d8187';for(let x=0;x<64;x+=8)g.fillRect(x,0,1,64);for(let y=0;y<64;y+=8)g.fillRect(0,y,64,1);for(let i=0;i<4;i++){const x=R()*60;g.fillStyle='rgba(122,61,26,.55)';g.fillRect(x,R()*20,2,20+R()*40)}}},
  {name:'B level storage',floor:'#2a2624',ceil:'#141210',signs:['B LEVEL','MORGUE ->','RECORDS','DO NOT OPEN'],base(g){g.fillStyle='#666660';g.fillRect(0,0,64,64);for(let i=0;i<400;i++){g.fillStyle=`rgba(0,0,0,${R()*.2})`;g.fillRect(R()*64,R()*64,1,1)}g.fillStyle='#3c3c38';g.fillRect(0,9,64,5);g.fillRect(0,17,64,3);g.fillStyle='#ffffff14';g.fillRect(0,9,64,1);g.fillStyle='#6a1410';g.fillRect(0,56,64,8)}}];
-const SCRAWL=['ROOK?','GO HOME','HELP','RUN','SHE SEES','NOT ALONE','LET ME OUT','BEHIND'];
+const SCRAWL=['BISH-UP?','GO HOME','HELP','RUN','SHE SEES','NOT ALONE','LET ME OUT','BEHIND'];
 const texCache={};
 function texFor(i){
  if(texCache[i])return texCache[i];const t=THEMES[i];
@@ -408,21 +408,21 @@ function updEvent(dt){
 }
 
 /* ---------- monsters that actually chase ---------- */
-const INTRO={orderly:['VULPES',"Rook, whatever that is, it's not one of ours. MOVE. Get through the doors."],dummy:['BUBBLO',"That's the old CPR dummy from storage. It only moves when you're not looking at it. Keep your light on it."]};
+const INTRO={orderly:['VULPES',"Bish-up, whatever that is, it's not one of ours. MOVE. Get through the doors."],dummy:['BUBBLO',"That's the old CPR dummy from storage. It only moves when you're not looking at it. Keep your light on it."]};
 function monsterOnEnter(){
- if(mon){mon.left--;if(mon.left<=0){mon=null;setTimeout(()=>{if(state==='play')say('VULPES','Radio check, Rook. ...Code 4? Code 4. Okay. Breathe.')},1200)}else{mon.x=1.5;mon.y=1.5;mon.on=false;mon.wait=3.2;mon.path=[]}}
+ if(mon){mon.left--;if(mon.left<=0){mon=null;setTimeout(()=>{if(state==='play')say('VULPES','Radio check, Bish-up. ...Code 4? Code 4. Okay. Breathe.')},1200)}else{mon.x=1.5;mon.y=1.5;mon.on=false;mon.wait=3.2;mon.path=[]}}
  else{let type=null;
   if(room===10)type='orderly';else if(room===30)type='dummy';else if(room>14&&R()<.05+room/800)type=R()<.5?'orderly':'dummy';
   if(type)mon={type,x:1.5,y:1.5,on:false,wait:room===10||room===30?4:3.2,left:5+(room/25|0),path:[],rp:0,hb:0,intro:!met[type],speed:type==='orderly'?2.2+room/90:3.2+room/110};}
 }
-const LINES={3:['ROOK (thinking)','Every doorframe in this building fears me.'],5:['ROBERTS',"Hold on, I dropped my radio. Again."],8:['CHICKEN','Did anybody else hear that?'],15:['DEZZY',"I'm here! I'm here! ...What'd I miss?"],21:['MISSILE',"Rook, baby, this is the old day room. Keep your light up and keep moving."],26:['GUNNERY','Oh hell no. You couldn\'t pay me to go in there.'],35:['GORGIE','Hey buddy! You doing okay? I saved you a burrito.'],41:['CRYSTAL BALL','Seclusion wing. Crystal Balls predicts... you are gonna scream.'],50:['ANGELES','It looks nice and calm today, want a donut?'],61:['PÉ-JÔN','Hydro? Coo coo. Pé-jôn is not going down there.'],70:['VAZALAH',"I've seen worse. Not much worse."],81:['GARCIA','B level. Crackers says you should give up.'],90:['BALLSTRUM','Let me talk to it. Nobody\'s getting hurt tonight. Probably.'],100:['VULPES','Last door, Rook. Tacos are on me.']};
+const LINES={3:['BISH-UP (thinking)','Every doorframe in this building fears me.'],5:['ROBERTS',"Hold on, I dropped my radio. Again."],8:['CHICKEN','Did anybody else hear that?'],15:['DEZZY',"I'm here! I'm here! ...What'd I miss?"],21:['MISSILE',"Bish-up, baby, this is the old day room. Keep your light up and keep moving."],26:['GUNNERY','Oh hell no. You couldn\'t pay me to go in there.'],35:['GORGIE','Hey buddy! You doing okay? I saved you a burrito.'],41:['CRYSTAL BALL','Seclusion wing. Crystal Balls predicts... you are gonna scream.'],50:['ANGELES','It looks nice and calm today, want a donut?'],61:['PÉ-JÔN','Hydro? Coo coo. Pé-jôn is not going down there.'],70:['VAZALAH',"I've seen worse. Not much worse."],81:['GARCIA','B level. Crackers says you should give up.'],90:['BALLSTRUM','Let me talk to it. Nobody\'s getting hurt tonight. Probably.'],100:['VULPES','Last door, Bish-up. Tacos are on me.']};
 const clock=n=>{const m=(22*60+30+Math.round((n-1)*4.85))%1440,h=m/60|0,mm=m%60;return`${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 function nextRoom(){
  room++;S.door();
  if(room>best){best=room;saveBest()}
  if(room>100){state='won';unlock();showOv('won');return}
  genRoom();monsterOnEnter();fade=1;upHUD();
- if(R()<.12){shake=.5;S.thud();say('ROOK (thinking)','Mind your heads. Actually, mind MY head, I keep hitting the door frame.',4)}
+ if(R()<.12){shake=.5;S.thud();say('BISH-UP (thinking)','Mind your heads. Actually, mind MY head, I keep hitting the door frame.',4)}
  else if(LINES[room])say(...LINES[room]);
 }
 function upHUD(){rmEl.innerHTML=`${roomName(room)}<small>${clock(room)} · best ${roomName(best)}</small>`}
@@ -516,8 +516,8 @@ function fillScoreSlot(won){
 }
 function showOv(kind){
  ov.hidden=false;
- if(kind==='dead')ov.innerHTML=`<div><p class="pre">CODE BLUE, F WARD</p><h2>Rook down</h2><p>Room ${roomName(room)}, ${clock(room)}. Rook's best is ${roomName(best)}.</p><p class="k">${room<12?'The cardboard ones are the crew messing with you. The others are not.':'Tip: the halls loop. You can lose them around a corner, and a donut refills your legs.'}</p><button class="go" id="go" type="button">Back on post</button><div id="scoreSlot"></div></div>`;
- else if(kind==='won')ov.innerHTML=`<div><p class="pre">6:30 AM</p><h2>Shift over</h2><p>A hundred doors in F Ward, and Rook walks out into the parking lot as the sun comes up. Vulpes is waiting with tacos. Then he asks if Rook can cover tomorrow night too.</p><button class="go" id="go" type="button">Pick up another OT</button><div id="scoreSlot"></div></div>`;
+ if(kind==='dead')ov.innerHTML=`<div><p class="pre">CODE BLUE, F WARD</p><h2>Bish-up down</h2><p>Room ${roomName(room)}, ${clock(room)}. Bish-up's best is ${roomName(best)}.</p><p class="k">${room<12?'The cardboard ones are the crew messing with you. The others are not.':'Tip: the halls loop. You can lose them around a corner, and a donut refills your legs.'}</p><button class="go" id="go" type="button">Back on post</button><div id="scoreSlot"></div></div>`;
+ else if(kind==='won')ov.innerHTML=`<div><p class="pre">6:30 AM</p><h2>Shift over</h2><p>A hundred doors in F Ward, and Bish-up walks out into the parking lot as the sun comes up. Vulpes is waiting with tacos. Then he asks if Bish-up can cover tomorrow night too.</p><button class="go" id="go" type="button">Pick up another OT</button><div id="scoreSlot"></div></div>`;
  else ov.innerHTML=`<div><p class="pre">CODE 7</p><h2>Paused</h2><p>Room ${roomName(room)}, ${clock(room)}. Something in F Ward is still walking.</p><button class="go" id="go" type="button">Back on post</button><p><button class="alt" id="toArcade" type="button">Return to Arcade</button></p></div>`;
  document.getElementById('go').onclick=kind==='pause'?resume:start;
  if(kind==='pause'){const ta=document.getElementById('toArcade');if(ta)ta.onclick=()=>{location.href='index.html'}}
@@ -528,7 +528,7 @@ function resume(){initAudio();state='play';ov.hidden=true;lock()}
 function start(){
  initAudio();if(ac&&ac.state==='suspended')ac.resume();
  room=1;mon=null;met={};stam=1;lastEv=[];chaos=false;genRoom();fade=1;state='play';ov.hidden=true;upHUD();lock();
- setTimeout(()=>{if(state==='play'&&room===1)say('VULPES',"Rook! You picked up the OT? Beautiful. Sweep F Ward, every door, till 6:30. Don't touch the storage. And don't listen to the crew.",8)},700);
+ setTimeout(()=>{if(state==='play'&&room===1)say('VULPES',"Bish-up! You picked up the OT? Beautiful. Sweep F Ward, every door, till 6:30. Don't touch the storage. And don't listen to the crew.",8)},700);
 }
 /* ---------- boot flow: presents card → title → (profile / device chooser) → game ---------- */
 const chooser=document.getElementById('chooser'),profOv=document.getElementById('prof'),scoreOv=document.getElementById('scoreOv'),presents=document.getElementById('presents');
