@@ -1,0 +1,68 @@
+/* Gear. s(stats) changes numbers; anything cleverer is checked by id in night.js. lock = joins the pool after that boss is first beaten. */
+const ITEMS=(()=>{
+const{box,oval,poly,limb,OL}=K,L=(g,p,c,w=4)=>limb(g,p,w,c,3);
+const list={
+ boots:{n:'Size 15 Boots',d:'Move 20% faster.',s:s=>{s.spd*=1.2},i(g){poly(g,[[-10,-14],[2,-14],[3,2],[16,6],[16,13],[-10,13]],'#6d4a27',OL);g.fillStyle='#120a0d';g.fillRect(-10,10,26,4)}},
+ helmet:{n:'Riot Helmet',d:'Take 20% less damage.',s:s=>{s.armor*=.8},i(g){g.beginPath();g.arc(0,2,15,Math.PI,0);g.closePath();g.fillStyle='#2b3037';g.fill();g.strokeStyle=OL;g.lineWidth=3;g.stroke();box(g,-3,-1,20,13,4,'#bfe3ea',OL,2.5)}},
+ donut:{n:'Angeles’s Donut Box',d:'+30 max health, and heals you to full.',s:s=>{s.max+=30},i(g){K.prop.donut(g,0,0)}},
+ antenna:{n:'Extra-Long Antenna',d:'Hits reach 30% further.',s:s=>{s.reach*=1.3},i(g){L(g,[2,4,10,-18],'#8b979b',3);box(g,-9,-4,18,20,4,'#22262d',OL);box(g,-5,1,10,6,2,'#7fd1a8')}},
+ gloves:{n:'Static Gloves',d:'Every third hit zaps two more enemies.',i(g){box(g,-11,-12,20,26,8,'#4f8fd0',OL);poly(g,[[3,-16],[-5,1],[2,1],[-2,14],[11,-4],[4,-4],[9,-16]],'#ffd86b',OL,2)}},
+ sign:{n:'Wet Floor Sign',d:'Charging leaves a slick that knocks enemies silly.',i(g){g.save();g.scale(.62,.62);K.prop.sign(g,-2,26);g.restore()}},
+ paddles:{n:'Crash Cart Paddles',d:'Go down once and get back up with half your health.',i(g){for(const x of[-9,9]){box(g,x-7,0,14,12,3,'#c9d3d6',OL,2.5);box(g,x-3,-14,6,15,3,'#e0483c',OL,2.5)}}},
+ vendkey:{n:'Vending Machine Key',d:'Every cleared room pays 4 extra coins.',i(g){oval(g,-7,-2,8,8,'#e7b94a',OL);oval(g,-7,-2,3,3,'#23312f');L(g,[1,-2,15,-2,15,5],'#e7b94a')}},
+ coffee:{n:'Break Room Coffee',d:'Swing twice as fast for 3 seconds after a charge.',i(g){K.prop.coffee(g,0,16)}},
+ bucket:{n:'Mop Bucket',d:'Slams are 45% wider and hit 40% harder.',s:s=>{s.slam*=1.45;s.slamd*=1.4},i(g){poly(g,[[-14,-8],[14,-8],[10,14],[-10,14]],'#f2c230',OL);L(g,[4,-8,12,-20],'#b98a55')}},
+ workout:{n:'Kevin’s Pre-Workout',d:'Attack 30% faster. Bro.',s:s=>{s.as*=1.3},i(g){box(g,-10,-12,20,26,4,'#e0483c',OL);box(g,-12,-17,24,8,3,'#22262d',OL);g.fillStyle='#fff';g.font='11px "Archivo Black",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('BRO',0,3)}},
+ scooter:{n:'Grandma Kim’s Scooter',d:'Charge goes 50% further and hits twice as hard.',s:s=>{s.clen*=1.5;s.cdmg*=2},i(g){box(g,-14,0,24,8,3,'#c8281e',OL,2.5);L(g,[9,2,14,-14],'#8b979b',3);oval(g,-9,11,5,5,'#22262d',OL,2);oval(g,8,11,5,5,'#22262d',OL,2);box(g,-15,-11,7,13,3,'#22262d',OL,2)}},
+ elbow:{n:'Room 16’s Elbow Pad',d:'+45% damage, but you move 8% slower.',s:s=>{s.dmg*=1.45;s.spd*=.92},i(g){oval(g,0,0,14,15,'#6a5a41',OL);g.fillStyle='#e9dfc8';g.font='13px "Archivo Black",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('16',0,1)}},
+ vest:{n:'Reflective Vest',d:'Charging or hitting into shots sends them back.',i(g){poly(g,[[-13,-14],[-5,-14],[0,-4],[5,-14],[13,-14],[13,14],[-13,14]],'#b7e33c',OL);g.fillStyle='#e9eeec';g.fillRect(-12,2,24,5)}},
+ raccoon:{n:'Emotional Support Raccoon',d:'He bites whoever is closest. He is not certified.',lock:'vend',i(g){K.raccoon(g,-3,14,.48,{})}},
+ scratch:{n:'Winning Scratch-Off',d:'+20% chance to hit for double. He won four dollars. He says it’s nine.',s:s=>{s.crit+=.2},i(g){g.save();g.rotate(-.15);box(g,-14,-11,28,22,3,'#e7b94a',OL);box(g,-10,-3,20,10,1,'#c9d3d6');g.fillStyle='#c8281e';g.font='8px "Archivo Black",Impact,sans-serif';g.textAlign='center';g.fillText('$4',0,5);g.restore()}},
+ sanitizer:{n:'Hand Sanitizer',d:'Enemies you hit keep stinging for 3 seconds.',i(g){box(g,-9,-6,18,21,5,'#8fe3ff',OL);box(g,-3,-14,6,8,1,'#fff',OL,2);box(g,-10,-17,14,5,2,'#fff',OL,2)}},
+ frame:{n:'Loose Doorframe',d:'The first hit you take in each room does nothing.',i(g){box(g,-14,-16,28,31,2,'#c99a62',OL);box(g,-7,-9,14,24,1,'#23312f',OL,2)}},
+ clipboard:{n:'Floor Plan Clipboard',d:'Shows the whole floor, and shops cost 25% less.',i(g){box(g,-12,-14,24,29,3,'#b98a55',OL);box(g,-9,-9,18,21,1,'#fffdf2');box(g,-5,-18,10,7,2,'#8b979b',OL,2);g.fillStyle='#1f7a74';for(let i=0;i<3;i++)g.fillRect(-6,-5+i*6,12,3)}},
+ jello:{n:'Expired Jello',d:'One in four enemies explodes when it goes down.',lock:'mop',i(g){poly(g,[[-9,-10],[9,-10],[14,12],[-14,12]],'#7cc96b',OL);oval(g,-3,-3,3,5,'#d6ffc8')}},
+ apron:{n:'Lunch Lady’s Apron',d:'Food heals twice as much and drops more often.',i(g){poly(g,[[-7,-15],[7,-15],[14,0],[11,15],[-11,15],[-14,0]],'#f3f1e8',OL);box(g,-6,2,12,8,2,'#d9743a',OL,2)}},
+ steth:{n:'Borrowed Stethoscope',d:'Heal 2 health for every enemy you put down.',lock:'duck',i(g){g.strokeStyle='#8fe3ff';g.lineWidth=4;g.beginPath();g.arc(0,-6,10,0,Math.PI);g.stroke();L(g,[0,4,0,9],'#8fe3ff',3);oval(g,0,12,5,5,'#c9d3d6',OL,2)}},
+ jar:{n:'Swear Jar',d:'+1% damage for every coin you’re holding.',lock:'king',i(g){box(g,-11,-9,22,24,6,'rgba(191,227,234,.7)',OL);box(g,-9,-15,18,7,2,'#8b979b',OL,2);for(const[x,y]of[[-4,9],[4,9],[0,3]])oval(g,x,y,4.5,4.5,'#e7b94a',OL,1.5)}},
+ socks:{n:'Traction Socks',d:'Hits shove much harder. Walls hurt them on arrival.',s:s=>{s.kb*=1.9},i(g){poly(g,[[-7,-16],[5,-16],[5,2],[15,8],[13,15],[-7,13]],'#4fc4bd',OL);g.fillStyle='#fff';g.fillRect(-6,-13,10,4)}},
+ cologne:{n:'Loud Cologne',d:'Anything close to you moves 25% slower. It’s the smell.',i(g){box(g,-10,-5,20,20,4,'#c88be0',OL);box(g,-5,-14,10,9,2,'#e7b94a',OL,2);for(let i=0;i<3;i++)oval(g,10+i*3,-13-i*3,2,2,'#e9d5f2')}},
+ mixtape:{n:'Slow Jams Mixtape',d:'Radio charges 50% faster.',s:s=>{s.rad*=1.5},i(g){box(g,-15,-10,30,21,3,'#22262d',OL);box(g,-11,-7,22,8,2,'#f28bb4');for(const x of[-6,6])oval(g,x,5,3.5,3.5,'#f3f1e8')}},
+ roses:{n:'Gas Station Roses',d:'Whatever the nurses give you is 50% stronger.',s:s=>{s.gift*=1.5},i(g){for(const[x,a]of[[-8,-14],[0,-17],[8,-13]]){L(g,[x*.4,14,x,a],'#3d8a4e',3);oval(g,x,a,6,6,'#e0483c',OL,2)}poly(g,[[-8,2],[8,2],[3,16],[-3,16]],'#d9e4e2',OL,2)}},
+ edgeup:{n:'Fresh Edge-Up',d:'Move 10% faster, and +10% chance to hit for double. Confidence is real.',s:s=>{s.spd*=1.1;s.crit+=.1},i(g){box(g,-7,-6,14,22,4,'#22262d',OL);box(g,-9,-14,18,8,2,'#c9d3d6',OL,2);for(let i=0;i<4;i++)L(g,[-6+i*4,-14,-6+i*4,-17],'#8b979b',2)}},
+ calc:{n:'Dollar Store Calculator',d:'One coin in three counts as two. Bish-up says that’s half.',i(g){box(g,-11,-16,22,32,3,'#4f64a6',OL);box(g,-8,-12,16,8,1,'#cfe6c4');for(let i=0;i<9;i++)box(g,-8+(i%3)*6,0+(i/3|0)*5,4,3.5,1,i===4?'#e0483c':'#f3f1e8')}},
+ chain:{n:'Gold Chain',d:'Slams stun whatever they hit for a second. It’s the shine.',lock:'sixteen',i(g){g.strokeStyle=OL;g.lineWidth=8;g.beginPath();g.arc(0,-6,12,.2,2.94);g.stroke();g.strokeStyle='#f2b632';g.lineWidth=4;g.stroke();oval(g,0,10,6,6,'#f2b632',OL,2)}},
+ butter:{n:'Cocoa Butter',d:'Heal 5 health every time you clear a room. Stay moisturized.',i(g){box(g,-9,-8,18,23,6,'#8a5a33',OL);box(g,-6,-16,12,8,2,'#f3e3c0',OL,2);box(g,-6,-1,12,8,1,'#f3e3c0')}},
+ mirror:{n:'Pocket Mirror',d:'Stand still for a second to check your look. Your next hit does triple.',i(g){oval(g,0,-5,12,12,'#bfe3ea',OL);L(g,[0,8,0,16],'#e7b94a',5);g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.moveTo(-5,-3);g.lineTo(3,-11);g.stroke()}},
+ cushion:{n:'Whoopee Cushion',d:'Every so often a slam has a little extra. Everybody close by is stunned.',i(g){g.save();g.rotate(-.35);oval(g,0,3,15,13,'#e07a9c',OL,3);poly(g,[[-5,-8],[5,-8],[8,-18],[-8,-18]],'#e07a9c',OL,2.5);L(g,[-7,2,0,6,7,2],'#a8325a',2);g.restore()}},
+ taco:{n:'Fox’s Taco Punch Card',d:'+20 max health, and food heals 30% more.',s:s=>{s.max+=20;s.food*=1.3},i(g){g.beginPath();g.arc(0,6,15,Math.PI,0);g.closePath();g.fillStyle='#e7b94a';g.fill();g.strokeStyle=OL;g.lineWidth=3;g.stroke();for(let i=0;i<5;i++)oval(g,-10+i*5,-7+Math.abs(i-2)*2.5,4,4,i%2?'#e0483c':'#5b9a4b',OL,1.5)}},
+ keys:{n:'Janitor’s Key Ring',d:'2 extra coins a room, and shops cost 10% less.',s:s=>{s.clr+=2;s.price*=.9},i(g){g.strokeStyle='#c9d3d6';g.lineWidth=3.5;g.beginPath();g.arc(0,-7,8,0,7);g.stroke();for(const a of[-.5,0,.5]){g.save();g.rotate(a);L(g,[0,2,0,15],'#e7b94a',3);L(g,[0,13,4,13],'#e7b94a',2);g.restore()}}},
+ flash:{n:'Big Flashlight',d:'The first time you hit anybody, they’re stunned.',i(g){g.save();g.rotate(-.7);box(g,-6,-2,12,20,2,'#22262d',OL);box(g,-9,-12,18,11,2,'#22262d',OL);poly(g,[[-9,-13],[9,-13],[13,-20],[-13,-20]],'#fff3b0');g.restore()}},
+ tape:{n:'Medical Tape',d:'Getting hit charges your radio.',i(g){oval(g,0,0,15,15,'#f3f1e8',OL);oval(g,0,0,6,6,'#23312f',OL,2.5);box(g,9,-2,9,7,1,'#f3f1e8',OL,2)}},
+ cone:{n:'Traffic Cone',d:'Slams are 20% wider and hit 25% harder.',s:s=>{s.slam*=1.2;s.slamd*=1.25},i(g){poly(g,[[-3,-16],[3,-16],[10,10],[-10,10]],'#e8862e',OL);box(g,-15,9,30,6,2,'#e8862e',OL,2.5);poly(g,[[-5,-4],[5,-4],[7,3],[-7,3]],'#fff')}},
+ drops:{n:'Cough Drops',d:'Using the radio heals you 12 health.',i(g){box(g,-13,-9,26,19,4,'#c8281e',OL);oval(g,0,0,7,7,'#ffb3ab',OL,2)}},
+ bell:{n:'Front Desk Bell',d:'Rings itself every 7 seconds and stuns whoever’s closest.',i(g){g.beginPath();g.arc(0,6,14,Math.PI,0);g.closePath();g.fillStyle='#e7b94a';g.fill();g.strokeStyle=OL;g.lineWidth=3;g.stroke();box(g,-17,6,34,5,2,'#22262d',OL,2);box(g,-3,-14,6,6,2,'#c9d3d6',OL,2)}},
+ magnet:{n:'Fridge Magnet',d:'Coins fly to you, and one in six heals 2.',i(g){g.lineCap='butt';for(const[c,w]of[[OL,13],['#e0483c',8]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(-9,12);g.lineTo(-9,-3);g.arc(0,-3,9,Math.PI,0);g.lineTo(9,12);g.stroke()}g.fillStyle='#fff';g.fillRect(-13,7,8,5);g.fillRect(5,7,8,5)}},
+ threed:{n:'3D Glasses',d:'Double hits are triple hits. Everything is also blurry.',s:s=>{s.big=3;s.crit+=.04},i(g){box(g,-17,-7,34,14,3,'#fffdf2',OL);box(g,-14,-4,12,8,1,'#e0483c');box(g,2,-4,12,8,1,'#4f8fd0')}},
+ ice:{n:'Ice Pack',d:'Anybody you charge into moves at half speed for 4 seconds.',i(g){box(g,-13,-12,26,25,6,'#8fd0ff',OL);for(const a of[0,1.05,2.1]){g.save();g.rotate(a);L(g,[-7,0,7,0],'#fff',2);g.restore()}}},
+ lunch:{n:'Somebody Else’s Lunch',d:'+25% damage while your health is over 80%.',i(g){poly(g,[[-12,-8],[12,-8],[10,15],[-10,15]],'#c99a62',OL);poly(g,[[-12,-8],[-8,-16],[8,-16],[12,-8]],'#b98a55',OL,2.5);g.fillStyle='#141414';g.font='7px "Archivo Black",Impact,sans-serif';g.textAlign='center';g.fillText('DEE',0,6)}},
+ whistle:{n:'Coach’s Whistle',d:'Your partner punches twice as often.',i(g){oval(g,3,2,10,10,'#c9d3d6',OL);box(g,-16,-8,20,8,2,'#c9d3d6',OL);oval(g,3,2,3.5,3.5,'#22262d')}},
+ sandal:{n:'Abuela’s Sandal',d:'Every fourth hit throws it. It does not miss often.',i(g){g.save();g.rotate(.5);box(g,-8,-17,16,34,8,'#b5562a',OL);L(g,[-7,-3,0,-11],'#f3e3c0',3);L(g,[7,-3,0,-11],'#f3e3c0',3);g.restore()}},
+ crocs:{n:'Crocs in Sport Mode',d:'Move 12% faster and charge again 15% sooner.',s:s=>{s.spd*=1.12;s.cd*=.85},i(g){poly(g,[[-15,3],[-10,-9],[4,-9],[16,3],[15,11],[-14,11]],'#6cc24f',OL);for(const[x,y]of[[-3,-4],[3,-3],[8,1]])oval(g,x,y,1.8,1.8,'#23312f');L(g,[-14,0,-13,-7,-6,-10],'#3d8a4e',3)}},
+ pudding:{n:'Pudding Cup',d:'Every new floor heals half your health.',i(g){poly(g,[[-12,-6],[12,-6],[8,14],[-8,14]],'#fffdf2',OL);oval(g,0,-6,12,4.5,'#6d3f22',OL,2.5);L(g,[4,-7,12,-18],'#c9d3d6',2.5)}},
+ blanket:{n:'The Good Blanket',d:'Every fifth person you calm down gives you 15 health.',lock:'king',i(g){box(g,-15,-10,30,22,5,'#4f64a6',OL);for(let i=0;i<3;i++){g.fillStyle='#8fb0e8';g.fillRect(-14,-5+i*6,28,2)}poly(g,[[3,12],[15,12],[15,1]],'#8fb0e8',OL,2)}}
+};
+/* Two pieces that do something extra together */
+const COMBO=[
+ {k:['edgeup','cologne'],n:'Smooth Operator',d:'+20% damage',s:s=>{s.dmg*=1.2}},{k:['roses','mixtape'],n:'Date Night',d:'+30 max health',s:s=>{s.max+=30}},
+ {k:['coffee','workout'],n:'Heart Palpitations',d:'Attack 20% faster',s:s=>{s.as*=1.2}},{k:['sign','socks'],n:'Slip and Slide',d:'Charge comes back 30% faster',s:s=>{s.cd*=.7}},
+ {k:['chain','mirror'],n:'Main Character',d:'+20% chance to hit for double',s:s=>{s.crit+=.2}},{k:['raccoon','donut'],n:'Donut Raccoon',d:'He bites three times as hard',s:s=>{s.pet*=3}},
+ {k:['calc','jar'],n:'Advanced Mathematics',d:'3 extra coins a room',s:s=>{s.clr+=3}},{k:['gloves','paddles'],n:'Fully Charged',d:'Radio charges 50% faster',s:s=>{s.rad*=1.5}},
+ {k:['helmet','frame'],n:'Doorframe Proof',d:'Take 15% less damage',s:s=>{s.armor*=.85}},{k:['bucket','elbow'],n:'Heavy Machinery',d:'Slams hit 40% harder',s:s=>{s.slamd*=1.4}},
+ {k:['scratch','threed'],n:'Lottery Vision',d:'+15% chance to hit big',s:s=>{s.crit+=.15}},{k:['taco','sandal'],n:'Sunday at Abuela’s',d:'+35 max health',s:s=>{s.max+=35}},
+ {k:['cone','sign'],n:'Work Zone',d:'Slams are 25% wider',s:s=>{s.slam*=1.25}},{k:['whistle','tape'],n:'Coach Mode',d:'Radio charges 50% faster',s:s=>{s.rad*=1.5}},
+ {k:['crocs','boots'],n:'Four Shoes',d:'Move 15% faster. Don’t ask how.',s:s=>{s.spd*=1.15}},{k:['lunch','pudding'],n:'Break Room Thief',d:'+20% damage',s:s=>{s.dmg*=1.2}},
+ {k:['keys','calc'],n:'Head of Accounting',d:'4 extra coins a room',s:s=>{s.clr+=4}},{k:['ice','cologne'],n:'Cool Guy',d:'+15% damage, take 10% less',s:s=>{s.dmg*=1.15;s.armor*=.9}}];
+function icon(g,id,x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);g.lineCap='round';list[id].i(g);g.restore()}
+return{list,COMBO,CREW:null,icon};
+})();

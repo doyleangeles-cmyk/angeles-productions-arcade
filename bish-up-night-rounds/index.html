@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bish-up: Night Rounds</title>
+<meta name="claude:search" content="Bish-up: Night Rounds is a funny action roguelike set in a cartoon hospital that rearranges itself every night. Pick one of three random guards as a partner, clear shuffled rooms from the basement to the roof, charm the nurses and PCTs for help, answer hallway events and stack gear into combos. Five floors, five bosses, 18 partners and one life per shift. Keyboard and touch controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@400;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+.nb{white-space:nowrap}
+#hud{flex-wrap:nowrap}
+#hud>.who{display:flex;align-items:center;gap:10px;flex:1 1 170px;max-width:290px;padding:5px 12px 5px 5px}
+#hud .who canvas{position:static;width:44px;height:44px;flex:none;border-radius:8px;background:#9fbdb7}
+#hud .who>div{flex:1}
+#hud .who em{font-style:normal;color:var(--ink);font-size:15px;font-weight:900;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+#hud .who em span:last-child{overflow:hidden;text-overflow:ellipsis}
+#hP.ready{box-shadow:0 0 0 2px var(--gold)}#hP.ready em{color:var(--gold)}
+#hud .stat{white-space:nowrap}#hF{margin-left:auto}#hN b{color:#ffc4d6}
+#tip{position:absolute;right:12px;bottom:12px;width:min(400px,calc(100% - 24px));background:#141414f5;border:2px solid var(--gold);border-radius:12px;padding:9px 16px 11px;pointer-events:none;font-size:16px;line-height:1.35}
+#tip span{white-space:pre-line}
+#tip b{display:block;font:400 19px/1.2 'Archivo Black',Impact,sans-serif;color:var(--gold);margin-bottom:2px}
+#tip small{display:block;font-size:14px;font-weight:800;color:var(--dim);margin-top:4px}#tip small.no{color:#ff9a8d}
+#boss{position:absolute;right:12px;bottom:12px;width:min(420px,50%);background:#141414e6;border-radius:10px;padding:5px 12px 9px;font:400 16px 'Archivo Black',Impact,sans-serif;pointer-events:none}
+#talk{position:absolute;z-index:4;left:50%;bottom:14px;transform:translateX(-50%);width:min(720px,calc(100% - 24px));max-height:calc(100% - 28px);overflow:auto;background:#141414f7;border:3px solid var(--gold);border-radius:16px;padding:14px 16px 16px}
+#talk .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+#talk canvas{position:static;width:75px;height:75px;border-radius:12px;background:#9fbdb7}
+#talk b{font:400 20px/1.2 'Archivo Black',Impact,sans-serif;color:var(--gold)}
+#talk p{margin:3px 0 0;font-size:17px;line-height:1.4}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{min-height:48px;text-align:left;padding:8px 14px;border-radius:10px;background:#26302e;border:2px solid #4a5a56;color:var(--ink);font-size:16px;line-height:1.3}
+.opts button small{display:block;font-size:13px;color:var(--dim)}
+.opts button.sel,.opts button:hover{border-color:var(--gold);background:#3a3420}
+.opts button:disabled{opacity:.45;cursor:default;border-color:#4a5a56;background:#26302e}
+.inv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;margin:12px 0;font-size:15px;line-height:1.25}
+.inv canvas{width:36px;height:36px;border-radius:8px;background:#23312f}.inv b{display:block}
+#eB{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0;background:#fffdf2;color:#141414;border-radius:8px;overflow:hidden}
+#eB th,#eB td{text-align:left;padding:6px 10px;vertical-align:top;border-bottom:1px solid #d9d2bd}#eB th{background:var(--gold);font-weight:900}#eB td:nth-child(2){font-weight:900;font-variant-numeric:tabular-nums}
+@media(max-width:960px) and (pointer:fine){#game:has(#tip:not([hidden])) #say{bottom:172px}}
+@media(max-width:820px){#hud{flex-wrap:wrap}#hud>.who{flex:1 1 40%;max-width:none}}
+@media(pointer:coarse){#boss{font-size:13px}#tip{font-size:14px;padding:6px 12px 8px}#tip b{font-size:16px}#tip small{font-size:13px}#hud .who canvas{width:32px;height:32px}#hud .who em{font-size:13px}#hud>.who{gap:7px;padding:3px 8px 3px 3px}#talk{padding:10px 12px 12px;bottom:6px}#talk canvas{width:52px;height:52px}#talk p{font-size:15px}.opts button{font-size:15px}}
+@media(pointer:coarse) and (orientation:landscape){#hud{flex-wrap:nowrap}#hud>.who{flex:1 1 90px}#say{bottom:auto;top:52px;font-size:13px;padding:3px 10px 3px 4px}#say canvas{width:38px;height:38px}#tip,#boss{bottom:6px}}
+@media(pointer:coarse) and (orientation:portrait){#talk{position:fixed;max-height:70%}#hud .who:first-child em span:first-child{display:none}}
+@media(orientation:portrait){.ov{background:linear-gradient(#0c1f1e00 0,#0c1f1e00 18%,#0c1f1ef2 40%)}#pv,#end{background:#0c1f1ef2}}
+a.go{display:inline-block;text-decoration:none;text-align:center}
+#presents,#chooser{background:#0c1f1e;text-align:center}
+#presents{z-index:9}#chooser{z-index:8}
+#presents>div,#chooser>div{margin:auto;max-width:640px}
+#presents .pre{font-size:clamp(19px,4.4vw,30px);letter-spacing:.16em;color:var(--ink);margin:0}
+#presents h2{font-size:clamp(46px,9vw,80px);color:var(--gold)}
+body.dev-phone .kb{display:none!important}
+body.dev-phone .touch{display:block}
+body.dev-phone #pad{display:grid;gap:12px;padding:14px}
+body.dev-computer .touch{display:none}
+body.dev-computer #pad{display:none!important}
+</style></head><body>
+<header><h1><span class="nb">Bish-up</span>: Night Rounds</h1><button id="pz" type="button">Pause</button><button id="snd" type="button">Sound on</button></header>
+<div id="game">
+<main id="stage"><canvas id="c" aria-label="Bish-up clearing hospital rooms at night"></canvas>
+<div id="hud" hidden>
+<div class="who"><canvas id="fB"></canvas><div><em><span class="nb">Bish-up</span><span id="hH"></span></em><span class="bar hp" id="hHb"><i></i></span></div></div>
+<div class="who" id="hP"><canvas id="fP"></canvas><div><em><span id="hR"></span></em><span class="bar"><i id="hRb"></i></span></div></div>
+<div id="hC" class="gold stat">Coins<b>0</b></div><div id="hN" class="stat">Numbers<b>0</b></div><div id="hF" class="stat">Floor<b></b></div></div>
+<div id="boss" hidden><span></span><span class="bar bad"><i></i></span></div>
+<div id="tip" role="status" hidden><b></b><span></span><small></small></div>
+</main>
+<div id="talk" role="dialog" aria-label="Conversation" hidden><div class="top"><canvas></canvas><div><b></b><p></p></div></div><div class="opts"></div></div>
+<div id="say" role="status"><canvas></canvas><div><b></b><span></span></div></div>
+<div id="pad"></div>
+<div class="ov" id="title"><div>
+<h2><span class="nb">Bish-up</span>: Night Rounds</h2>
+<p>Big vest. Fresh braids. Terrible at math. Pick a partner, clear Kern County Medical from the basement to the roof, and be nice to the nurses. They run the place.</p>
+<dl class="keys kb"><dt>Arrows or WASD</dt><dd>Move. He aims at whoever is closest.</dd><dt>J or Space</dt><dd>Hit, talk, or pick things up. The third hit is a slam.</dd><dt>K</dt><dd>Charge. Nothing can hurt him mid-charge.</dd><dt>L</dt><dd>Radio your partner’s big move when the bar is full</dd></dl>
+<p class="touch">Move with the stick. Hit also talks and picks things up. Nothing can hurt him mid-charge. Radio calls your partner’s big move when the bar is full.</p>
+<button class="go" id="go" type="button">Start the shift</button><button class="go alt" id="lv" type="button" hidden></button><button class="go alt" id="devSwap" type="button">Controls</button><a class="go alt" href="https://angeles-productions-arcade.onrender.com">Return to Arcade</a><p class="rec" id="rec"></p></div></div>
+<div class="ov" id="end" hidden><div><p class="pre" id="eP"></p><h2 id="eH"></h2><p id="eT"></p><p id="eA"></p><table id="eB"></table><button class="go" id="again" type="button">Start another shift</button><p class="rec" id="eR"></p><div class="inv" id="eI"></div></div></div>
+<div class="ov" id="pv" hidden><div><h2>On break</h2><button class="go" id="resume" type="button">Back to work</button><a class="go alt" href="https://angeles-productions-arcade.onrender.com">Return to Arcade</a><div class="inv" id="pI"></div></div></div>
+<div class="ov" id="chooser" hidden><div>
+<p class="pre">NOW LOADING</p><h2>Phone or computer?</h2>
+<p>Pick how you’re playing. The game remembers, so you only have to pick once.</p>
+<button class="go" id="devPhone" type="button">Phone</button><button class="go alt" id="devComp" type="button">Computer</button>
+<p class="rec">Phone gets the touch pad. Computer gets the keyboard.</p></div></div>
+<div class="ov" id="presents"><div>
+<p class="pre">ANGELES PRODUCTIONS</p><h2>presents</h2><p class="rec">Tap to continue</p></div></div>
+</div>
+<script src="kit.js"></script><script src="bodies.js"></script><script src="art.js"></script><script src="items.js"></script><script src="crew.js"></script><script src="foes.js"></script><script src="jokes.js"></script><script src="night.js"></script></body></html>
