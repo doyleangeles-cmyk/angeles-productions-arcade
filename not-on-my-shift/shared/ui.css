@@ -1,0 +1,28 @@
+/* Shared look: security black, badge gold, hospital teal, alarm red. Archivo Black and Nunito, the KM house type. */
+:root{color-scheme:dark;--blk:#101214;--gold:#f2c230;--teal:#35b8ae;--red:#e5372b;--ink:#fff;--dim:#c4d2d0}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden;background:var(--blk);color:var(--ink);font:700 16px/1.4 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;touch-action:manipulation}
+#game{position:fixed;inset:0;overflow:hidden}#game>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,.d{font-family:'Archivo Black',Impact,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+button{font:800 16px Nunito,system-ui,sans-serif;color:inherit;cursor:pointer;border:0;min-height:44px;background:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+.go{background:var(--gold);color:#1a1405;font:400 20px 'Archivo Black',Impact,sans-serif;padding:12px 26px;border-radius:12px;box-shadow:0 5px 0 #9a7710}.go:hover{background:#ffd657}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #9a7710}.go:disabled{filter:grayscale(1);opacity:.55}
+.go.alt{background:#24423f;color:#fff;box-shadow:0 5px 0 #0e2220}.go.alt:hover{background:#2f5753}
+.ov{position:absolute;inset:0;z-index:20;overflow:auto;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pre{color:var(--gold);margin:0;font-size:15px}
+#sys{position:absolute;z-index:15;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;gap:6px}#sys button{background:#101214b8;border-radius:10px;padding:0 13px;font-size:14px}
+#tpad{display:none;position:fixed;inset:auto 0 0 0;height:190px;z-index:12;pointer-events:none}
+@media(pointer:coarse){body.playing #tpad{display:block}}
+#stick{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:#ffffff1f;box-shadow:inset 0 0 0 3px #ffffff40;pointer-events:auto;touch-action:none}#stick i{position:absolute;left:36px;top:36px;width:60px;height:60px;border-radius:50%;background:#ffffffb0}
+#btns{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:160px;height:150px;pointer-events:none}
+#btns button{position:absolute;width:70px;height:70px;border-radius:50%;pointer-events:auto;touch-action:none;font:400 14px/1 'Archivo Black',Impact,sans-serif;background:#1f7a74d9;color:#fff;box-shadow:0 4px 0 #0005;padding:0}#btns .on{transform:translateY(3px);filter:brightness(1.5)}
+#btns .b0{left:8px;top:0}#btns .b1{right:0;top:0;background:#b98d10e0}#btns .b2{left:0;bottom:0}#btns .b3{right:0;bottom:0;background:#c0291ee0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#menu{justify-content:flex-start!important}#menu>:first-child{margin-top:auto}
+@media(max-height:480px){#menu h1{font-size:64px!important}#menu{gap:8px!important}}
+@media(pointer:coarse){.playing #sys button:not(#bp){display:none}}
+#btns small{display:block;font:800 11px/1.1 Nunito,sans-serif}
+
+/* the sound buttons stay tappable above the menus */
+#sys{z-index:30!important}#game:has(#sel:not([hidden]),#lvl:not([hidden]),#shop:not([hidden])) #sys{display:none}
