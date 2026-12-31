@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peanuts Playhouse — starring Penut · Angeles Productions Arcade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='30' r='17' fill='%23d9a77f'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%23e8a58c'/%3E%3Cpath d='M12 60c3-11 11-16 20-16s17 5 20 16z' fill='%231d2a44'/%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box; margin:0; padding:0}
+  :root{--ink:#33302a; --red:#b3402e; --red2:#93321f; --wood:#8a5a2b; --tan:#e9c893; --teal:#2a9d8f; --navy:#1d2a44}
+  body{font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif; background:#f7ead2; color:var(--ink); min-height:100vh;
+       background-image:radial-gradient(#ecd9ae 2.2px, transparent 2.3px); background-size:34px 34px}
+  .wrap{max-width:1060px; margin:0 auto; padding:18px 16px 40px}
+  .topbar{display:flex; justify-content:flex-start; margin-bottom:6px}
+  a.arcade{display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font-weight:800; letter-spacing:.04em;
+           padding:10px 18px; border-radius:999px; box-shadow:0 4px 0 #0d1526; font-size:15px}
+  a.arcade:active{transform:translateY(3px); box-shadow:0 1px 0 #0d1526}
+  .lights{margin:0 auto; max-width:880px}
+  .lights svg{width:100%; height:52px; display:block}
+  .roof{max-width:1060px; margin:0 auto; height:0; border-left:26px solid transparent; border-right:26px solid transparent; border-bottom:34px solid var(--red)}
+  .sign{background:#fffdf6; border:6px solid var(--wood); border-top:0; border-radius:0 0 26px 26px; box-shadow:0 10px 0 rgba(51,48,42,.14);
+        text-align:center; padding:16px 14px 8px}
+  .sign h1{font-size:clamp(40px,8.6vw,80px); line-height:.98; font-family:'Arial Black','Trebuchet MS',sans-serif; color:var(--red); text-shadow:3px 3px 0 #f3d3c8}
+  .sign h1 .alt{color:var(--wood); text-shadow:3px 3px 0 #eeddc0}
+  .ribbon{display:inline-block; background:var(--red); color:#fff; font-weight:900; letter-spacing:.14em;
+          padding:7px 18px; border-radius:999px; margin-top:10px; font-size:clamp(13px,2.6vw,17px); box-shadow:0 3px 0 var(--red2)}
+  .hero{display:flex; justify-content:center; margin-top:2px}
+  .hero img{width:min(470px,94vw); height:auto; display:block}
+  .tagline{text-align:center; font-size:clamp(15px,2.8vw,19px); font-weight:700; color:#6d5c43; margin:12px auto 20px; max-width:56ch}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px}
+  .cab{background:#fff; border:4px solid #33302a; border-radius:20px; overflow:hidden; box-shadow:0 8px 0 rgba(51,48,42,.16); display:flex; flex-direction:column}
+  .cab .marquee{padding:14px 16px 10px; color:#fff}
+  .cab h3{font-family:'Arial Black','Trebuchet MS',sans-serif; font-size:21px; line-height:1.1}
+  .cab .sub{font-weight:800; font-size:13.5px; opacity:.92; margin-top:3px}
+  .m-jazz{background:linear-gradient(135deg,#2a0a2e,#4a1042)} .m-potluck{background:linear-gradient(135deg,#7a2d12,#b3541e)}
+  .cab-screen img{width:100%; aspect-ratio:16/10; object-fit:cover; display:block}
+  .deck{display:flex; align-items:center; gap:10px; padding:12px 16px 4px}
+  .ptext{font-weight:800; font-size:14px; color:#6d5c43}
+  a.play{margin-left:auto; background:var(--red); color:#fff; text-decoration:none; font-weight:900; letter-spacing:.05em;
+         padding:11px 22px; border-radius:999px; box-shadow:0 4px 0 var(--red2); font-size:16px}
+  a.play:active{transform:translateY(3px); box-shadow:0 1px 0 var(--red2)}
+  .desc{padding:8px 16px 14px; font-size:15px; line-height:1.45}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+  .tag{background:#fdf1de; border:2px solid var(--wood); color:#7a4d1c; border-radius:999px; padding:2px 10px; font-size:12.5px; font-weight:800}
+  .play-count{padding:0 16px 14px; font-size:12.5px; font-weight:800; color:#a08c6a}
+  .foot{text-align:center; margin-top:26px; font-weight:700; color:#8a7554; font-size:14.5px}
+  .foot .arcade{margin-top:12px}
+  #modeChooser{position:fixed; inset:0; background:rgba(20,24,30,.72); display:none; align-items:center; justify-content:center; z-index:50; padding:16px}
+  #modeChooser.open{display:flex}
+  .mc-card{background:#fff; border-radius:20px; border:4px solid #33302a; max-width:420px; width:100%; padding:22px; text-align:center; box-shadow:0 12px 0 rgba(0,0,0,.3)}
+  .mc-card h2{font-family:'Arial Black','Trebuchet MS',sans-serif; font-size:20px; margin-bottom:4px}
+  .mc-card p{font-weight:700; color:#6d5c43; margin-bottom:16px}
+  .mc-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+  .mc-row button{font:inherit; font-weight:900; border:0; cursor:pointer; padding:12px 20px; border-radius:999px; background:var(--red); color:#fff; box-shadow:0 4px 0 var(--red2)}
+  .mc-row button.alt{background:#eceff1; color:#33302a; box-shadow:0 4px 0 #b0bec5}
+  #mcStatus{margin-top:12px; font-weight:900; color:var(--red); min-height:1.2em}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a class="arcade" href="../">← Return to Arcade</a></div>
+
+  <div class="lights" aria-hidden="true"><svg viewBox="0 0 880 52" preserveAspectRatio="none"><path d="M0 6 Q 440 52 880 6" stroke="#8a5a2b" stroke-width="3" fill="none"/><g>
+    <circle cx="70" cy="17" r="7" fill="#f4b942"/><circle cx="150" cy="24" r="7" fill="#ef6f6c"/><circle cx="235" cy="30" r="7" fill="#7fd1e8"/><circle cx="320" cy="34" r="7" fill="#f4b942"/><circle cx="405" cy="36" r="7" fill="#ef6f6c"/><circle cx="490" cy="36" r="7" fill="#7fd1e8"/><circle cx="575" cy="33" r="7" fill="#f4b942"/><circle cx="660" cy="29" r="7" fill="#ef6f6c"/><circle cx="745" cy="23" r="7" fill="#7fd1e8"/><circle cx="822" cy="16" r="7" fill="#f4b942"/></g></svg></div>
+  <div class="roof" aria-hidden="true"></div>
+
+  <div class="sign">
+    <h1>PEANUTS <span class="alt">PLAYHOUSE</span></h1>
+    <div class="ribbon">★ STARRING PENUT ★</div>
+    <div class="hero"><img src="penut.jpg" alt="Penut, a bald security guard with a big nose, holding a potluck casserole in oven mitts"></div>
+  </div>
+
+  <p class="tagline">Yep. Yep. Yep. Both of Penut's games live in the Playhouse now — pick one and come on in.</p>
+
+  <section class="grid" aria-label="Penut games">
+
+    <article class="cab">
+      <div class="marquee m-jazz"><h3>PENUT'S JAZZ BAND NIGHTMARE</h3><p class="sub">3D Runner · Rhythm Dodge</p></div>
+      <div class="cab-screen"><img src="../shots/penuts-jazz-band-nightmare.jpg" alt="Penut's Jazz Band Nightmare screenshot" loading="lazy"></div>
+      <div class="deck"><span class="ptext">🕹️ 1 Player</span>
+        <a class="play" href="../penuts-jazz-band-nightmare/" data-count-slug="penuts-jazz-band-nightmare" target="_blank" rel="noopener"><span>▶ PLAY</span></a></div>
+      <div class="desc"><p>Penut vs a monster jazz band in a 3D rhythm dodge — grab the donuts, snatch the hats, don't let the music catch you.</p>
+        <div class="tags"><span class="tag">3D runner</span><span class="tag">Rhythm dodge</span><span class="tag">Best score</span></div></div>
+      <div class="play-count"><span data-play-counter="penuts-jazz-band-nightmare">▶ PLAYS <b data-pc-num>–</b></span></div>
+    </article>
+
+    <article class="cab">
+      <div class="marquee m-potluck"><h3>PEANUTS POTLUCK</h3><p class="sub">Catch 'Em All</p></div>
+      <div class="cab-screen"><img src="../shots/peanuts-potluck.jpg" alt="Peanuts Potluck screenshot" loading="lazy"></div>
+      <div class="deck"><span class="ptext">🕹️ Pure Reflexes</span>
+        <a class="play" href="../kaboom.html" data-count-slug="kaboom" target="_blank" rel="noopener"><span>▶ PLAY</span></a></div>
+      <div class="desc"><p>Penut rains potluck dishes over the serenity room. Catch them on your trays — whatever hits the floor splats everywhere.</p>
+        <div class="tags"><span class="tag">Pure reflexes</span><span class="tag">Speeds up</span><span class="tag">3 trays</span></div></div>
+      <div class="play-count"><span data-play-counter="kaboom">▶ PLAYS <b data-pc-num>–</b></span></div>
+    </article>
+
+  </section>
+
+  <p class="foot">New Penut games land in the Playhouse first.<br>
+  <a class="arcade" href="../">← Return to Arcade</a></p>
+</div>
+
+<div id="modeChooser" role="dialog" aria-modal="true" aria-labelledby="mcGame">
+  <div class="mc-card">
+    <h2 id="mcGame">Arcade Game</h2>
+    <p>How are you playing?</p>
+    <div class="mc-row">
+      <button id="mcPhone" type="button">📱 Phone</button>
+      <button id="mcPc" type="button">🖥️ Computer</button>
+      <button id="mcCancel" class="alt" type="button">Cancel</button>
+    </div>
+    <div id="mcStatus"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var NS='angeles-productions-arcade', API='https://abacus.jasoncameron.dev';
+  function fmt(n){ return n>=1000 ? (n/1000).toFixed(1).replace(/\.0$/,'')+'k' : String(n) }
+  document.querySelectorAll('[data-play-counter]').forEach(function(el){
+    var slug=el.getAttribute('data-play-counter'), num=el.querySelector('[data-pc-num]');
+    fetch(API+'/get/'+NS+'/'+slug).then(function(r){ return r.json() }).then(function(j){
+      if(num) num.textContent=fmt(j && typeof j.value==='number' ? j.value : 0);
+    }).catch(function(){ if(num) num.textContent='0' });
+  });
+  var chooser=document.getElementById('modeChooser'), mcGame=document.getElementById('mcGame'), mcStatus=document.getElementById('mcStatus'), pending=null;
+  function countPlay(slug){ if(!slug) return; try{ fetch(API+'/hit/'+NS+'/'+slug,{keepalive:true}).catch(function(){}) }catch(e){} var chip=document.querySelector('[data-play-counter="'+slug+'"] [data-pc-num]'); if(chip){ var cur=parseInt(chip.textContent,10); if(!isNaN(cur)) chip.textContent=fmt(cur+1) } }
+  function openChooser(a){ pending={ href:a.getAttribute('href'), slug:a.getAttribute('data-count-slug') }; var art=a.closest('article'); var t=art?art.querySelector('h3'):null; mcGame.textContent= t? t.textContent : 'Arcade Game'; mcStatus.textContent=''; chooser.classList.add('open') }
+  function launch(mode){ if(!pending) return; countPlay(pending.slug); mcStatus.textContent='LOADING…'; var url=pending.href+(pending.href.indexOf('?')>=0?'&':'?')+'mode='+mode; window.open(url,'_blank','noopener'); setTimeout(function(){ chooser.classList.remove('open'); pending=null },450) }
+  document.querySelectorAll('a.play').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); openChooser(a) }) });
+  document.getElementById('mcPc').addEventListener('click',function(){ launch('pc') });
+  document.getElementById('mcPhone').addEventListener('click',function(){ launch('mobile') });
+  document.getElementById('mcCancel').addEventListener('click',function(){ chooser.classList.remove('open'); pending=null });
+  chooser.addEventListener('click',function(e){ if(e.target===chooser){ chooser.classList.remove('open'); pending=null } });
+})();
+</script>
+</body></html>
