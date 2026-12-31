@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upswing</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffc766'/%3E%3Cpath d='M8 24 Q16 6 24 8' stroke='%23d8201c' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Upswing is a one-button swinging game, like a grappling-hook runner. You play a random hospital security guard from a crew of 32, swinging on a red silk ribbon from lamp to lamp over the clouds, through a 3D city built from giant saxophones, trumpets, harps and drums. Swinging in time brings in a full jazz big band, one section at a time, across four tunes. Rhythm, music, arcade, art deco.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="vendor/fonts.css">
+<style>
+:root{color-scheme:dark;--ivory:#fff3dc;--red:#d8201c;--brass:#ffc766;--deep:#062a31}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--deep);color:var(--ivory);font:600 17px/1.4 "Josefin Sans","Gill Sans","Century Gothic",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+h1,h2{font:400 1em/1 Limelight,"Josefin Sans",serif;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:4px}
+[hidden]{display:none!important}
+.pad{padding:max(18px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+/* title, results and pause share one panel */
+.panel{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding-left:max(6vw,24px);background:linear-gradient(90deg,rgba(3,24,30,.86),rgba(3,24,30,.5) 34%,rgba(3,24,30,0) 62%);overflow-y:auto}
+.panel>*{flex:none}
+.panel h1{font-size:clamp(56px,9.4vw,132px);line-height:.9;margin-left:-.03em}
+.panel h2{font-size:clamp(36px,5vw,64px)}
+.panel p{margin:0;max-width:25em;font-size:19px;font-weight:400}
+.go{background:var(--red);color:#fff;font-size:21px;font-weight:700;padding:8px 30px 4px;min-height:58px;border-radius:29px;position:relative;overflow:hidden}
+.go:hover{background:#f03028}.go:disabled{background:#7c2a26;cursor:progress}
+.go i{position:absolute;left:0;bottom:0;height:5px;background:var(--brass);width:0}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.tunes{display:grid;gap:0;border-top:1px solid rgba(255,243,220,.35);width:min(100%,340px)}
+.tunes button{display:flex;justify-content:space-between;align-items:center;text-align:left;border-bottom:1px solid rgba(255,243,220,.35);padding:6px 2px 2px}
+.tunes button:disabled{opacity:.45;cursor:default}
+.tunes [aria-pressed=true]{color:var(--brass)}
+.tunes small{font-size:15px;font-weight:400}
+#who{display:grid;gap:6px;max-width:27em}
+#who strong{display:block;font:400 32px/1.1 Limelight,"Josefin Sans",serif;color:var(--brass)}
+#who q,#end q{font-weight:400;font-size:18px;display:block}
+select{font:600 17px "Josefin Sans","Gill Sans",sans-serif;color:var(--ivory);background:#0c3a43;border:1px solid rgba(255,243,220,.45);border-radius:22px;min-height:44px;padding:4px 14px 0;max-width:210px}
+select:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.quiet{border-bottom:2px solid currentColor;min-height:44px;padding-top:8px}
+dl{display:grid;grid-template-columns:auto auto;gap:4px 28px;margin:0;font-size:18px}
+dd{margin:0;text-align:right;font-weight:700}dt{font-weight:400}
+.big{font:400 clamp(52px,8vw,104px)/1 Limelight,serif;color:var(--brass)}
+#end,#paused{background:linear-gradient(90deg,rgba(3,24,30,.94),rgba(3,24,30,.8) 45%,rgba(3,24,30,.15))}
+/* in play */
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 0 3px rgba(3,24,30,.55),0 2px 12px rgba(3,24,30,.8)}
+#hud svg{filter:drop-shadow(0 0 3px rgba(3,24,30,.75))}
+#hud button{pointer-events:auto;width:48px;height:48px;display:grid;place-items:center}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+#score{font:400 clamp(34px,5vw,54px)/1 Limelight,serif;font-variant-numeric:tabular-nums}
+#mult{color:var(--brass);font-size:22px;font-weight:700}
+#lives{display:flex;gap:7px;margin-top:4px}
+#lives i{width:15px;height:15px;border-radius:50%;background:var(--ivory);box-shadow:0 0 10px var(--brass)}
+#lives i.out{background:none;box-shadow:inset 0 0 0 2px rgba(255,243,220,.6)}
+#meter{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,84vw);height:62px}
+#meter::before{content:"";position:absolute;inset:-34px -90px -40px;background:radial-gradient(closest-side,rgba(3,24,30,.62),rgba(3,24,30,0))}
+#meter .line{position:absolute;left:0;right:0;bottom:4px;height:6px;border-radius:3px;background:rgba(3,24,30,.8)}
+#meter .line i{display:block;height:100%;width:0;border-radius:3px;background:var(--ivory)}
+#meter.solo .line i{background:var(--brass)}
+#meter span{position:absolute;bottom:15px;margin-left:-18px;width:36px;height:36px;opacity:.65;transition:opacity .2s,color .2s}
+#meter span:first-of-type{margin-left:0}
+#meter span.on{opacity:1;color:var(--brass)}
+#card{position:absolute;left:0;right:0;top:19%;text-align:center;opacity:0;transition:opacity .5s}
+#card.on{opacity:1}
+#card h2{font-size:clamp(38px,7vw,88px)}#card p{margin:6px 0 0;font-size:21px}
+#call{position:absolute;left:0;right:0;bottom:112px;text-align:center;font-size:23px;font-weight:700;opacity:0;transition:opacity .25s}
+#call.on{opacity:1}
+.pop{position:absolute;transform:translate(-50%,-50%);font-weight:700;font-size:21px;white-space:nowrap;animation:up .85s ease-out forwards}
+.pop.hot{color:var(--brass);font-size:25px}
+@keyframes up{0%{opacity:0;margin-top:8px}15%{opacity:1}65%{opacity:1}100%{opacity:0;margin-top:-52px}}
+@media(max-width:640px){.panel{justify-content:flex-end;padding-bottom:max(26px,env(safe-area-inset-bottom));gap:15px;background:linear-gradient(0deg,rgba(3,24,30,.94),rgba(3,24,30,.72) 48%,rgba(3,24,30,0) 78%)}.panel p{font-size:16px}#who strong{font-size:27px}#who q{font-size:16px}.tunes button{min-height:40px}}
+@media(max-height:560px){.panel{gap:10px;justify-content:flex-start}.panel h2{font-size:32px}.big{font-size:44px}dl{font-size:16px;gap:0 24px}.go{min-height:48px}.panel h1{font-size:56px}.panel p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}#card,#call{transition:none}}
+</style>
+<style>
+/* house pass: presents card, device chooser, arcade links, high scores */
+.gate{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;background:linear-gradient(90deg,rgba(3,24,30,.94),rgba(3,24,30,.78) 45%,rgba(3,24,30,.3) 75%);cursor:pointer}
+.gate .pre{letter-spacing:.35em;font-size:15px;color:var(--brass);margin:0;font-weight:700}
+.gate h2{font-size:clamp(44px,7vw,96px)}
+.gate p{margin:0;font-weight:400;max-width:25em;font-size:19px}
+.arcade{border:2px solid rgba(255,243,220,.55);border-radius:29px;padding:10px 24px 6px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ivory);font-weight:700}
+.arcade:hover{border-color:var(--brass);color:var(--brass)}
+#hs{max-width:340px;width:100%}
+#hs h3{font:400 24px/1 Limelight,serif;color:var(--brass);margin:0 0 8px}
+#hslist{margin:0;padding:0 0 0 1.4em;font-weight:400}
+#hslist li{padding:1px 0}
+#hslist b{float:right;font-variant-numeric:tabular-nums}
+#hsentry{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+#hsname{width:84px;text-transform:uppercase;font:700 20px "Josefin Sans",sans-serif;letter-spacing:.2em;color:var(--ivory);background:#0c3a43;border:1px solid rgba(255,243,220,.45);border-radius:12px;padding:8px 10px 4px}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Upswing game view"></canvas>
+
+<div id="hud" class="pad" hidden>
+  <div class="top">
+    <div><div id="score">0</div><div id="mult"></div><div id="lives" role="img" aria-label="Falls left"><i></i><i></i><i></i></div></div>
+    <div class="row" style="gap:4px">
+      <button id="mute" aria-label="Mute"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path id="waves" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
+      <button id="pause" aria-label="Pause"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+    </div>
+  </div>
+  <div id="card"><h2></h2><p></p></div>
+  <div id="call" role="status"></div>
+  <div id="meter" aria-hidden="true">
+    <span class="on" style="left:0"><svg viewBox="0 0 36 36"><circle cx="17" cy="22" r="10"/><circle cx="17" cy="22" r="4"/><path d="M4 8l12-2M10 7l-2 26M27 12h7M30.500 12v21"/></svg></span>
+    <span style="left:18%"><svg viewBox="0 0 36 36"><path d="M8 5h5l1 4v15a6 6 0 0 0 12 0v-6l-4-3h12l-3 4v6a11 11 0 0 1-22 0V9L5 8"/><path d="M14 13h3M14 17h3M14 21h3"/></svg></span>
+    <span style="left:42%"><svg viewBox="0 0 36 36"><path d="M3 16h20c5 0 7-3 9-7v18c-2-4-4-7-9-7H3M3 14v8"/><path d="M11 16v-5M15 16v-5M19 16v-5M9 20c0 7 14 7 14 0"/></svg></span>
+    <span style="left:68%"><svg viewBox="0 0 36 36"><path d="M14 15c-3 0-4 3-2 5-5 0-8 4-6 8s8 5 11 1c1-2 1-3 2-4 2 1 5-1 4-4M14 15c1-1 3-1 4 1M16 20L31 5M28 5l4 4M23 21c1-1 0-4-3-6"/><path d="M8 34L34 20"/></svg></span>
+    <span style="left:100%"><svg viewBox="0 0 36 36"><path d="M18 4l4 9.500 10 .800-7.700 6.600L26.800 31 18 25.500 9.200 31l2.500-10.100L4 14.300l10-.800z"/></svg></span>
+    <div class="line"><i id="flow"></i></div>
+  </div>
+</div>
+
+<div id="presents" class="gate pad">
+  <p class="pre">ANGELES PRODUCTIONS</p>
+  <h2>presents</h2>
+  <p>Tap to continue</p>
+</div>
+<div id="chooser" class="gate pad" hidden>
+  <p class="pre">NOW LOADING</p>
+  <h2>Phone or computer?</h2>
+  <div class="row"><button class="go" id="devPhone" type="button">Phone</button><button class="go" id="devComp" type="button">Computer</button></div>
+</div>
+
+<main id="title" class="panel pad">
+  <h1>Upswing</h1>
+  <p id="howto">Hold to throw your ribbon at a lamp. Let go on the way up. Swing in time and the band joins you, one section at a time.</p>
+  <div id="who" role="group" aria-label="Tonight's guard"><div><strong id="gname"></strong><q id="gline"></q></div>
+    <div class="row"><button class="quiet" id="roll">Roll another guard</button><select id="pick" aria-label="Choose your guard"></select></div></div>
+  <button id="go" class="go" disabled><span>Tuning up</span><i></i></button>
+  <div class="tunes" id="tunes" role="group" aria-label="Start from"></div>
+  <p id="best" hidden></p>
+  <div class="row"><button class="quiet" id="devSwap" type="button">Controls</button><a class="arcade" href="https://angeles-productions-arcade.onrender.com">Return to Arcade</a></div>
+</main>
+
+<section id="end" class="panel pad" hidden>
+  <h2></h2><div class="big"></div><q></q><dl></dl>
+  <div class="row"><button class="go" id="again">Play again</button><button class="quiet" id="home">Back to title</button></div>
+  <div id="hs"><h3>Top swings</h3><div id="hsentry" hidden><input id="hsname" maxlength="3" placeholder="AAA" aria-label="Your initials"><button class="quiet" id="hssave" type="button">Save score</button></div><ol id="hslist"></ol></div>
+</section>
+<section id="paused" class="panel pad" hidden>
+  <h2>Paused</h2><p>Hold space, the mouse or the screen to swing. Press P to pause and M to mute.</p>
+  <div class="row"><button class="go" id="resume">Keep playing</button><button class="quiet" id="quit">Back to title</button><a class="arcade" href="https://angeles-productions-arcade.onrender.com">Return to Arcade</a></div>
+</section>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/score.js"></script>
+<script src="js/music.js"></script>
+<script src="js/crew.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/world.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
