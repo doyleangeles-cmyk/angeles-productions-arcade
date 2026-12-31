@@ -1,0 +1,72 @@
+/* Shared look for the Bish-up games: security black, badge gold, hospital teal, alarm red */
+:root{color-scheme:dark;--bg:#0f2b29;--blk:#141414;--ink:#f3f1e8;--dim:#a9c2bd;--gold:#e7b94a;--teal:#1f7a74;--red:#e0483c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{font-family:'Archivo Black',Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+header{flex:none;display:flex;align-items:center;gap:8px 16px;padding:6px 16px;background:var(--blk);border-bottom:4px solid var(--gold)}
+header h1{font-size:20px;flex:1}
+button{font:900 15px Nunito,sans-serif;color:var(--ink);cursor:pointer;touch-action:manipulation}
+header button{min-height:44px;padding:6px 14px;background:#2a2d2c;border:2px solid #4a504e;border-radius:10px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#game{flex:1;position:relative;display:flex;flex-direction:column;min-height:0}
+#stage{flex:1;position:relative;min-height:0;overflow:hidden;background:#0a1a19;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;inset:10px 12px auto;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;pointer-events:none}
+#hud>div{background:#141414e6;border-radius:10px;padding:5px 12px 7px;font-weight:800;font-size:13px;color:var(--dim);line-height:1.25}
+#hud b{display:block;font:400 20px/1.1 'Archivo Black',Impact,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#hud .hot b{color:var(--red)}#hud .gold b{color:var(--gold)}
+#hud .grow{flex:1 1 130px}
+.bar{display:block;height:10px;border-radius:5px;background:#3a403e;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left}
+.bar.hp i{background:#5fc27e}.bar.bad i{background:var(--red)}
+#say{position:absolute;z-index:2;left:12px;bottom:12px;max-width:min(430px,72%);display:flex;align-items:center;gap:10px;background:#141414f0;border:2px solid var(--gold);border-radius:12px;padding:6px 14px 6px 6px;pointer-events:none;opacity:0;transition:opacity .2s;font-size:15px;line-height:1.3}
+#say.on{opacity:1}
+#say canvas{position:static;width:52px;height:52px;flex:none;border-radius:8px;background:#9fbdb7}
+#say b{display:block;color:var(--gold);font-size:13px}
+#pad{display:none}
+#pad button{border:0;border-radius:16px;background:var(--gold);color:#1a1405;font:400 17px 'Archivo Black',Impact,sans-serif;box-shadow:0 5px 0 #8a6414;min-height:58px;padding:6px 8px;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad button.alt{background:#d9e4e2;box-shadow:0 5px 0 #7d8f8b}
+#pad button.red{background:var(--red);color:#fff;box-shadow:0 5px 0 #7c1f17}
+#pad button.on{transform:translateY(4px);box-shadow:0 1px 0 #0008}
+#pad button.off{opacity:.4}
+.ov{position:absolute;inset:0;z-index:5;overflow:auto;display:flex;background:linear-gradient(90deg,#0c1f1ef5 0,#0c1f1ee0 38%,#0c1f1e33 68%,#0c1f1e00)}
+.ov>div{margin:auto 0;padding:20px max(5vw,20px);max-width:600px}
+.ov h2{font-size:clamp(34px,5.4vw,52px)}
+.ov p{margin:10px 0;max-width:46ch;font-size:17px}
+.ov .pre{color:var(--gold);font-weight:800;font-size:14px;margin:0 0 6px}
+.ov .keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:12px 0;font-size:15px}
+.ov .keys dt{font-weight:900;color:var(--gold)}.ov .keys dd{margin:0}
+.go{min-height:52px;padding:10px 28px;margin:8px 10px 8px 0;background:var(--gold);color:#1a1405;border:0;border-radius:12px;font:400 18px 'Archivo Black',Impact,sans-serif;box-shadow:0 6px 0 #8a6414}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #8a6414}
+.go.alt{background:#d9e4e2;box-shadow:0 6px 0 #7d8f8b}
+.ov .rec{color:var(--dim);font-size:14px}
+.touch{display:none}
+/* phones and tablets: buttons under the stage in portrait, over its corners in landscape */
+@media(pointer:coarse){
+ .touch{display:block}.kb{display:none!important}
+ #pad{display:grid;gap:12px;padding:14px}
+ #hud{inset:6px 6px auto;gap:5px}#hud>div{padding:3px 8px 5px}#hud b{font-size:16px}
+}
+@media(orientation:portrait){
+ .ov{background:linear-gradient(#0c1f1e00 0,#0c1f1e00 30%,#0c1f1e 50%)}
+ .ov>div{margin:auto auto 0}
+ #say{font-size:14px;max-width:calc(100% - 24px)}
+}
+@media(pointer:coarse) and (orientation:portrait){
+ #stage{flex:none;aspect-ratio:1/1}
+ #pad{flex:1;align-content:center}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ header{padding:2px 12px}header h1{font-size:16px}
+ #stage{margin-inline:142px}
+ #pad{position:absolute;inset:0;pointer-events:none;padding:8px 6px;gap:8px;grid-template-columns:128px minmax(0,1fr) 128px!important;grid-auto-flow:dense;align-content:end}
+ #pad>*{pointer-events:auto;grid-area:auto!important;grid-column:3!important;min-height:50px}
+ #pad>.sl{grid-column:1!important}
+ #pad>.stick{width:126px;height:126px;grid-row:1/span 4!important;align-self:end!important}
+ #say{left:50%;transform:translateX(-50%);bottom:8px}
+}
+.stick{position:relative;width:132px;height:132px;border-radius:50%;background:#0a1a19cc;border:3px solid #6f8883;touch-action:none}
+.stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#d9e4e2}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
