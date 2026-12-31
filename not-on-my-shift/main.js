@@ -61,4 +61,11 @@ const recs=()=>{const b=save.get('best',null);$('rec').textContent=b?`Best night
  const T={P:'Quick poke',K:'Bit slower, bit meaner',PP:'Small combo',KK:'Small combo',PK:'Small combo',KP:'Small combo'};$('cbs').innerHTML=['PP','KK','PK','KP','PPP','KKK','PPK','PKP','PKK','KPP','KPK','KKP','DP','DK'].map(k=>`<li><span class="k">${keysOf(k)}</span><span><b style="color:${MV[k].c||'#fff'}">${MV[k].n}</b><span>${MV[k].tip||T[k]}</span></span></li>`).join('');recs();
  S.G=[];S.wave=0;show('menu');
  (async()=>{const rest=()=>new Promise(r=>setTimeout(r,0));await rest();V.init();V.draw(.016);const L=[...Object.keys(DEF).filter(k=>!/^ice/.test(k)),'iceA:baton','iceC:baton','iceD:taser','iceB:taser','iceB:spray','iceC:spray','iceC:shield','iceA:shield','iceBig:ram'];let n=0;for(const k of L){const f=V.fig(k);f.root.visible=false;V.sc.add(f.root);V.pool[k].push(f);$('bar').firstChild.style.width=(++n/L.length*100)+'%';await rest()}$('bar').hidden=true;$('go').disabled=false;ready=true;attract();if(!COARSE)$('go').focus({preventScroll:true})})()}
+/* house opening: ANGELES PRODUCTIONS card, then the phone/computer chooser (shown once, kept in the save) */
+const setDevice=d=>{save.set('device',d);document.body.dataset.device=d};
+if(save.get('device',''))setDevice(save.get('device',''));
+$('presents').onclick=()=>{$('presents').hidden=true;if(!save.get('device',''))$('chooser').hidden=false};
+const pickDevice=d=>{setDevice(d);$('chooser').hidden=true};
+$('devPhone').onclick=()=>pickDevice('phone');$('devComp').onclick=()=>pickDevice('computer');
+$('devSwap').onclick=()=>{$('chooser').hidden=false};
 loop(tick,frame);
