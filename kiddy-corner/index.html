@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiddy Corner — starring Bish-up · Angeles Productions Arcade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fff3d6'/%3E%3Ccircle cx='32' cy='26' r='13' fill='%238a5a2b'/%3E%3Cpath d='M14 58c2-12 10-18 18-18s16 6 18 18z' fill='%231d2a44'/%3E%3Ccircle cx='32' cy='47' r='3.4' fill='%23e7b94a'/%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box; margin:0; padding:0}
+  :root{--ink:#263238; --teal:#2a9d8f; --coral:#ef6f6c; --sun:#f4b942; --navy:#1d2a44}
+  body{font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif; background:#fdf3d8; color:var(--ink); min-height:100vh;
+       background-image:radial-gradient(#f7dfae 2.2px, transparent 2.3px); background-size:34px 34px}
+  .wrap{max-width:1060px; margin:0 auto; padding:18px 16px 40px}
+  .topbar{display:flex; justify-content:flex-start; margin-bottom:6px}
+  a.arcade{display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font-weight:800; letter-spacing:.04em;
+           padding:10px 18px; border-radius:999px; box-shadow:0 4px 0 #0d1526; font-size:15px}
+  a.arcade:active{transform:translateY(3px); box-shadow:0 1px 0 #0d1526}
+  .bunting{margin:2px auto 0; max-width:860px}
+  .bunting svg{width:100%; height:44px; display:block}
+  .sign{background:#fff; border:6px solid var(--teal); border-radius:26px; box-shadow:0 10px 0 rgba(38,50,56,.14);
+        text-align:center; padding:20px 14px 8px; margin-top:2px}
+  .sign h1{font-size:clamp(44px,9.5vw,88px); line-height:.95; color:var(--coral);
+           font-family:'Arial Black','Trebuchet MS',sans-serif; text-shadow:3px 3px 0 #ffd9d6}
+  .sign h1 .alt{color:var(--teal); text-shadow:3px 3px 0 #cdeae4}
+  .ribbon{display:inline-block; background:var(--sun); color:#5b4300; font-weight:900; letter-spacing:.14em;
+          padding:7px 18px; border-radius:999px; margin-top:10px; font-size:clamp(13px,2.6vw,17px); box-shadow:0 3px 0 #d19a26}
+  .hero{display:flex; justify-content:center; margin-top:2px}
+  .hero svg{width:min(430px,92vw); height:auto; display:block}
+  .tagline{text-align:center; font-size:clamp(15px,2.8vw,19px); font-weight:700; color:#546e7a; margin:2px auto 20px; max-width:56ch}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px}
+  .cab{background:#fff; border:4px solid #263238; border-radius:20px; overflow:hidden; box-shadow:0 8px 0 rgba(38,50,56,.16); display:flex; flex-direction:column}
+  .cab .marquee{padding:14px 16px 10px; color:#fff}
+  .cab h3{font-family:'Arial Black','Trebuchet MS',sans-serif; font-size:21px; line-height:1.1}
+  .cab .sub{font-weight:800; font-size:13.5px; opacity:.92; margin-top:3px}
+  .m-triple{background:linear-gradient(135deg,#0c2e2c,#14332a)} .m-night{background:linear-gradient(135deg,#12283f,#1d2a44)} .m-fward{background:linear-gradient(135deg,#2a0d2e,#160b2e)}
+  .cab-screen img{width:100%; aspect-ratio:16/10; object-fit:cover; display:block}
+  .deck{display:flex; align-items:center; gap:10px; padding:12px 16px 4px}
+  .ptext{font-weight:800; font-size:14px; color:#546e7a}
+  a.play{margin-left:auto; background:var(--coral); color:#fff; text-decoration:none; font-weight:900; letter-spacing:.05em;
+         padding:11px 22px; border-radius:999px; box-shadow:0 4px 0 #b83a38; font-size:16px}
+  a.play:active{transform:translateY(3px); box-shadow:0 1px 0 #b83a38}
+  .desc{padding:8px 16px 14px; font-size:15px; line-height:1.45}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+  .tag{background:#eef7f5; border:2px solid var(--teal); color:#1f6f65; border-radius:999px; padding:2px 10px; font-size:12.5px; font-weight:800}
+  .play-count{padding:0 16px 14px; font-size:12.5px; font-weight:800; color:#90a4ae}
+  .foot{text-align:center; margin-top:26px; font-weight:700; color:#78909c; font-size:14.5px}
+  .foot .arcade{margin-top:12px}
+  #modeChooser{position:fixed; inset:0; background:rgba(20,24,30,.72); display:none; align-items:center; justify-content:center; z-index:50; padding:16px}
+  #modeChooser.open{display:flex}
+  .mc-card{background:#fff; border-radius:20px; border:4px solid #263238; max-width:420px; width:100%; padding:22px; text-align:center; box-shadow:0 12px 0 rgba(0,0,0,.3)}
+  .mc-card h2{font-family:'Arial Black','Trebuchet MS',sans-serif; font-size:20px; margin-bottom:4px}
+  .mc-card p{font-weight:700; color:#546e7a; margin-bottom:16px}
+  .mc-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+  .mc-row button{font:inherit; font-weight:900; border:0; cursor:pointer; padding:12px 20px; border-radius:999px; background:var(--teal); color:#fff; box-shadow:0 4px 0 #1f6f65}
+  .mc-row button.alt{background:#eceff1; color:#263238; box-shadow:0 4px 0 #b0bec5}
+  #mcStatus{margin-top:12px; font-weight:900; color:var(--teal); min-height:1.2em}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a class="arcade" href="../">← Return to Arcade</a></div>
+
+  <div class="bunting" aria-hidden="true"><svg viewBox="0 0 860 44" preserveAspectRatio="none"><path d="M0 4 Q 430 44 860 4" stroke="#b08968" stroke-width="3" fill="none"/><g>
+    <polygon points="30,10 66,14 46,38" fill="#ef6f6c"/><polygon points="96,14 132,17 113,41" fill="#f4b942"/><polygon points="162,17 198,19 180,43" fill="#2a9d8f"/><polygon points="228,19 264,20 247,44" fill="#7fd1e8"/><polygon points="294,20 330,20 314,44" fill="#ef6f6c"/><polygon points="360,20 396,20 380,44" fill="#f4b942"/><polygon points="426,20 462,20 446,44" fill="#2a9d8f"/><polygon points="492,20 528,19 511,43" fill="#7fd1e8"/><polygon points="558,19 594,17 576,41" fill="#ef6f6c"/><polygon points="624,16 660,13 641,37" fill="#f4b942"/><polygon points="690,12 726,9 706,33" fill="#2a9d8f"/><polygon points="756,9 792,6 772,29" fill="#7fd1e8"/></g></svg></div>
+
+  <div class="sign">
+    <h1>KIDDY <span class="alt">CORNER</span></h1>
+    <div class="ribbon">★ STARRING BISH-UP ★</div>
+    <div class="hero" aria-hidden="true">
+      <svg viewBox="0 0 320 250" role="img" aria-label="Bish-up, a very large security guard, sitting on a very small chair">
+        <g font-family="Arial Black, sans-serif" font-size="15" text-anchor="middle">
+          <rect x="18" y="206" width="30" height="30" rx="5" fill="#ef6f6c"/><text x="33" y="228" fill="#fff">K</text>
+          <rect x="52" y="212" width="30" height="30" rx="5" fill="#2a9d8f"/><text x="67" y="234" fill="#fff">C</text>
+          <rect x="86" y="206" width="30" height="30" rx="5" fill="#f4b942"/><text x="101" y="228" fill="#5b4300">M</text>
+        </g>
+        <circle cx="288" cy="60" r="17" fill="#7fd1e8"/><path d="M288 77 q-4 22 -12 34" stroke="#90a4ae" stroke-width="2" fill="none"/>
+        <circle cx="300" cy="118" r="11" fill="#ef6f6c"/><path d="M300 129 q-2 12 -8 20" stroke="#90a4ae" stroke-width="2" fill="none"/>
+        <g stroke="#8a5a2b" stroke-width="6" stroke-linecap="round">
+          <path d="M128 196 L118 236"/><path d="M196 196 L210 236"/>
+          <path d="M124 178 L200 178" stroke-width="8"/>
+          <path d="M132 178 L130 138 M192 178 L194 138" stroke-width="6"/>
+        </g>
+        <path d="M138 190 q-26 16 -44 12 l-6 14 q30 8 58 -8 z" fill="#263238"/>
+        <path d="M186 190 q26 16 44 12 l6 14 q-30 8 -58 -8 z" fill="#263238"/>
+        <path d="M76 214 q16 -6 22 2 q2 8 -8 10 l-16 -2 z" fill="#111"/>
+        <path d="M238 214 q-16 2 -20 -6 q0 -8 12 -8 l14 4 z" fill="#111"/>
+        <path d="M104 108 q-6 -34 58 -36 q64 2 58 36 l8 74 q2 16 -14 16 l-104 0 q-16 0 -14 -16 z" fill="#1d2a44"/>
+        <text x="162" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#dfe9f5" letter-spacing="2">SECURITY</text>
+        <circle cx="162" cy="146" r="7" fill="#e7b94a" stroke="#b8860b" stroke-width="2"/>
+        <path d="M106 112 q-30 10 -34 40 q-2 14 10 16 q12 2 16 -12 l10 -30 z" fill="#1d2a44"/>
+        <circle cx="86" cy="168" r="11" fill="#8a5a2b"/>
+        <rect x="94" y="150" width="17" height="22" rx="3" fill="#f4b942"/><path d="M102 150 l6 -9" stroke="#ef6f6c" stroke-width="3"/>
+        <path d="M218 112 q30 -6 38 -32 q4 -13 -8 -16 q-12 -3 -18 10 l-14 28 z" fill="#1d2a44"/>
+        <circle cx="252" cy="58" r="13" fill="#8a5a2b"/>
+        <path d="M243 48 q-3 -8 2 -11 M252 45 q0 -9 6 -10 M261 48 q3 -8 9 -7" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="162" cy="46" r="27" fill="#8a5a2b"/>
+        <path d="M140 33 q-1 5 1 10 M150 28 q-1 7 0 14 M162 26 q0 9 0 15 M174 28 q1 7 0 14 M184 33 q1 5 -1 10" stroke="#241a12" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="152" cy="48" r="3" fill="#1a120b"/><circle cx="172" cy="48" r="3" fill="#1a120b"/>
+        <path d="M150 60 q12 10 24 0" stroke="#1a120b" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="141" cy="57" r="4.5" fill="#a9743f"/><circle cx="183" cy="57" r="4.5" fill="#a9743f"/>
+      </svg>
+    </div>
+  </div>
+
+  <p class="tagline">One giant guard, one tiny corner. Every Bish-up game lives here — pick a shift and clock in.</p>
+
+  <section class="grid" aria-label="Bish-up games">
+
+    <article class="cab">
+      <div class="marquee m-triple"><h3>BISH-UP: TRIPLE SHIFT</h3><p class="sub">RUN · HOLD · FIGHT · 13 Calls</p></div>
+      <div class="cab-screen"><img src="../shots/bish-up-triple-shift.jpg" alt="Bish-up: Triple Shift screenshot" loading="lazy"></div>
+      <div class="deck"><span class="ptext">🕹️ 1 Player</span>
+        <a class="play" href="../bish-up-triple-shift/" data-count-slug="bish-up-triple-shift" target="_blank" rel="noopener"><span>▶ PLAY</span></a></div>
+      <div class="desc"><p>The Charge Nurse took Angeles's keys and she's opening every door in the building. Chase her to the roof through thirteen calls — running, holding doors and pillow fights — on one health bar and one repair bill.</p>
+        <div class="tags"><span class="tag">13 calls</span><span class="tag">3 modes</span><span class="tag">Pillow fights</span></div></div>
+      <div class="play-count"><span data-play-counter="bish-up-triple-shift">▶ PLAYS <b data-pc-num>–</b></span></div>
+    </article>
+
+    <article class="cab">
+      <div class="marquee m-night"><h3>BISH-UP: NIGHT ROUNDS</h3><p class="sub">Top-Down Night Shift · Kern County Medical</p></div>
+      <div class="cab-screen"><img src="../shots/bish-up-night-rounds.jpg" alt="Bish-up: Night Rounds screenshot" loading="lazy"></div>
+      <div class="deck"><span class="ptext">🕹️ 1 Player + Partner</span>
+        <a class="play" href="../bish-up-night-rounds/" data-count-slug="bish-up-night-rounds" target="_blank" rel="noopener"><span>▶ PLAY</span></a></div>
+      <div class="desc"><p>Bish-up works the night shift — pick a partner, then clear Kern County Medical from the basement to the roof, five floors of trouble.</p>
+        <div class="tags"><span class="tag">Top-down action</span><span class="tag">5 floors</span><span class="tag">Pick your partner</span></div></div>
+      <div class="play-count"><span data-play-counter="bish-up-night-rounds">▶ PLAYS <b data-pc-num>–</b></span></div>
+    </article>
+
+    <article class="cab">
+      <div class="marquee m-fward"><h3>F WARD: BISH-UP'S OVERTIME</h3><p class="sub">Psych Wing Horror · 100 Rooms · Night Shift</p></div>
+      <div class="cab-screen"><img src="../shots/f-ward-rooks-overtime.jpg" alt="F Ward: Bish-up's Overtime screenshot" loading="lazy"></div>
+      <div class="deck"><span class="ptext">🕹️ 1 Player</span>
+        <a class="play" href="../f-ward-rooks-overtime.html" data-count-slug="f-ward-rooks-overtime" target="_blank" rel="noopener"><span>▶ PLAY</span></a></div>
+      <div class="desc"><p>Bish-up clocks in for overtime in the abandoned F Ward — 100 rooms of psych-wing horror, and something in there is hunting him.</p>
+        <div class="tags"><span class="tag">First-person horror</span><span class="tag">100 rooms</span><span class="tag">Jumpscares</span></div></div>
+      <div class="play-count"><span data-play-counter="f-ward-rooks-overtime">▶ PLAYS <b data-pc-num>–</b></span></div>
+    </article>
+
+  </section>
+
+  <p class="foot">New Bish-up games land in the Corner first.<br>
+  <a class="arcade" href="../">← Return to Arcade</a></p>
+</div>
+
+<div id="modeChooser" role="dialog" aria-modal="true" aria-labelledby="mcGame">
+  <div class="mc-card">
+    <h2 id="mcGame">Arcade Game</h2>
+    <p>How are you playing?</p>
+    <div class="mc-row">
+      <button id="mcPhone" type="button">📱 Phone</button>
+      <button id="mcPc" type="button">🖥️ Computer</button>
+      <button id="mcCancel" class="alt" type="button">Cancel</button>
+    </div>
+    <div id="mcStatus"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var NS='angeles-productions-arcade', API='https://abacus.jasoncameron.dev';
+  function fmt(n){ return n>=1000 ? (n/1000).toFixed(1).replace(/\.0$/,'')+'k' : String(n) }
+  document.querySelectorAll('[data-play-counter]').forEach(function(el){
+    var slug=el.getAttribute('data-play-counter'), num=el.querySelector('[data-pc-num]');
+    fetch(API+'/get/'+NS+'/'+slug).then(function(r){ return r.json() }).then(function(j){
+      if(num) num.textContent=fmt(j && typeof j.value==='number' ? j.value : 0);
+    }).catch(function(){ if(num) num.textContent='0' });
+  });
+  var chooser=document.getElementById('modeChooser'), mcGame=document.getElementById('mcGame'), mcStatus=document.getElementById('mcStatus'), pending=null;
+  function countPlay(slug){ if(!slug) return; try{ fetch(API+'/hit/'+NS+'/'+slug,{keepalive:true}).catch(function(){}) }catch(e){} var chip=document.querySelector('[data-play-counter="'+slug+'"] [data-pc-num]'); if(chip){ var cur=parseInt(chip.textContent,10); if(!isNaN(cur)) chip.textContent=fmt(cur+1) } }
+  function openChooser(a){ pending={ href:a.getAttribute('href'), slug:a.getAttribute('data-count-slug') }; var art=a.closest('article'); var t=art?art.querySelector('h3'):null; mcGame.textContent= t? t.textContent : 'Arcade Game'; mcStatus.textContent=''; chooser.classList.add('open') }
+  function launch(mode){ if(!pending) return; countPlay(pending.slug); mcStatus.textContent='LOADING…'; var url=pending.href+(pending.href.indexOf('?')>=0?'&':'?')+'mode='+mode; window.open(url,'_blank','noopener'); setTimeout(function(){ chooser.classList.remove('open'); pending=null },450) }
+  document.querySelectorAll('a.play').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); openChooser(a) }) });
+  document.getElementById('mcPc').addEventListener('click',function(){ launch('pc') });
+  document.getElementById('mcPhone').addEventListener('click',function(){ launch('mobile') });
+  document.getElementById('mcCancel').addEventListener('click',function(){ chooser.classList.remove('open'); pending=null });
+  chooser.addEventListener('click',function(e){ if(e.target===chooser){ chooser.classList.remove('open'); pending=null } });
+})();
+</script>
+</body></html>
