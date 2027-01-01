@@ -10,7 +10,7 @@ const CREW=[
 {"n":"Tonmoya","q":"Short arms, big heart. Can't reach the top shelf, CAN catch you."},
 {"n":"Night Rayman","q":"You won't hear me coming. You'll hear me breathing, though. Cardio."},
 {"n":"Bubblo","q":"These glasses aren't for style. Okay, they're a LITTLE for style."},
-{"n":"Crystal Balls","q":"Crystal Balls predicts... I'm gonna need a nap after this."},
+{"n":"Crystal Ball","q":"Crystal Ball predicts... I'm gonna need a nap after this."},
 {"n":"Bish-up","q":"Every doorframe in this building fears me."},
 {"n":"Pé-jôn","q":"Pé-jôn has never lost a chase. Pé-jôn has lost a lot of sandwiches."},
 {"n":"Vazalah","q":"Two pairs of gloves, one pair of legs. Let's go."},
@@ -29,6 +29,7 @@ const CREW=[
 {"n":"Chicken","q":"Who you calling chicken? ...Okay, fair."},
 {"n":"Slater","q":"Hair's down. Gloves are on."},
 {"n":"Gorgie","q":"Hey buddy! You doing okay? ...Sorry about this."},
+{"n":"Lee","q":"Next year, kid. NEXT YEAR."},
 {"n":"Vulpes","q":"I'm not mad. I'm... okay I'm a little mad. Who wants tacos?"},
 {"n":"Angeles","q":"It looks nice and calm today, want a donut?"}
 ];
