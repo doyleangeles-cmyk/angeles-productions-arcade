@@ -1,6 +1,6 @@
 /* Code Midnight: the rules, the night, and the controls. */
 const $=i=>document.getElementById(i),store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
-const PIG=12,BOSS=30,NOW=()=>window.fakeNow?window.fakeNow():new Date(),YEAR=()=>{const d=NOW();return d.getMonth()>=6?d.getFullYear()+1:d.getFullYear();};
+const PIG=12,LEE=29,BOSS=31,NOW=()=>window.fakeNow?window.fakeNow():new Date(),YEAR=()=>{const d=NOW();return d.getMonth()>=6?d.getFullYear()+1:d.getFullYear();};
 /* ten minutes, one rule at a time. life: seconds a shell waits. rate: shells a beat. bars: how long the set runs */
 const SETS=[
  {t:'11:50',n:'Clocking in',d:'Drag through three or more of one color. Let go.',song:'clock',bars:12,col:2,life:7,rate:.75,mood:[.06,.07,.20]},
@@ -13,7 +13,7 @@ const SETS=[
  {t:'11:57',n:'Full moon',d:'Everybody’s wild tonight. Lots of rainbows.',song:'swing',bars:14,col:5,life:5.6,rate:1.35,wild:.24,crew:.06,gull:1,moon:1,mood:[.10,.10,.24]},
  {t:'11:58',n:'Double time',d:'Fast hands.',song:'rush',bars:18,col:4,life:4.9,rate:1.2,wild:.12,crew:.06,mood:[.24,.03,.10]},
  {t:'11:59',n:'Last minute of the year',d:'Everything they’ve got left. Make it to midnight.',song:'last',bars:22,col:5,life:4.9,rate:1.3,wild:.16,crew:.08,gull:1,wind:.5,mood:[.22,.06,.24]}];
-const POWERS=[['Rescue','The crowd loves you again',()=>{G.hype=min(100,G.hype+35);}],['Double points','8 seconds',()=>{G.dbl=8;}],['Hold it right there','No shell burns out for 6 seconds',()=>{G.hold=6;}],['All one color','Go big',()=>{const c=G.shells.find(s=>s.k<5);if(c)for(const s of G.shells)if(s.k<5)s.k=c.k;}]];
+const POWERS=[['Rescue','The crowd loves you again',()=>{G.hype=min(100,G.hype+35);}],['Double points','8 seconds',()=>{G.dbl=8;}],['Hold it right there','No shell burns out for 6 seconds',()=>{G.hold=6;}],['All one color','Go big',()=>{const c=G.shells.find(s=>s.k<5);if(c)for(const s of G.shells)if(s.k<5)s.k=c.k;}]);
 const TYPES=['peony','mum','ring','saturn','palm','willow','cross','spiral','atom','heart','star'];
 let sky,band_=null;
 const G={st:'title',score:0,hype:70,shells:[],chain:[],ptr:null,q:[],set:-1,bar:0,mult:1,streak:0,best:0,lit:0,dbl:0,hold:0,time:0,beats:0,pos:0,gull:null,crewOn:[],hop:0,pause:0,faces:0,perfect:0,says:0};
@@ -55,9 +55,9 @@ function clearAll(){G.shells=[];G.chain=[];G.q=[];G.ptr=null;G.gull=null;}
 function freePlay(){audio();clearAll();G.st='free';G.mult=1;ui('free');sky.moodT=[.10,.06,.22];if(band)band.start();}
 function midnight(){clearAll();sky.bursts.length=0;if(G.free0)$('score').textContent='';G.st='fin';G.fin=1;G.rk=-1;G.force=.3;ui('fin');$('clock').textContent='12:00';sky.moodT=[.26,.12,.20];if(band)band.midnight();sky.flash([1,.9,.7],1.2);sky.shake=1.5;const w=min(9.2,sky.W*.92),c=sky.top*.60;words(String(YEAR()),0,c,w,[GOLD,WHITE],{life:5.2});
  for(let i=0;i<9;i++)at(i*.13,()=>fire(pick(['mum','palm','peony','cross']),(i%2?1:-1)*(1+random()*3.4),4+random()*(sky.top-7),2.6,i%5,i,{far:1}));
- const o=[...Array(CREW.length).keys()].filter(i=>i!==PIG&&i!==BOSS).sort(()=>random()-.5);G.order=[...o,BOSS,PIG];}
+ const o=[...Array(CREW.length).keys()].filter(i=>i!==PIG&&i!==LEE&&i!==BOSS).sort(()=>random()-.5);o.splice(13,0,LEE);G.order=[...o,BOSS,PIG];}
 function finBeat(b){const H=sky.top,w=min(3.9,sky.W/2-1);if(b<8){if(b===3)words('HAPPY',0,H*.72,min(7.6,sky.W*.8),[COL[0][0],COL[0][1]]);if(b===5)words('NEW YEAR',0,H*.50,min(9,sky.W*.9),[COL[1][0],COL[1][1]]);fire(pick(['willow','mum','palm']),(random()*2-1)*w,4+random()*(H-7),3,random()*5|0,b%8,{far:1});return;}
- const k=b-8;if(k<G.order.length*1.5){const i=floor(k/1.5);if(i!==G.rk&&i<G.order.length){G.rk=i;const f=G.order[i],x=sky.W>14?((i%3)-1)*3.4:(i%2?1:-1)*min(1.5,w*.4);face(f,x,H*(.48+.20*((i>>1)%2)),f===PIG?3.5:2.5);if(band)band.crew&&i%4===0&&band.crew();$('rn').textContent=CREW[f].n;$('roll').classList.remove('on');void $('roll').offsetWidth;$('roll').classList.add('on');if(f===PIG||f===BOSS)quote(f);G.hop=.6;}}
+ const k=b-8;if(k<G.order.length*1.5){const i=floor(k/1.5);if(i!==G.rk&&i<G.order.length){G.rk=i;const f=G.order[i],x=sky.W>14?((i%3)-1)*3.4:(i%2?1:-1)*min(1.5,w*.4);face(f,x,H*(.48+.20*((i>>1)%2)),f===PIG?3.5:2.5);if(band)band.crew&&i%4===0&&band.crew();$('rn').textContent=CREW[f].n;$('roll').classList.remove('on');void $('roll').offsetWidth;$('roll').classList.add('on');if(f===LEE)quote(LEE,CREW[LEE].q+' …It’s next year, Lee.');else if(f===PIG||f===BOSS)quote(f);G.hop=.6;}}
  if(k<G.order.length*1.5+6){if(k%2===0)fire(pick(TYPES),(random()<.5?-1:1)*(w*.6+random()*w*.4),3.6+random()*(H-6),1.9+random(),random()*5|0,k%8,{far:1});if(k%8===0)fire('willow',(random()*2-1)*w*.6,H*.62,3.6,2,0,{far:1});}
  else if(!G.ended){G.ended=1;for(let i=0;i<16;i++)at(i*.11,()=>fire(pick(['willow','mum','palm','cross']),(random()*2-1)*w,4+random()*(H-6.5),3+random(),random()*5|0,i%10,{far:i%2}));at(4.5,()=>over(true));}}
 function over(w){if(G.free0){G.free0=0;G.ended=0;freePlay();return;}G.st='over';G.ended=0;clearAll();const b=+(store('cm-best')||0),rec=G.score>b;if(rec)store('cm-best',round(G.score));if(band)band.over(w);sky.moodT=[.10,.07,.22];ui('over');$('oh').textContent=w?'Happy New Year':'They cut the show at '+SETS[G.set].t;$('os').textContent=fmt(G.score);$('op').textContent=(rec?'New best. ':b?'Best so far: '+fmt(b)+'. ':'')+G.lit+' shells lit, longest chain '+G.best+', '+G.perfect+' on the beat.';}
