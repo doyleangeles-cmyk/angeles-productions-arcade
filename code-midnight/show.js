@@ -13,7 +13,7 @@ const SETS=[
  {t:'11:57',n:'Full moon',d:'Everybody’s wild tonight. Lots of rainbows.',song:'swing',bars:14,col:5,life:5.6,rate:1.35,wild:.24,crew:.06,gull:1,moon:1,mood:[.10,.10,.24]},
  {t:'11:58',n:'Double time',d:'Fast hands.',song:'rush',bars:18,col:4,life:4.9,rate:1.2,wild:.12,crew:.06,mood:[.24,.03,.10]},
  {t:'11:59',n:'Last minute of the year',d:'Everything they’ve got left. Make it to midnight.',song:'last',bars:22,col:5,life:4.9,rate:1.3,wild:.16,crew:.08,gull:1,wind:.5,mood:[.22,.06,.24]}];
-const POWERS=[['Rescue','The crowd loves you again',()=>{G.hype=min(100,G.hype+35);}],['Double points','8 seconds',()=>{G.dbl=8;}],['Hold it right there','No shell burns out for 6 seconds',()=>{G.hold=6;}],['All one color','Go big',()=>{const c=G.shells.find(s=>s.k<5);if(c)for(const s of G.shells)if(s.k<5)s.k=c.k;}]);
+const POWERS=[['Rescue','The crowd loves you again',()=>{G.hype=min(100,G.hype+35);}],['Double points','8 seconds',()=>{G.dbl=8;}],['Hold it right there','No shell burns out for 6 seconds',()=>{G.hold=6;}],['All one color','Go big',()=>{const c=G.shells.find(s=>s.k<5);if(c)for(const s of G.shells)if(s.k<5)s.k=c.k;}]];
 const TYPES=['peony','mum','ring','saturn','palm','willow','cross','spiral','atom','heart','star'];
 let sky,band_=null;
 const G={st:'title',score:0,hype:70,shells:[],chain:[],ptr:null,q:[],set:-1,bar:0,mult:1,streak:0,best:0,lit:0,dbl:0,hold:0,time:0,beats:0,pos:0,gull:null,crewOn:[],hop:0,pause:0,faces:0,perfect:0,says:0};
