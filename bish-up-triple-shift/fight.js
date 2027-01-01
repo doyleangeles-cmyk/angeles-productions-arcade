@@ -72,7 +72,7 @@ function bossAI(f,dt,dx,dz,ad){
 }
 
 function bossIn(k,o={}){const b=add(k,lock+W()-150,60,{t:1.6,...o});if(sc.from)b.hp=b.d.hp*sc.from;$('boss').hidden=false;$('boss').firstChild.textContent=b.d.name;$('boss').querySelector('i').style.width=b.hp/b.d.hp*100+'%';if(k!=='bird')sfx.smash();fx.shake(10)}
-/* Crystal Balls jumps out, pulls Big Cluck out of his pocket, and leaves Bish-up to deal with it */
+/* Crystal Ball jumps out, pulls Big Cluck out of his pocket, and leaves Bish-up to deal with it */
 function scene(dt){const a=cut.t,on=q=>a<q&&cut.t>=q,x=cut.x-cam,y=fy(55);cut.t+=dt;const gx=lock+W()*.24;R.mv=Math.abs(R.x-gx)>8?1:0;if(R.mv){R.x+=Math.sign(gx-R.x)*170*dt;R.ph+=dt*8}R.z=lerp(R.z,60,.05);
  if(on(.02)){sfx.jump();fx.word(x-20,y-250,'SURPRISE, BABY!','#c79bff',44)}
  if(on(.6)){sfx.stomp();fx.shake(8);fx.ring(x,y,120,'#c79bff')}

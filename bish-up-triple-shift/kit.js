@@ -260,7 +260,7 @@ function hang(g,x,y,t,c='#17645f'){g.font='22px "Archivo Black",Impact,sans-seri
 /* ---------- speech toast ---------- */
 let sayT=0;const sayQ=[];
 const FACE={};
-const WHO={rook:'Bish-up',gurty:'Gurty',missile:'Missile',roberts:'Roberts',crystal:'Crystal Balls',angeles:'Angeles'};
+const WHO={rook:'Bish-up',gurty:'Gurty',missile:'Missile',roberts:'Roberts',crystal:'Crystal Ball',angeles:'Angeles'};
 function say(who,text,secs=3){if(sayT>0&&sayQ.length<1){sayQ.push([who,text,secs]);sayT=Math.min(sayT,1.2);return}if(sayT>0)return;show(who,text,secs)}
 function show(who,text,secs){const el=$('say'),c=el.querySelector('canvas');c.width=c.height=104;const q=c.getContext('2d');if(FACE[who])FACE[who](q);else{q.translate(50,who==='crystal'?70:58);q.scale(who==='crystal'?1.35:1.8,who==='crystal'?1.35:1.8);head(q,LOOK[who],LOOK[who].mood)}el.querySelector('b').textContent=WHO[who]||who;el.querySelector('span').textContent=text;el.classList.add('on');sayT=secs;sfx.radio()}
 function hush(){sayT=0;sayQ.length=0;$('say').classList.remove('on')}
