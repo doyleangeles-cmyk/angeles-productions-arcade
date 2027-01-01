@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pigeon's Pinball</title>
+<meta name="claude:search" content="Pigeon's Pinball is a 3D pinball table ruled by a possessed, slammed blue Civic with a hospital guard named Pigeon riding in the sunroof. Two flippers, freeway ramps, sandwich-stealing seagulls, VTEC multiball, tape-rewind and midnight-run modes, and 31 guards to collect as bobbleheads. Hot rod flames, synthwave neon, a dot matrix display and 1980s and 1990s jokes, with an original synth-pop and eurobeat score. An arcade pinball game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bungee&family=Faster+One&family=Nunito:wght@700;900&family=Permanent+Marker&display=swap">
+<style>
+:root{color-scheme:dark;--gold:#ffe14a;--pink:#ff2fa0;--teal:#2ad8ff;--red:#ff3a1c;--ink:#f4f8ff;--bg:#080618}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:700 17px/1.45 Nunito,system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:900 18px/1 Nunito,system-ui,sans-serif;color:inherit;cursor:pointer;border:0;background:none;min-height:48px;min-width:48px;padding:0 18px}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.go{background:var(--gold);color:#140a2a;border-radius:14px;padding:0 34px;min-height:60px;font:400 24px/1 Bungee,'Archivo Black',Impact,sans-serif;box-shadow:0 7px 0 var(--red)}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--red)}
+.ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;text-align:center;padding:20px 20px max(26px,env(safe-area-inset-bottom))}
+.ov.on{display:flex}
+.pre{margin:0;font-size:15px;color:#a8dcff}
+h1,h2{font-family:'Faster One',Bungee,'Archivo Black',Impact,sans-serif;font-weight:400;line-height:.88;margin:0;text-wrap:balance}
+h1{font-size:clamp(56px,17.5vw,132px);color:#fff;text-shadow:3px 3px 0 var(--teal),6px 6px 0 #1a4cff,9px 9px 0 #12126a,0 20px 40px #000}
+h1 small{display:block;font-size:1em;color:var(--gold);text-shadow:3px 3px 0 #ff8a1c,6px 6px 0 var(--red),9px 9px 0 #5a0a2a,0 20px 40px #000}
+h2{font-size:clamp(38px,11vw,72px);color:var(--gold);text-shadow:3px 3px 0 var(--red),0 8px 20px #000}
+.tag{font:400 clamp(20px,5.6vw,27px)/1.15 'Permanent Marker','Archivo Black',cursive;color:#fff;transform:rotate(-2deg)}
+.ov p{max-width:36ch;margin:0;text-shadow:0 1px 6px #000,0 0 14px #000}
+#menu{background:linear-gradient(#08061800 30%,#080618e8 78%)}
+#pau,#res{background:#080618e0;justify-content:flex-start;overflow-y:auto}#pau>:first-child,#res>:first-child{margin-top:auto}#pau>:last-child,#res>:last-child{margin-bottom:auto}.ov>*{flex:none}
+#rs{font:400 clamp(38px,12vw,72px)/1 'Archivo Black',Impact,sans-serif;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.crew{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;width:min(350px,100%)}
+.crew i{aspect-ratio:1;border-radius:50%;background:#1a1a50 url(faces.webp) 0 0/800% 400%;filter:brightness(.18)}
+.crew .on{filter:none;background-color:var(--pink)}.crew .on:nth-child(3n){background-color:var(--teal)}.crew .on:nth-child(3n+1){background-color:#ff8a2a}
+#pb{position:fixed;right:6px;bottom:max(6px,env(safe-area-inset-bottom));display:none;width:48px;padding:0;opacity:.75}.play #pb{display:block}
+#pb svg{width:24px;height:24px;display:block;margin:auto;stroke:#fff;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 4px #000)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:0;text-align:start;width:min(430px,100%);font-size:16px;line-height:1.3}dt{color:var(--gold)}dd{margin:0}
+h3{font:400 24px/1 Bungee,Impact,sans-serif;color:var(--gold);margin:14px 0 0}#rl{list-style:none;margin:0;padding:0;width:min(430px,100%);text-align:start;font-size:15px;line-height:1.35}#rl li{padding:5px 0;border-top:1px solid #ffffff26}#rl b{color:#fff;font-weight:900}#rl .on b{color:#5dff5a}#rl .on b::after{content:' ✓'}
+
+.gate{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#1b1040f2,#080618fa)}
+.gate.on{display:flex}
+.gate .kick{margin:0;font-size:14px;letter-spacing:.42em;color:var(--gold);font-weight:900}
+.gate h2{font-size:clamp(40px,10vw,76px)}
+.gate .tap{margin:0;color:#a8dcff;font-weight:900}
+.gate .row{margin-top:6px}
+a.ret{color:var(--teal);font:900 17px/1 Nunito,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:12px 6px}
+@media(max-width:480px){dl{grid-template-columns:minmax(0,1fr);gap:1px}dd{margin-bottom:7px}}
+@media(max-height:640px){h1{font-size:64px}.crew{width:230px}.ov{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A neon pinball table with a possessed blue Civic at the top and bobblehead guards on the bumpers"></canvas>
+<button id="pb" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+<div class="ov on" id="menu"><p class="pre">Angeles Productions presents</p><h1>Pigeon’s<small>Pinball</small></h1><p class="tag">One guard. One unholy Civic.</p><p id="load" class="pre">Rewinding the tape…</p><button class="go" id="go" hidden>Insert coin</button><button id="chk">Test the sound</button><div class="row"><button id="devSwap">Controls</button><a class="ret" href="https://angeles-productions-arcade.onrender.com/">Return to Arcade</a></div><p id="chs" role="status"></p><p class="pre" id="best"></p><div class="crew" id="mr" aria-hidden="true"></div></div>
+<div class="ov" id="pau"><h2>Paused</h2><div class="row"><button class="go" id="go2">Keep driving</button></div>
+<dl><dt>Flippers</dt><dd>Touch the left or right half of the screen. On a keyboard, the left and right arrows.</dd><dt>Launch</dt><dd>Hold, then let go. Space on a keyboard.</dd><dt>The pager</dt><dd>It tells you where to drive. Hit the glowing arrow in time. Two in a row open the Garage.</dd><dt>The Garage</dt><dd>The hole in the middle. When it’s lit, it starts a mission. There are six. Beat them all to wake the Civic.</dd><dt>V-T-E-C</dt><dd>Light all four side targets for multiball.</dd><dt>The gearbox</dt><dd>Points fill the boost gauge. When it’s full, ram the Civic to shift up. Each gear puts more balls in play.</dd><dt>Nitrous</dt><dd>Drive-thru and Drag strip blast you to the second level. The same flipper buttons work both sets.</dd><dt>The arcade</dt><dd>Top left hole. Three tokens start a multiball.</dd><dt>Safety gear</dt><dd>The handbrake, a magnet in the dash, catches one ball heading for the middle. The airbag kicks one back from the left side. You get both with every ball. N-O-S and the 6-6-6 or Y-2-K targets bring them back.</dd><dt>Thread the needle</dt><dd>From the bottom flippers, straight up the middle and into the Half-pipe. Worth 150,000.</dd><dt>6-6-6 and Y-2-K</dt><dd>Top side targets. One makes the Civic pay 66,600 a hit, the other doubles everything.</dd><dt>Bumpers</dt><dd>Every nine hits clocks in a guard. Collect all 31.</dd><dt>Cheat code</dt><dd>On the title screen, tap the sides: left, left, right, right… you know the rest.</dd></dl>
+<h3>Combos</h3><p>Hit these shots in a row, seven seconds apart. Every fourth new one is an extra life.</p><ul id="rl"></ul><div class="crew" id="pr" aria-hidden="true"></div><div class="row"><button id="skp">Skip this song</button><button id="snd">Sound on</button><button id="quit">Quit</button><a class="ret" href="https://angeles-productions-arcade.onrender.com/">Return to Arcade</a></div></div>
+<div class="ov" id="res"><h2 id="rh"></h2><div id="rs"></div><p id="rt"></p><div class="crew" id="rr" aria-hidden="true"></div><button class="go" id="again">Continue?</button></div>
+
+<div class="gate on" id="presents"><p class="kick">ANGELES PRODUCTIONS</p><h2>presents</h2><p class="tap">Tap to continue</p></div>
+<div class="gate" id="chooser"><p class="kick">NOW LOADING</p><h2>Phone or computer?</h2><div class="row"><button class="go" id="devPhone">Phone</button><button class="go" id="devComp">Computer</button></div></div>
+<script src="vendor/three.min.js"></script>
+<script src="shared/crew.js"></script><script src="table.js"></script><script src="view.js"></script><script src="audio.js"></script><script src="main.js"></script>
+<script>boot()</script>
+</body>
+</html>
