@@ -17,7 +17,7 @@ const CREW=[
 {"n":"Grav'el","q":"The smile stays on. You don't."},
 {"n":"Penut","q":"Yep. Yep. Yep."},
 {"n":"Reakez","q":"Fix the hair first. Then we fight."},
-{"n":"Budders","q":"Smooth as budder."},
+{"n":"Booty","q":"Smooth as Booty."},
 {"n":"Shooks","q":"Hat stays on. Shooks stays standing."},
 {"n":"Roberts","q":"Hold on, I dropped my radio. Again."},
 {"n":"Garcia","q":"Crackers says you should give up."},
