@@ -274,7 +274,7 @@ void main(){vec3 N=normalize(n),V=normalize(w-c==vec3(0.)?vec3(0,1,0):cameraPosi
   this.fm.uniforms.refl.value=this.Rf.texture;r.setRenderTarget(this.A);r.clear();r.render(this.sc,this.cam);r.render(this.dscene,this.dcam);
   let s=this.A;for(let i=0;i<this.bl.length;i++){const u=this.pD.uniforms;u.s.value=s.texture;u.p.value.set(1/s.width,1/s.height);u.f.value=i?0:1;this.pass(this.pD,this.bl[i]);s=this.bl[i];}
   for(let i=this.bl.length-2;i>=0;i--){const u=this.pU.uniforms;u.s.value=s.texture;u.b.value=this.bl[i].texture;u.p.value.set(1/s.width,1/s.height);this.pass(this.pU,this.up[i]);s=this.up[i];}
-  const u=this.pF.uniforms;u.s.value=this.A.texture;u.b.value=s.texture;u.t.value=t;u.asp.value=this.asp;this.fl2=max(0,(this.fl2||0)-dt*3);this.vh=(this.vh||0)+(((S.state!=='play'?.05:S.code&&S.code.id==='blue'?.45:S.y2k>0?.18:0)*(this.calm?.3:1))-(this.vh||0))*min(1,dt*4);u.vhs.value=this.vh;u.fl.value=this.calm?this.fl2*.01:this.fl2*.045;this.pass(this.pF,null);}
+  const u=this.pF.uniforms;u.s.value=this.A.texture;u.b.value=s.texture;u.t.value=t;u.asp.value=this.asp;this.fl2=max(0,(this.fl2||0)-dt*3);this.vh=0;u.vhs.value=0;/* VHS static effect DISABLED entirely at Rigo's order (Jan 1, 2027): the vhs uniform is forced to 0 in all paths — no rolling tracking band, no RGB split, no sparkle static in idle, Y2K BUG mode, the blue code, or anywhere else. */u.fl.value=this.calm?this.fl2*.01:this.fl2*.045;this.pass(this.pF,null);}
  flash(c,k=1){this.fl2=k;const q=lc(c);this.pF.uniforms.fc.value.set(q.r,q.g,q.b);}
 }
 const TAU2=PI*2;
