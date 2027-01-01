@@ -10,7 +10,7 @@ const CREW = [
   { id: 'tonmoya', name: 'Tonmoya', q: "Short arms, big heart. Can't reach the top shelf, CAN catch you.", h: .83, w: 1.05, ar: .68, hair: 'short', sk: '#e6b98f', hc: '#141012', ex: 'clipboard' },
   { id: 'nightman', name: 'Night Rayman', q: "You won't hear me coming. You'll hear me breathing, though. Cardio.", h: .88, w: 1.05, hair: 'edgar', glasses: 'thin', sk: '#c98d5e', hc: '#141012' },
   { id: 'bubblo', name: 'Bubblo', q: "These glasses aren't for style. Okay, they're a LITTLE for style.", h: 1, w: 1.05, hair: 'curly', glasses: 'thick', sk: '#f1c9a5', hc: '#6b3f22', ex: 'orangepack' },
-  { id: 'crystalballs', name: 'Crystal Balls', q: "Crystal Balls predicts... I'm gonna need a nap after this.", h: 1.08, w: 1.45, be: .9, hair: 'afro', glasses: 'shades', sk: '#8a5a3c', hc: '#1c1410', ex: 'chain ball' },
+  { id: 'crystalballs', name: 'Crystal Ball', q: "Crystal Ball predicts... I'm gonna need a nap after this.", h: 1.08, w: 1.45, be: .9, hair: 'afro', glasses: 'shades', sk: '#8a5a3c', hc: '#1c1410', ex: 'chain ball' },
   { id: 'rook', name: 'Bish-up', q: 'Every doorframe in this building fears me.', h: 1.27, w: 1.5, be: .5, hair: 'cornrows', sk: '#4a2c1d', hc: '#120c0a', ex: 'vest' },
   { id: 'pigeon', name: 'Pé-jôn', q: 'Pé-jôn has never lost a chase. Pé-jôn has lost a lot of sandwiches.', h: .93, w: 1.3, be: .8, hair: 'curly', sk: '#b98058', hc: '#111014', ex: 'kneepads' },
   { id: 'vazalah', name: 'Vazalah', q: "Two pairs of gloves, one pair of legs. Let's go.", h: 1.14, w: 1.15, be: .6, hair: 'short', beard: 'full', sk: '#b57a4c', hc: '#141012', ex: 'boxing' },
