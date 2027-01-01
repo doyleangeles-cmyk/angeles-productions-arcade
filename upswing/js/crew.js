@@ -17,7 +17,7 @@ const CREW = [
   { id: 'gravel', name: "Grav'el", q: "The smile stays on. You don't.", h: 1, w: 1.05, ch: 1.4, ar: 1.35, wa: .72, hair: 'short', sk: '#f1c9a5', hc: '#9a6f45', face: 'grin' },
   { id: 'penut', name: 'Penut', q: 'Yep. Yep. Yep.', h: 1.02, w: 1.08, hair: 'bald', nose: 1, sk: '#d9a77f', hc: '#d9a77f' },
   { id: 'rickyz', name: 'Reakez', q: 'Fix the hair first. Then we fight.', h: 1.11, w: 1.15, ch: 1.2, ar: 1.25, be: .55, hair: 'curtain', sk: '#c08a5e', hc: '#050505' },
-  { id: 'budders', name: 'Booty', q: 'Smooth as Booty.', h: 1.16, w: .86, hair: 'curly', sk: '#f1c9a5', hc: '#d9b45a' },
+  { id: 'budders', name: 'Budders', q: 'Smooth as budder.', h: 1.16, w: .86, hair: 'curly', sk: '#f1c9a5', hc: '#d9b45a' },
   { id: 'shooks', name: 'Shooks', q: 'Hat stays on. Shooks stays standing.', h: 1.2, w: 1.02, hair: 'curlycap', sk: '#f3d2b8', hc: '#b5482a' },
   { id: 'roberts', name: 'Roberts', q: 'Hold on, I dropped my radio. Again.', h: 1.02, w: 1.05, hair: 'balding', sk: '#efc8ab', hc: '#a8553a', ex: 'radiodrop' },
   { id: 'garcia', name: 'Garcia', q: 'Crackers says you should give up.', h: 1.15, w: 1.35, be: .95, hair: 'backcap', sk: '#b57a4c', hc: '#1a1210', ex: 'cat' },
