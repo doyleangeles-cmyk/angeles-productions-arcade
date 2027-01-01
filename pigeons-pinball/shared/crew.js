@@ -44,7 +44,7 @@ const CREW = [
   { id: 'tonmoya', name: 'Tonmoya', q: "Short arms, big heart. Can't reach the top shelf, CAN catch you.", h: .83, w: 1.05, ar: .68, hair: 'short', sk: '#e6b98f', hc: '#141012', ex: 'clipboard' },
   { id: 'nightman', name: 'Night Rayman', q: "You won't hear me coming. You'll hear me breathing, though. Cardio.", h: .88, w: 1.05, hair: 'edgar', glasses: 'thin', sk: '#c98d5e', hc: '#141012' },
   { id: 'bubblo', name: 'Bubblo', q: "These glasses aren't for style. Okay, they're a LITTLE for style.", h: 1, w: 1.05, hair: 'curly', glasses: 'thick', sk: '#f1c9a5', hc: '#6b3f22', ex: 'orangepack' },
-  { id: 'crystalballs', name: 'Crystal Balls', q: "Crystal Balls predicts... I'm gonna need a nap after this.", h: 1.08, w: 1.45, be: .9, hair: 'afro', glasses: 'shades', sk: '#8a5a3c', hc: '#1c1410', ex: 'chain ball' },
+  { id: 'crystalballs', name: 'Crystal Ball', q: "Crystal Ball predicts... I'm gonna need a nap after this.", h: 1.08, w: 1.45, be: .9, hair: 'afro', glasses: 'shades', sk: '#8a5a3c', hc: '#1c1410', ex: 'chain ball' },
   { id: 'rook', name: 'Bish-up', q: 'Every doorframe in this building fears me.', h: 1.27, w: 1.5, be: .5, hair: 'cornrows', sk: '#4a2c1d', hc: '#120c0a', ex: 'vest' },
   { id: 'pigeon', name: 'Pé-jôn', q: 'Pé-jôn has never lost a chase. Pé-jôn has lost a lot of sandwiches.', h: .93, w: 1.3, be: .8, hair: 'curly', sk: '#b98058', hc: '#111014', ex: 'kneepads' },
   { id: 'vazalah', name: 'Vazalah', q: "Two pairs of gloves, one pair of legs. Let's go.", h: 1.14, w: 1.15, be: .6, hair: 'short', beard: 'full', sk: '#b57a4c', hc: '#141012', ex: 'boxing' },
@@ -63,6 +63,7 @@ const CREW = [
   { id: 'chicken', name: 'Chicken', q: 'Who you calling chicken? ...Okay, fair.', h: .84, w: .95, hair: 'greaser', sk: '#c08a5e', hc: '#2a1c14' },
   { id: 'slater', name: 'Slater', q: "Hair's down. Gloves are on.", h: 1.16, w: 1.12, ch: 1.45, ar: 1.6, wa: .8, hair: 'shoulder', beard: 'short', sk: '#e1a882', hc: '#0e0b0a', ex: 'darkgloves' },
   { id: 'gorgie', name: 'Gorgie', q: 'Hey buddy! You doing okay? ...Sorry about this.', h: 1.27, w: 1.12, hair: 'short', sk: '#c08a5e', hc: '#1a1210', face: 'smile' },
+  { id: 'lee', name: 'Lee', q: 'Next year, kid. NEXT YEAR.', h: 1.02, w: .86, hair: 'short', beard: 'short', sk: '#e8c3a3', hc: '#f2efe8', face: 'smile' },
   { id: 'wolf', name: 'Vulpes', q: "I'm not mad. I'm... okay I'm a little mad. Who wants tacos?", h: 1.16, w: .88, hair: 'short', beard: 'tuft', stache: 'thin', sk: '#b07a4f', hc: '#0e0b0a', face: 'smirk' },
   { id: 'angeles', name: 'Angeles', q: 'It looks nice and calm today, want a donut?', h: 1.02, w: 1.3, be: .5, hair: 'cap', beard: 'boss', glasses: 'red', sk: '#d6a682', hc: '#5b4a3c', ex: 'windbreaker blackpack' }];
 
