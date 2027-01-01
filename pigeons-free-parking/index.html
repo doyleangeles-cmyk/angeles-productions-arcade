@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pigeon's Free Parking — starring Pé-jôn · Angeles Productions Arcade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='30' cy='30' r='16' fill='%239aa7b1'/%3E%3Ccircle cx='40' cy='20' r='9' fill='%23b6c2cc'/%3E%3Cpath d='M48 20l8 3-8 3z' fill='%23e4572e'/%3E%3Cpath d='M14 58c3-10 9-14 16-14s13 4 16 14z' fill='%231d2a44'/%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box; margin:0; padding:0}
+  :root{--ink:#263238; --sky:#2f7fc4; --sky2:#1d5a8f; --sun:#f4b942; --orange:#e4572e; --orange2:#c7431f; --navy:#1d2a44}
+  body{font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif; background:#e8f2fa; color:var(--ink); min-height:100vh;
+       background-image:radial-gradient(#cfe4f5 2.2px, transparent 2.3px); background-size:34px 34px}
+  .wrap{max-width:1060px; margin:0 auto; padding:18px 16px 40px}
+  .topbar{display:flex; justify-content:flex-start; margin-bottom:6px}
+  a.arcade{display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font-weight:800; letter-spacing:.04em;
+           padding:10px 18px; border-radius:999px; box-shadow:0 4px 0 #0d1526; font-size:15px}
+  a.arcade:active{transform:translateY(3px); box-shadow:0 1px 0 #0d1526}
+  .lights{margin:0 auto; max-width:880px}
+  .lights svg{width:100%; height:52px; display:block}
+  .ledge{max-width:1060px; margin:0 auto; height:16px; background:#b5522f; border-radius:4px 4px 0 0;
+         background-image:repeating-linear-gradient(90deg,transparent 0 62px, rgba(0,0,0,.18) 62px 66px)}
+  .sign{background:#fffdf6; border:6px solid var(--sky); border-top:0; border-radius:0 0 26px 26px; box-shadow:0 10px 0 rgba(38,50,56,.14);
+        text-align:center; padding:16px 14px 8px}
+  .sign h1{font-size:clamp(34px,7.4vw,68px); line-height:.98; font-family:'Arial Black','Trebuchet MS',sans-serif; color:var(--sky); text-shadow:3px 3px 0 #d3e7f7}
+  .sign h1 .alt{color:var(--orange); text-shadow:3px 3px 0 #fbd9c8}
+  .ribbon{display:inline-block; background:var(--sun); color:#5b4300; font-weight:900; letter-spacing:.14em;
+          padding:7px 18px; border-radius:999px; margin-top:10px; font-size:clamp(13px,2.6vw,17px); box-shadow:0 3px 0 #d19a26}
+  .hero{display:flex; justify-content:center; margin-top:2px}
+  .hero img{width:min(470px,94vw); height:auto; display:block}
+  .tagline{text-align:center; font-size:clamp(15px,2.8vw,19px); font-weight:700; color:#4d6a80; margin:12px auto 20px; max-width:56ch}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px}
+  .cab{background:#fff; border:4px solid #263238; border-radius:20px; overflow:hidden; box-shadow:0 8px 0 rgba(38,50,56,.16); display:flex; flex-direction:column}
+  .cab .marquee{padding:14px 16px 10px; color:#fff}
+  .cab h3{font-family:'Arial Black','Trebuchet MS',sans-serif; font-size:21px; line-height:1.1}
+  .cab .sub{font-weight:800; font-size:13.5px; opacity:.92; margin-top:3px}
+  .m-chase{background:linear-gradient(135deg,#1d4e6e,#3d8bfd)} .m-pinball{background:linear-gradient(135deg,#141433,#3b1d5e)}
+  .cab-screen img{width:100%; aspect-ratio:16/10; object-fit:cover; display:block}
+  .deck{display:flex; align-items:center; gap:10px; padding:12px 16px 4px}
+  .ptext{font-weight:800; font-size:14px; color:#4d6a80}
+  a.play{margin-left:auto; background:var(--orange); color:#fff; text-decoration:none; font-weight:900; letter-spacing:.05em;
+         padding:11px 22px; border-radius:999px; box-shadow:0 4px 0 var(--orange2); font-size:16px}
+  a.play:active{transform:translateY(3px); box-shadow:0 1px 0 var(--orange2)}
+  .desc{padding:8px 16px 14px; font-size:15px; line-height:1.45}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+  .tag{background:#eef5fb; border:2px solid var(--sky); color:#1d5a8f; border-radius:999px; padding:2px 10px; font-size:12.5px; font-weight:800}
+  .play-count{padding:0 16px 14px; font-size:12.5px; font-weight:800; color:#90a4ae}
+  .foot{text-align:center; margin-top:26px; font-weight:700; color:#78909c; font-size:14.5px}
+  .foot .arcade{margin-top:12px}
+  #modeChooser{position:fixed; inset:0; background:rgba(20,24,30,.72); display:none; align-items:center; justify-content:center; z-index:50; padding:16px}
+  #modeChooser.open{display:flex}
+  .mc-card{background:#fff; border-radius:20px; border:4px solid #263238; max-width:420px; width:100%; padding:22px; text-align:center; box-shadow:0 12px 0 rgba(0,0,0,.3)}
+  .mc-card h2{font-family:'Arial Black','Trebuchet MS',sans-serif; font-size:20px; margin-bottom:4px}
+  .mc-card p{font-weight:700; color:#4d6a80; margin-bottom:16px}
+  .mc-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+  .mc-row button{font:inherit; font-weight:900; border:0; cursor:pointer; padding:12px 20px; border-radius:999px; background:var(--sky); color:#fff; box-shadow:0 4px 0 var(--sky2)}
+  .mc-row button.alt{background:#eceff1; color:#263238; box-shadow:0 4px 0 #b0bec5}
+  #mcStatus{margin-top:12px; font-weight:900; color:var(--sky); min-height:1.2em}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a class="arcade" href="../">← Return to Arcade</a></div>
+
+  <div class="lights" aria-hidden="true"><svg viewBox="0 0 880 52" preserveAspectRatio="none"><path d="M0 6 Q 440 52 880 6" stroke="#8a5a2b" stroke-width="3" fill="none"/><g>
+    <circle cx="70" cy="17" r="7" fill="#f4b942"/><circle cx="150" cy="24" r="7" fill="#ef6f6c"/><circle cx="235" cy="30" r="7" fill="#7fd1e8"/><circle cx="320" cy="34" r="7" fill="#f4b942"/><circle cx="405" cy="36" r="7" fill="#ef6f6c"/><circle cx="490" cy="36" r="7" fill="#7fd1e8"/><circle cx="575" cy="33" r="7" fill="#f4b942"/><circle cx="660" cy="29" r="7" fill="#ef6f6c"/><circle cx="745" cy="23" r="7" fill="#7fd1e8"/><circle cx="822" cy="16" r="7" fill="#f4b942"/></g></svg></div>
+  <div class="ledge" aria-hidden="true"></div>
+
+  <div class="sign">
+    <h1>PIGEON'S <span class="alt">FREE PARKING</span></h1>
+    <div class="ribbon">★ STARRING PÉ-JÔN ★</div>
+    <div class="hero"><img src="pejon.jpg" alt="Pé-jôn, a short, wide security guard with curly black hair and kneepads, sitting on a rooftop ledge holding a sandwich, with two pigeons and a Free Parking sign"></div>
+  </div>
+
+  <p class="tagline">Pé-jôn has never lost a chase. Pé-jôn has lost a lot of sandwiches. Both of his games park here now — pick one and come on up.</p>
+
+  <section class="grid" aria-label="Pé-jôn games">
+
+    <article class="cab">
+      <div class="marquee m-chase"><h3>NEVER LOST A CHASE</h3><p class="sub">Pé-jôn vs. the Gull</p></div>
+      <div class="cab-screen"><img src="../shots/never-lost-a-chase.jpg" alt="Never Lost a Chase screenshot" loading="lazy"></div>
+      <div class="deck"><span class="ptext">🕹️ 1 Player</span>
+        <a class="play" href="../never-lost-a-chase/" data-count-slug="never-lost-a-chase" target="_blank" rel="noopener"><span>▶ PLAY</span></a></div>
+      <div class="desc"><p>A seagull stole Pé-jôn's New Year's lunch. He straps on homemade wings and chases it from a Bakersfield rooftop all the way to the Pacific — seven places, seven sandwich pieces, one very hungry guard. Drag to steer, dive for speed, tap to flap. Pé-jôn has never lost a chase.</p>
+        <div class="tags"><span class="tag">3D flight</span><span class="tag">Chase</span><span class="tag">Starring Pé-jôn</span></div></div>
+      <div class="play-count"><span data-play-counter="never-lost-a-chase">▶ PLAYS <b data-pc-num>–</b></span></div>
+    </article>
+
+    <article class="cab">
+      <div class="marquee m-pinball"><h3>PIGEON'S PINBALL</h3><p class="sub">3D Pinball · Two-Level Table</p></div>
+      <div class="cab-screen"><img src="../shots/pigeons-pinball.jpg" alt="Pigeon's Pinball screenshot" loading="lazy"></div>
+      <div class="deck"><span class="ptext">🕹️ 1 Player</span>
+        <a class="play" href="../pigeons-pinball/" data-count-slug="pigeons-pinball" target="_blank" rel="noopener"><span>▶ PLAY</span></a></div>
+      <div class="desc"><p>One guard, one unholy Civic. Pé-jôn rides the sunroof of a possessed blue Civic atop a two-level neon table — answer the pager, work the Garage missions, clock in all 32 guards, and ram the Civic for multiball.</p>
+        <div class="tags"><span class="tag">3D pinball</span><span class="tag">32 guards</span><span class="tag">Multiball</span></div></div>
+      <div class="play-count"><span data-play-counter="pigeons-pinball">▶ PLAYS <b data-pc-num>–</b></span></div>
+    </article>
+
+  </section>
+
+  <p class="foot">New Pé-jôn games park at Free Parking first.<br>
+  <a class="arcade" href="../">← Return to Arcade</a></p>
+</div>
+
+<div id="modeChooser" role="dialog" aria-modal="true" aria-labelledby="mcGame">
+  <div class="mc-card">
+    <h2 id="mcGame">Arcade Game</h2>
+    <p>How are you playing?</p>
+    <div class="mc-row">
+      <button id="mcPhone" type="button">📱 Phone</button>
+      <button id="mcPc" type="button">🖥️ Computer</button>
+      <button id="mcCancel" class="alt" type="button">Cancel</button>
+    </div>
+    <div id="mcStatus"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var NS='angeles-productions-arcade', API='https://abacus.jasoncameron.dev';
+  function fmt(n){ return n>=1000 ? (n/1000).toFixed(1).replace(/\.0$/,'')+'k' : String(n) }
+  document.querySelectorAll('[data-play-counter]').forEach(function(el){
+    var slug=el.getAttribute('data-play-counter'), num=el.querySelector('[data-pc-num]');
+    fetch(API+'/get/'+NS+'/'+slug).then(function(r){ return r.json() }).then(function(j){
+      if(num) num.textContent=fmt(j && typeof j.value==='number' ? j.value : 0);
+    }).catch(function(){ if(num) num.textContent='0' });
+  });
+  var chooser=document.getElementById('modeChooser'), mcGame=document.getElementById('mcGame'), mcStatus=document.getElementById('mcStatus'), pending=null;
+  function countPlay(slug){ if(!slug) return; try{ fetch(API+'/hit/'+NS+'/'+slug,{keepalive:true}).catch(function(){}) }catch(e){} var chip=document.querySelector('[data-play-counter="'+slug+'"] [data-pc-num]'); if(chip){ var cur=parseInt(chip.textContent,10); if(!isNaN(cur)) chip.textContent=fmt(cur+1) } }
+  function openChooser(a){ pending={ href:a.getAttribute('href'), slug:a.getAttribute('data-count-slug') }; var art=a.closest('article'); var t=art?art.querySelector('h3'):null; mcGame.textContent= t? t.textContent : 'Arcade Game'; mcStatus.textContent=''; chooser.classList.add('open') }
+  function launch(mode){ if(!pending) return; countPlay(pending.slug); mcStatus.textContent='LOADING…'; var url=pending.href+(pending.href.indexOf('?')>=0?'&':'?')+'mode='+mode; window.open(url,'_blank','noopener'); setTimeout(function(){ chooser.classList.remove('open'); pending=null },450) }
+  document.querySelectorAll('a.play').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); openChooser(a) }) });
+  document.getElementById('mcPc').addEventListener('click',function(){ launch('pc') });
+  document.getElementById('mcPhone').addEventListener('click',function(){ launch('mobile') });
+  document.getElementById('mcCancel').addEventListener('click',function(){ chooser.classList.remove('open'); pending=null });
+  chooser.addEventListener('click',function(e){ if(e.target===chooser){ chooser.classList.remove('open'); pending=null } });
+})();
+</script>
+</body></html>
