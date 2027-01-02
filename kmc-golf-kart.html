@@ -263,6 +263,17 @@ body.touch #spd{right:auto;left:50%;transform:translateX(-50%);bottom:2cqh}
   .det{padding:8px;gap:4px}
 }
 @media(max-width:640px){.onlobby,.roomgrid,.scgrid{grid-template-columns:minmax(0,1fr)}.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.selwrap{grid-template-columns:minmax(0,1fr)}.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{display:none}}
+/* stuck-start fix 2027-01-01: in the stacked single-column layout the select screen's content is
+   taller than the screen, but #select can never scroll (the flex-clamped .selwrap keeps its
+   scrollHeight equal to its height), which stranded the Back / Let's ride row below the fold on
+   phones — the owner got stuck on Step 1 with no way forward. Pin that row to the bottom of the
+   select screen so it is always visible and tappable; reserve space so it never covers the stats. */
+@media(max-width:640px){
+ #select{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ #select .det{position:static}
+ #select .det .row{position:absolute;left:0;right:0;bottom:0;margin:0!important;z-index:20;flex-wrap:nowrap;padding:10px max(12px,3.5cqw) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(22,30,31,.97),rgba(8,12,12,.99));border-top:2px solid rgba(231,185,74,.4)}
+ #select .det .row .btn{flex:1}
+}
 @media(prefers-reduced-motion:reduce){#game.shake,#speedfx.on,.logo h1,.stagebox canvas,#intro .tap{animation:none}#intro *{animation-duration:.01s!important;animation-delay:0s!important}.scr.on,#msg.on{animation:none}}
 </style></head><body>
 <div id="rot">Turn your phone sideways for the full screen.</div>
@@ -477,7 +488,7 @@ const CREW=[
 {id:'tonmoya',name:'Tonmoya',skin:'#e6b98f',hc:'#141012',hair:'short',w:1.05,h:.83,kart:'#ff7ab0',spd:1.08,pow:.95,size:.84,quote:'Short arms, big heart. Can’t reach the top shelf, CAN catch you.',lines:["I'm small but I'm FURIOUS."]},
 {id:'nightman',name:'Night Rayman',skin:'#c98d5e',hc:'#141012',hair:'edgar',glasses:'thin',w:1.05,h:.88,kart:'#27346e',spd:1,pow:1,size:.9,quote:'You won’t hear me coming. You’ll hear me breathing, though. Cardio.',lines:['NIGHTMAN! Sneaky and mean! Also very good at cardio.']},
 {id:'bubblo',name:'Bubblo',skin:'#f1c9a5',hc:'#6b3f22',hair:'curly',glasses:'thick',pack:'#ffb020',w:1.05,h:1,kart:'#ffb020',spd:.95,pow:.95,size:1,quote:'These glasses aren’t for style. Okay, they’re a LITTLE for style.',lines:["Bubblo's on the case."]},
-{id:'cb',name:'Crystal Balls',skin:'#8a5a3c',hc:'#1c1410',hair:'afro',shades:1,pick:1,chain:1,suit:'#5b2d8e',belly:.9,w:1.4,h:1.08,kart:'#7a3fc0',spd:.85,pow:1.1,size:1.1,quote:'Crystal Balls predicts... I’m gonna need a nap after this.',lines:['Crystal Balls CALLED it! Check the tape!']},
+{id:'cb',name:'Crystal Ball',skin:'#8a5a3c',hc:'#1c1410',hair:'afro',shades:1,pick:1,chain:1,suit:'#5b2d8e',belly:.9,w:1.4,h:1.08,kart:'#7a3fc0',spd:.85,pow:1.1,size:1.1,quote:'Crystal Ball predicts... I’m gonna need a nap after this.',lines:['Crystal Ball CALLED it! Check the tape!']},
 {id:'rook',name:'Bish-up',skin:'#4a2c1d',hc:'#120c0a',hair:'cornrows',vest:1,belly:.5,w:1.45,h:1.27,kart:'#4a5560',spd:.7,pow:1.25,size:1.25,quote:'Every doorframe in this building fears me.',lines:['Big man, big mop, big mess.']},
 {id:'pigeon',name:'Pé-jôn',skin:'#b98058',hc:'#111014',hair:'curly',belly:.8,w:1.3,h:.93,kart:'#9aa3ad',spd:1.12,pow:.95,size:.92,quote:'Pé-jôn has never lost a chase. Pé-jôn has lost a lot of sandwiches.',lines:['Coo coo, clean-up crew!']},
 {id:'vazalah',name:'Vazalah',skin:'#b57a4c',hc:'#141012',hair:'short',beard:'full',gloves:'#d8262b',belly:.6,w:1.15,h:1.14,kart:'#d8262b',spd:1.05,pow:1.08,size:1.1,quote:'Two pairs of gloves, one pair of legs. Let’s go.',lines:["I've seen worse. Not much worse."]},
@@ -485,7 +496,7 @@ const CREW=[
 {id:'yeppin',name:'Penut',skin:'#d9a77f',hc:'#d9a77f',hair:'bald',nose:1,w:1.08,h:1.02,kart:'#1f9a90',spd:1,pow:1,size:1.02,quote:"Yep. Yep. Yep.",lines:['The nose knows.']},
 {id:'rickyz',name:'Reakez',skin:'#c08a5e',hc:'#050505',hair:'curtain',belly:.55,w:1.15,h:1.11,kart:'#12a150',spd:.95,pow:1.1,size:1.11,quote:'Fix the hair first. Then we fight.',lines:['Z for zero chill.']},
 {id:'angeles',name:'Angeles',skin:'#d6a682',hc:'#5b4a3c',hair:'cap',beard:'gray',glasses:'red',wb:1,pack:'#0a0a0c',packText:1,belly:.5,w:1.2,h:1.02,kart:'#141414',spd:.95,pow:1.1,size:1.02,quote:'It looks nice and calm today, want a donut?',lines:['YEAHHH!','Free donut. Chaos tax.']},
-{id:'budders',name:'Budders',skin:'#f1c9a5',hc:'#d9b45a',hair:'curly',w:.9,h:1.16,kart:'#f5d76e',spd:1.12,pow:.92,size:1.1,quote:'Smooth as budder.',lines:['Smooth as budder.','Skinny means I fit through the gap. You don\'t.','Curls stay bouncy, hands stay quick.']},
+{id:'budders',name:'Booty',skin:'#f1c9a5',hc:'#d9b45a',hair:'curly',w:.9,h:1.16,kart:'#f5d76e',spd:1.12,pow:.92,size:1.1,quote:'Smooth as Booty.',lines:['Smooth as Booty.','Skinny means I fit through the gap. You don\'t.','Curls stay bouncy, hands stay quick.']},
 {id:'shooks',name:'Shooks',skin:'#f3d2b8',hc:'#b5482a',hair:'cap',capCurls:1,w:1.02,h:1.2,kart:'#9c3d2a',spd:.98,pow:1.05,size:1.18,quote:'Hat stays on. Shooks stays standing.',lines:['Hat stays on. Shooks stays standing.',"You're shook. I can tell.",'The curls are natural. The attitude too.']},
 {id:'roberts',name:'Roberts',skin:'#efc8ab',hc:'#a8553a',hair:'balding',old:1,w:1.05,h:1.02,kart:'#6b8e3a',spd:.7,pow:1,size:1.02,quote:'Hold on, I dropped my radio. Again.',lines:['Hold on, I dropped my radio. Again.',"What? Say again? My radio's on the floor.","I've been on this post since before you were born, kid."]},
 {id:'garcia',name:'Garcia',skin:'#b57a4c',hc:'#1a1210',hair:'backcap',cat:1,belly:.95,w:1.35,h:1.15,kart:'#3a7d9a',spd:.85,pow:1.15,size:1.15,quote:'Crackers says you should give up.',lines:['Crackers says you should give up.',"Don't touch the cat. The cat touches YOU.","He's not in the way. He's on duty."]},
@@ -743,7 +754,7 @@ const PEDT={nurse:{top:'#3fb5a3',bot:'#3fb5a3',cap:'#3fb5a3'},doctor:{top:'#f4f6
 const PSKIN=['#f1c9a5','#c98d5e','#6b4430'],PHAIR=['#3a2416','#141012','#6b4a2e'];
 const PEDN={nurse:'Charge nurse',doctor:'Dr. Somebody',patient:'Patient',visitor:'Visitor',janitor:'EVS',guard:'Security'};
 const PEDL={nurse:["I'm writing you UP!","I JUST charted that!","Twelve-hour shift for THIS?"],doctor:["I'm a DOCTOR, not a speed bump!","Somebody page ortho. For me."],patient:["I came in for a COUGH!","Is this covered by my insurance?!"],visitor:["I'm just here to see my tía!","Where is the cafeteria?!"],janitor:["I JUST MOPPED THAT!","Wet floor, man! WET FLOOR!"],guard:["Hey! That's MY golf cart move!","Code Gray! Code Gray!"]};
-const CBL=["Crystal Balls predicts... an incident report.","Somebody call Ortho! And Risk Management!","That's gonna be a long ER wait, baby!","Bonk! Walk it off, you're in a hospital!"];
+const CBL=["Crystal Ball predicts... an incident report.","Somebody call Ortho! And Risk Management!","That's gonna be a long ER wait, baby!","Bonk! Walk it off, you're in a hospital!"];
 function mkPed(ty,sk){const d=PEDT[ty],top=d.top||['#d8262b','#f2b632','#7a3fc0'][sk],skin=PSKIN[sk];return mk(10,22,g=>{
  g.fillStyle=d.bot;g.fillRect(2.6,14,2,7);g.fillRect(5.4,14,2,7);g.fillStyle='#222';g.fillRect(2.2,20.6,2.6,1.4);g.fillRect(5.2,20.6,2.6,1.4);
  g.fillStyle=top;rr(g,1.5,7,7,d.coat||d.gown?11:8,2);g.fill();
@@ -1104,7 +1115,7 @@ function loadRace(){MODE=null;$('#hud').classList.remove('mode');
  const T=TRACKS[cup.tracks[cup.i]];show('loading');$('#loadName').textContent=`Race ${cup.i+1} of ${cup.tracks.length}: ${T.name}`;
  setTimeout(()=>{TR=buildTrack(T);setupRace();show(null);$('#hud').classList.add('on');document.body.classList.add('inrace');
   state='count';countT=4.6;paused=false;msg(T.name,`Race ${cup.i+1} of ${cup.tracks.length} · ${CCS[ccSel].n}`,1.5);
-  setTimeout(()=>{if(state==='count')say(cup.i===0?"Welcome to swing shift at Kern County Medical! Eight karts, a hundred problems. Let's GO!":pickA(["Back on the clock, baby! Crystal Balls predicts... chaos.","Fresh track, same crew. Somebody's getting written up.","Angeles is watching. Angeles is ALWAYS watching."]),'Crystal Ball',true)},300);
+  setTimeout(()=>{if(state==='count')say(cup.i===0?"Welcome to swing shift at Kern County Medical! Eight karts, a hundred problems. Let's GO!":pickA(["Back on the clock, baby! Crystal Ball predicts... chaos.","Fresh track, same crew. Somebody's getting written up.","Angeles is watching. Angeles is ALWAYS watching."]),'Crystal Ball',true)},300);
   musicStart(T.root)},60)}
 
 /* ---------------- physics ---------------- */
@@ -1132,10 +1143,10 @@ function drive(r,I,dt){
 function move(r,dt){r.x=clamp(r.x+Math.cos(r.mv)*r.spd*dt,12,TS-12);r.y=clamp(r.y+Math.sin(r.mv)*r.spd*dt,12,TS-12)}
 function trackProg(r){const P=TR.P,N=TR.N;let best=1e18,bi=r.idx;for(let k=-25;k<=50;k++){const i=(r.idx+k+N)%N,dx=P[i][0]-r.x,dy=P[i][1]-r.y,d=dx*dx+dy*dy;if(d<best){best=d;bi=i}}
  const d=bi-r.idx;if(d<-N/2)r.lap++;else if(d>N/2)r.lap--;r.idx=bi;r.dist=Math.sqrt(best);r.prog=r.lap+bi/N;
- if(r.lap>r.maxLap){r.maxLap=r.lap;if(state!=='attract'&&!MODE&&r===player&&r.lap>0&&r.lap<LAPS){sfx('lap');if(r.lap===LAPS-1){msg('FINAL LAP!','',1.6);say(pickA(["FINAL LAP, baby! Crystal Balls predicts... somebody cries.","Last lap! Hold your radio, hold your bladder!"]),'Crystal Ball',true)}else msg(`LAP ${r.lap+1}`,'',1.1)}}
+ if(r.lap>r.maxLap){r.maxLap=r.lap;if(state!=='attract'&&!MODE&&r===player&&r.lap>0&&r.lap<LAPS){sfx('lap');if(r.lap===LAPS-1){msg('FINAL LAP!','',1.6);say(pickA(["FINAL LAP, baby! Crystal Ball predicts... somebody cries.","Last lap! Hold your radio, hold your bladder!"]),'Crystal Ball',true)}else msg(`LAP ${r.lap+1}`,'',1.1)}}
  if(state!=='attract'&&!MODE&&!r.finished&&r.lap>=LAPS){r.finished=true;r.ftime=raceT;if(r===player)playerFinish()}}
 function playerFinish(){state='post';postT=0;player.cpu=true;player.drift=0;const pos=standings().indexOf(player);sfx('fin');msg('FINISH!',ORD[pos]+' place',3);
- say(pos===0?'Crystal Balls CALLED it! Check the tape! Don’t actually check the tape.':pos<3?'On the podium! Angeles says that’s worth a donut.':pos<6?'Middle of the pack. Sarge has seen worse. Not much worse.':'Back of the line. Sarge says you’re on nights forever.','Crystal Ball',true)}
+ say(pos===0?'Crystal Ball CALLED it! Check the tape! Don’t actually check the tape.':pos<3?'On the podium! Angeles says that’s worth a donut.':pos<6?'Middle of the pack. Sarge has seen worse. Not much worse.':'Back of the line. Sarge says you’re on nights forever.','Crystal Ball',true)}
 function standings(){return[...racers].sort((a,b)=>a.finished&&b.finished?a.ftime-b.ftime:a.finished?-1:b.finished?1:b.prog-a.prog)}
 function ai(r,dt){
  const P=TR.P,N=TR.N;r.laneT-=dt;if(r.laneT<0){r.laneT=1.5+Math.random()*2.5;r.lane=(Math.random()*2-1)*RW*.3}
@@ -1230,7 +1241,7 @@ function update(dt){
  kartHits();updateShots(dt);if(peds.length)updPeds(dt);if(MODE&&state==='race')modeTick(dt);
  for(const b of TR.boxes)if(b.t>0)b.t-=dt;
  const ord=standings();ord.forEach((r,i)=>r.pos=i);
- if(ord[0]!==leader&&raceT>5&&state==='race'&&!MODE){leader=ord[0];if(leader===player)say(pickA(['Look who’s in FIRST! Crystal Balls saw this coming. Gas station license, baby.','You’re in the lead! Don’t eat any donuts.']));else say(`${leader.c.name} takes the lead! "${pickA(leader.c.lines)}"`)}
+ if(ord[0]!==leader&&raceT>5&&state==='race'&&!MODE){leader=ord[0];if(leader===player)say(pickA(['Look who’s in FIRST! Crystal Ball saw this coming. Gas station license, baby.','You’re in the lead! Don’t eat any donuts.']));else say(`${leader.c.name} takes the lead! "${pickA(leader.c.lines)}"`)}
  else if(ord[0]!==leader)leader=ord[0];
  if(state==='attract'){camDirector(dt);partsUpd(dt);return}
  camFollow(dt,false);partsUpd(dt);hud();
@@ -1352,7 +1363,7 @@ transport:{name:'Patient Transport',tag:'Pick up · deliver · no bumps',track:3
  update(M){player.score=M.del;const d=this.tgt(M),p=TR.P[d.i];if(Math.hypot(player.x-p[0],player.y-p[1])>=40)return;const N=TR.N;
   if(M.phase==='pickup'){M.phase='deliver';M.comfort=3;M.dest=pickA(M.depts.filter(x=>{const g=Math.abs(x.i-d.i);return Math.min(g,N-g)>N/4}));M.t+=5;msg('PICKED UP!',`Take ${M.who} to ${M.dest.name}`,1.8);sfx('box');floatTxt(player.x,player.y,'+5s','#9fe0d8')}
   else{const st=Math.max(1,Math.round(M.comfort)),bonus=8+st*3;M.del++;M.stars+=st;M.t+=bonus;msg('DELIVERED!',`${'★'.repeat(st)}${'☆'.repeat(3-st)}  +${bonus}s`,1.6);sfx('lap');floatTxt(player.x,player.y,`+${bonus}s`,'#9fe0d8');
-   say(st===3?pickA(['Smooth as budder! Five-star ride.','That patient barely spilled their jello!']):st===2?"Little bumpy. They'll live.":`${M.who} is filing a complaint.`,'Crystal Ball',true);
+   say(st===3?pickA(['Smooth as Booty! Five-star ride.','That patient barely spilled their jello!']):st===2?"Little bumpy. They'll live.":`${M.who} is filing a complaint.`,'Crystal Ball',true);
    M.phase='pickup';M.who=pickA(PATNAMES);M.pick=pickA(M.depts.filter(x=>x!==d))}},
  jostle(M,amt){if(M.phase!=='deliver')return;M.comfort=Math.max(0,M.comfort-amt);floatTxt(player.x,player.y,'OW!','#ff8a7a');if(M.comfort<=0&&!M.moan){M.moan=1;say(`${M.who}: "I'm gonna be SICK!"`,'Patient',true);setTimeout(()=>M.moan=0,4000)}},
  onBonk(M){this.jostle(M,.5)},onHit(M,r){if(r===player)this.jostle(M,1)},
