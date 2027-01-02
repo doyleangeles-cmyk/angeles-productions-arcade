@@ -998,6 +998,160 @@
       .table-log p{ margin:0 0 4px; }
       .table-log p:first-child{ color:#ffe45e; font-weight:700; }
       .leave-row{ text-align:center; padding:8px 0 44px; }
+      /* ---------- POKER — WSOP broadcast over the painted tables ----------
+         The table itself is a PAINTING (assets/poker-table-*.webp, one per
+         variant: Hold'em green, Omaha royal blue, Draw burgundy, Stud
+         charcoal-purple) — an empty oval racetrack seen from the hero's
+         seat, Angeles Productions emblem in the felt. Every live element
+         (seat medallions, hole cards, bet stacks, community cards, pot,
+         winner banner, hero lower-third) is composited OVER the painting
+         at measured % positions, like the cabinet screens on their art. */
+      .table-stage{ position:relative; }
+      .table-stage.poker-stage{ margin-top:16px; margin-bottom:196px; }
+      .table-stage.poker-stage .table-art{
+        margin-top:0; aspect-ratio:16/10; object-fit:cover; object-position:50% 88%;
+        border-radius:22px;
+      }
+      .seats-row.poker-seats{
+        position:absolute; z-index:3; top:0; left:0; right:0;
+        aspect-ratio:16/10; display:block; padding:0; pointer-events:none;
+      }
+      .pk-seat{
+        position:absolute; transform:translate(-50%,-50%);
+        width:19.5%; min-width:0; text-align:center; pointer-events:none;
+      }
+      .pk-seat.folded{ opacity:.45; }
+      .pk-avatar{
+        position:relative; width:46px; height:46px; margin:0 auto; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        font-weight:900; font-size:16px; color:#fff; text-shadow:1px 1px 0 rgba(0,0,0,.55);
+        border:3px solid #e9d9a0; box-shadow:0 4px 10px rgba(0,0,0,.6), 0 0 0 2px rgba(0,0,0,.45);
+      }
+      .pk-seat.turn .pk-avatar{ border-color:#ffe45e; box-shadow:0 0 18px rgba(255,228,94,.95), 0 4px 10px rgba(0,0,0,.6); }
+      .pk-seat.winner .pk-avatar{ border-color:#ffe45e; box-shadow:0 0 22px rgba(255,228,94,1), 0 4px 10px rgba(0,0,0,.6); }
+      .pk-dealer{
+        position:absolute; right:-9px; bottom:-4px; width:20px; height:20px; line-height:20px;
+        border-radius:50%; background:#fff; color:#111; font-size:11px; font-weight:900;
+        border:2px solid #8a6d1f; box-shadow:0 2px 5px rgba(0,0,0,.55); text-align:center;
+      }
+      .pk-plate{
+        margin-top:4px; background:rgba(8,3,18,.88); border:1.5px solid rgba(212,175,55,.85);
+        border-radius:9px; padding:3px 5px 4px; box-shadow:0 4px 9px rgba(0,0,0,.55);
+      }
+      .pk-seat-name{ font-weight:800; font-size:12.5px; line-height:1.15; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .pk-seat-stack{ font-family:ui-monospace,"Courier New",monospace; color:#ffe45e; font-weight:800; font-size:11.5px; line-height:1.25; }
+      .pk-seat-cards{ margin-top:4px; display:flex; flex-wrap:nowrap; gap:0; justify-content:center; }
+      .pk-seat-cards .pcard.small{ width:19px; height:27px; font-size:9.5px; border-radius:4px; border-width:1.5px; box-shadow:0 2px 4px rgba(0,0,0,.5); flex:0 0 auto; }
+      .pk-seat-cards .pcard.small + .pcard.small{ margin-left:-7px; }
+      .pk-seat-cards .pcard.small .suit{ font-size:10px; }
+      .pk-handlabel{
+        display:inline-block; margin-top:3px; background:#ffe45e; color:#231a00;
+        font-weight:900; font-size:10.5px; border-radius:999px; padding:2px 8px;
+        box-shadow:0 2px 6px rgba(0,0,0,.55); white-space:nowrap;
+      }
+      .pk-seat-status{ display:block; margin-top:3px; font-size:10.5px; font-weight:800; color:#ffe9b0; text-shadow:0 1px 4px rgba(0,0,0,.95); }
+      .pk-betstack{
+        position:absolute; transform:translate(-50%,-50%); z-index:2; text-align:center; pointer-events:none;
+      }
+      .pk-chips{ position:relative; width:26px; height:20px; margin:0 auto; }
+      .pk-chips i{
+        position:absolute; left:0; width:26px; height:9px; border-radius:50%;
+        background:radial-gradient(ellipse at 50% 40%, #ff8fa3, #d21f3c 70%);
+        border:2px dashed rgba(255,255,255,.85); box-shadow:0 2px 3px rgba(0,0,0,.5);
+      }
+      .pk-chips i:nth-child(1){ bottom:0; } .pk-chips i:nth-child(2){ bottom:5px; background:radial-gradient(ellipse at 50% 40%, #9fd0ff, #1c5fd6 70%); } .pk-chips i:nth-child(3){ bottom:10px; }
+      .pk-bet-amt{
+        display:inline-block; margin-top:1px; background:rgba(8,3,18,.9); color:#ffe45e;
+        font-family:ui-monospace,"Courier New",monospace; font-weight:800; font-size:11px;
+        border:1px solid rgba(212,175,55,.8); border-radius:999px; padding:1px 7px;
+      }
+      .felt-board.poker-board{
+        position:absolute; z-index:4; top:0; left:0; right:0; aspect-ratio:16/10;
+        margin-top:0; background:none; border:0; border-radius:0; box-shadow:none;
+        padding:0; pointer-events:none;
+      }
+      .pk-status{
+        position:absolute; top:8px; left:50%; transform:translateX(-50%);
+        font-family:"Press Start 2P", monospace; font-size:11px; line-height:1.6; text-align:center;
+        color:#ffe45e; background:rgba(8,3,18,.88); border:1.5px solid rgba(212,175,55,.85);
+        border-radius:999px; padding:7px 16px; white-space:nowrap; max-width:96%;
+        text-shadow:0 0 8px rgba(255,211,25,.4); box-shadow:0 4px 12px rgba(0,0,0,.55);
+      }
+      .pk-banner{
+        position:absolute; top:27%; left:50%; transform:translateX(-50%) rotate(-1.2deg);
+        width:max-content; max-width:97%; text-align:center;
+        font-family:"Press Start 2P", monospace; font-size:clamp(11px,2.6vw,17px); line-height:1.65;
+        color:#231a00; background:linear-gradient(180deg,#fff3b0,#ffd319 55%,#d4af37);
+        border:3px solid #8a6d1f; border-radius:12px; padding:10px 18px;
+        box-shadow:0 0 0 3px rgba(8,3,18,.65), 0 10px 26px rgba(0,0,0,.65), 0 0 30px rgba(255,211,25,.5);
+      }
+      .pk-board-cards{
+        position:absolute; top:43%; left:50%; transform:translate(-50%,-50%);
+        display:flex; gap:7px; justify-content:center; align-items:center; flex-wrap:nowrap;
+      }
+      .pk-board-cards .pcard{ box-shadow:0 6px 14px rgba(0,0,0,.55); }
+      .pk-board-note{
+        position:absolute; top:43%; left:50%; transform:translate(-50%,-50%); width:max-content; max-width:92%;
+        color:#eafff2; font-weight:700; font-size:14.5px; text-align:center;
+        background:rgba(8,3,18,.72); border-radius:999px; padding:6px 16px; text-shadow:0 1px 4px rgba(0,0,0,.8);
+      }
+      .pk-pot{
+        position:absolute; top:60%; left:50%; transform:translateX(-50%);
+        font-family:ui-monospace,"Courier New",monospace; font-weight:900;
+        font-size:clamp(19px,4.6vw,30px); letter-spacing:.06em; color:#fff; white-space:nowrap;
+        background:rgba(8,3,18,.85); border:2px solid #d4af37; border-radius:999px; padding:5px 20px 7px;
+        box-shadow:0 6px 16px rgba(0,0,0,.6), 0 0 22px rgba(255,211,25,.3);
+      }
+      .pk-pot b{ color:#ffe45e; }
+      .pk-hero{
+        position:absolute; left:50%; bottom:0; transform:translate(-50%, 88%);
+        width:min(560px, 97%); text-align:center; pointer-events:auto;
+      }
+      .pk-hero-cards{ display:flex; gap:7px; justify-content:center; flex-wrap:nowrap; }
+      .pk-hero-cards .pcard{ width:58px; height:80px; font-size:21px; box-shadow:0 8px 16px rgba(0,0,0,.6); }
+      .pk-hero-cards .pcard .suit{ font-size:23px; }
+      .pk-lowerthird{
+        margin-top:9px; display:flex; align-items:center; gap:10px; text-align:left;
+        background:linear-gradient(90deg, rgba(8,3,18,.96), rgba(28,10,52,.94));
+        border:2px solid #d4af37; border-left:10px solid #d21f3c; border-radius:10px;
+        padding:8px 14px 9px; box-shadow:0 10px 22px rgba(0,0,0,.65);
+      }
+      .pk-lt-main{ flex:1 1 auto; min-width:0; }
+      .pk-lt-name{ font-weight:900; font-size:16.5px; color:#fff; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .pk-lt-sub{ font-family:ui-monospace,"Courier New",monospace; font-weight:800; font-size:12.5px; color:#ffe45e; }
+      .pk-lt-hand{ flex:0 1 auto; font-weight:900; font-size:14px; color:#08130c; background:linear-gradient(180deg,#6dffab,var(--green)); border-radius:8px; padding:6px 11px; text-align:center; }
+      .pk-lt-hand.folded{ background:#3c2272; color:#ff8fa3; }
+      .pk-hero-note{ color:#d9f5e3; font-weight:700; font-size:13px; margin:7px 0 0; text-shadow:0 1px 5px rgba(0,0,0,.9); }
+      @media (max-width:560px){
+        .table-stage.poker-stage{ margin-bottom:178px; }
+        .table-stage.poker-stage .table-art{ aspect-ratio:16/10.5; }
+        .seats-row.poker-seats{ aspect-ratio:16/10.5; }
+        .felt-board.poker-board{ aspect-ratio:16/10.5; }
+        .pk-avatar{ width:30px; height:30px; font-size:11px; border-width:2px; }
+        .pk-dealer{ width:16px; height:16px; line-height:16px; font-size:9px; right:-6px; }
+        .pk-seat{ width:19.5%; }
+        .pk-plate{ padding:2px 3px 3px; border-radius:7px; }
+        .pk-seat-name{ font-size:10px; }
+        .pk-seat-stack{ font-size:9.5px; }
+        .pk-seat-cards{ margin-top:3px; }
+        .pk-seat-cards .pcard.small{ width:14px; height:20px; font-size:7.5px; border-radius:3px; }
+        .pk-seat-cards .pcard.small + .pcard.small{ margin-left:-5px; }
+        .pk-seat-cards .pcard.small .suit{ font-size:8px; }
+        .pk-board-cards{ top:57%; } .pk-pot{ top:72%; } .pk-banner{ top:28%; font-size:10px; padding:8px 12px; } .pk-board-note{ top:56%; }
+        .pk-handlabel{ font-size:8.5px; padding:1px 6px; }
+        .pk-status{ font-size:8.5px; padding:6px 11px; }
+        .pk-board-cards{ gap:4px; }
+        .pk-board-cards .pcard{ width:44px; height:61px; font-size:15px; }
+        .pk-board-cards .pcard .suit{ font-size:16px; }
+        .pk-board-note{ font-size:11.5px; padding:5px 11px; }
+        .pk-pot{ padding:4px 14px 5px; }
+        .pk-hero{ transform:translate(-50%, 92%); }
+        .pk-hero-cards{ gap:4px; }
+        .pk-hero-cards .pcard{ width:42px; height:58px; font-size:15px; }
+        .pk-hero-cards .pcard .suit{ font-size:16px; }
+        .pk-lt-name{ font-size:14px; } .pk-lt-hand{ font-size:11.5px; padding:5px 8px; }
+        .pk-chips{ transform:scale(.8); }
+      }
       /* UNO — 3B day room */
       .uno-card{
         width:56px; height:80px; border-radius:10px; border:3px solid #fff;
@@ -1559,9 +1713,11 @@
             <span class="code-chip" id="tableCodeChip">CODE ----</span>
           </div>
         </div>
-        <img class="table-art" id="tableArtImg" src="assets/casino-table-poker.webp" alt="Painted casino table" />
-        <div class="seats-row" id="seatsRow"></div>
-        <div class="felt-board" id="gameBoard"></div>
+        <div class="table-stage" id="tableStage">
+          <img class="table-art" id="tableArtImg" src="assets/casino-table-poker.webp" alt="Painted casino table" />
+          <div class="seats-row" id="seatsRow"></div>
+          <div class="felt-board" id="gameBoard"></div>
+        </div>
         <div class="table-controls" id="gameControls"></div>
         <div class="table-log" id="gameLog" aria-live="polite"></div>
         <div class="leave-row">
@@ -2349,10 +2505,16 @@
       });
 
       /* ---------- Table entry ---------- */
+      var POKER_ART = { holdem:"poker-table-holdem", omaha:"poker-table-omaha", draw:"poker-table-draw", stud:"poker-table-stud" };
       function enterTable(L, isHost){
         clearTimers();
         PK = null; UN = null; RT = null; CR = null;
         gameBoard.classList.remove("uno-board");
+        gameBoard.classList.remove("poker-board");
+        var stageEl = document.getElementById("tableStage");
+        var isPk = GAMES[L.game].type === "poker";
+        stageEl.className = "table-stage" + (isPk ? " poker-stage pk-" + L.game : "");
+        seatsRow.className = "seats-row";
         var poEl = document.getElementById("unoPauseOverlay");
         if (poEl) poEl.classList.remove("open");
         var names = shuffle(BOTNAMES.slice());
@@ -2364,7 +2526,8 @@
         }
         currentTable = { lobby:L, game:L.game, players:players, hostName: L.host, started:false, namePool: names.slice(ni) };
         document.getElementById("tableBarTitle").textContent = GAMES[L.game].name;
-        document.getElementById("tableArtImg").src = "assets/" + (TABLE_ART[L.game] || "casino-table-poker") + ".webp";
+        document.getElementById("tableArtImg").src = "assets/" + ((isPk && POKER_ART[L.game]) ? POKER_ART[L.game] : (TABLE_ART[L.game] || "casino-table-poker")) + ".webp";
+        document.getElementById("tableArtImg").alt = isPk ? "Painted WSOP-style oval poker table with " + (L.game === "omaha" ? "royal blue" : L.game === "draw" ? "burgundy" : L.game === "stud" ? "charcoal-purple" : "green") + " felt and the Angeles Productions emblem in the center" : "Painted casino table";
         document.getElementById("tableTitle").textContent = GAMES[L.game].name;
         document.getElementById("tableSub").textContent = L.name + " · Host: " + L.host + " · fun chips only";
         document.getElementById("tableCodeChip").textContent = "CODE " + L.code;
@@ -2384,6 +2547,9 @@
         clearTimers();
         currentTable = null; PK = null; UN = null; RT = null; CR = null;
         gameBoard.classList.remove("uno-board");
+        gameBoard.classList.remove("poker-board");
+        document.getElementById("tableStage").className = "table-stage";
+        seatsRow.className = "seats-row";
         var poEl2 = document.getElementById("unoPauseOverlay");
         if (poEl2) poEl2.classList.remove("open");
         openCasino();
@@ -2412,8 +2578,63 @@
       }
 
       /* ---------- Seats ---------- */
+      var PK_AVATAR_COLORS = ["#0e7c86","#1c5fd6","#d21f3c","#1d9e4b","#7b1fa2","#e8a812","#b34700","#5e35b1","#33691e","#ad1457"];
+      function pkInitials(name){
+        var parts = String(name || "?").replace(/[^A-Za-zÀ-ÿ'’ -]/g, "").split(/[\s-]+/).filter(Boolean);
+        if (!parts.length) return "?";
+        if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+        return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+      }
+      function pkSeatPos(order, count){
+        var x = count === 1 ? 50 : 10.5 + (79 * order / (count - 1));
+        var y = 26 + Math.pow((x - 50) / 42, 2) * 8;
+        return { x:x, y:y };
+      }
+      function pkSeatHTML(p, i, pos, isHeroSeat){
+        var cls = "pk-seat" + (p.folded ? " folded" : "") + (isTurnSeat(i) ? " turn" : "") +
+          ((PK && PK.over && PK.winnerIdx && PK.winnerIdx.indexOf(i) >= 0) ? " winner" : "");
+        var dealer = (PK && PK.dealer === i) ? '<span class="pk-dealer" title="Dealer button">D</span>' : "";
+        var status = "";
+        if (p.empty) status = "Bot fills at start";
+        else if (PK) status = p.folded ? "Folded" : (p.allin ? "ALL-IN" : "");
+        var handLabel = (PK && PK.showdown && !p.folded && p.handName) ? '<span class="pk-handlabel">' + esc(p.handName) + '</span>' : "";
+        var cards = PK ? seatCardsHTML(p) : "";
+        return '<div class="' + cls + '" style="left:' + pos.x + '%;top:' + pos.y + '%;">' +
+          '<div class="pk-avatar" style="background:' + PK_AVATAR_COLORS[i % PK_AVATAR_COLORS.length] + ';">' + esc(pkInitials(p.name)) + dealer + '</div>' +
+          '<div class="pk-plate"><div class="pk-seat-name">' + esc(p.name) + (isHeroSeat ? " (YOU)" : "") + '</div>' +
+          '<div class="pk-seat-stack">' + (p.empty ? "—" : fmt(p.stack) + " chips") + '</div></div>' +
+          (cards ? '<div class="pk-seat-cards">' + cards + '</div>' : "") +
+          handLabel +
+          (status ? '<span class="pk-seat-status">' + esc(status) + '</span>' : "") +
+        '</div>';
+      }
+      function renderPokerSeats(){
+        seatsRow.className = "seats-row poker-seats";
+        var bots = [], hero = null;
+        currentTable.players.forEach(function(p, i){ if (i === 0) hero = { p:p, i:i }; else bots.push({ p:p, i:i }); });
+        var html = "";
+        if (!PK && hero) html += pkSeatHTML(hero.p, 0, { x:50, y:93 }, true);
+        bots.forEach(function(b, order){
+          var pos = pkSeatPos(order, bots.length);
+          html += pkSeatHTML(b.p, b.i, pos, false);
+          if (PK && b.p.bet > 0 && !b.p.folded) {
+            var bx = pos.x + (50 - pos.x) * 0.44, by = pos.y + (56 - pos.y) * 0.44;
+            html += '<div class="pk-betstack" style="left:' + bx + '%;top:' + by + '%;">' +
+              '<div class="pk-chips" aria-hidden="true"><i></i><i></i><i></i></div>' +
+              '<span class="pk-bet-amt">' + fmt(b.p.bet) + '</span></div>';
+          }
+        });
+        if (PK && hero && hero.p.bet > 0 && !hero.p.folded) {
+          html += '<div class="pk-betstack" style="left:78%;top:77%;">' +
+            '<div class="pk-chips" aria-hidden="true"><i></i><i></i><i></i></div>' +
+            '<span class="pk-bet-amt">' + fmt(hero.p.bet) + '</span></div>';
+        }
+        seatsRow.innerHTML = html;
+      }
       function renderSeats(){
         if (!currentTable) { seatsRow.innerHTML = ""; return; }
+        if (GAMES[currentTable.game].type === "poker") { renderPokerSeats(); return; }
+        seatsRow.className = "seats-row";
         seatsRow.innerHTML = currentTable.players.map(function(p, i){
           var cls = "seat" + (!p.bot ? " you" : "") + (p.folded ? " folded" : "") + (isTurnSeat(i) ? " turn" : "");
           var status = "", cards = "";
@@ -2588,6 +2809,7 @@
         clearTimers();
         if (CHIPS < 20) { CHIPS = 1000; logMsg("Your stack ran dry — the coin bucket refills you to 1,000 fun chips."); }
         PK.deck = newDeck(); PK.board = []; PK.pot = 0; PK.showdown = false; PK.over = false; PK.inDraw = false; PK.discardSel = {};
+        PK.lastPot = 0; PK.winInfo = null; PK.winBest = null; PK.winnerIdx = null;
         PK.players.forEach(function(p){
           p.hole = []; p.up = []; p.folded = false; p.bet = 0; p.allin = false; p.acted = false; p.handName = "";
           if (p.bot && p.stack <= 0) p.stack = 1000;
@@ -2780,33 +3002,72 @@
       }
       function finishPokerHand(winners, early, best){
         PK.over = true; PK.turnIdx = -1;
+        /* Keep the real pot on display until the next hand is dealt — the
+           broadcast keeps the pot up through the award, so remember it
+           (and who won what) before the pot is paid out and zeroed. */
+        PK.lastPot = PK.pot;
+        PK.winBest = best || null;
+        PK.winnerIdx = winners.map(function(w){ return PK.players.indexOf(w); });
         var share = Math.floor(PK.pot / winners.length), rem = PK.pot - share * winners.length;
+        PK.winInfo = winners.map(function(w, i){ return { name: w.name, amt: share + (i === 0 ? rem : 0) }; });
         winners.forEach(function(w, i){
           var amt = share + (i === 0 ? rem : 0);
           w.stack += amt;
+          w.bet = 0;
           if (!w.bot) CHIPS = w.stack;
           logMsg("<strong>" + esc(w.name) + " wins " + fmt(amt) + " chips" + (best ? " with " + HANDNAMES[best[0]] : "") + "!</strong>");
         });
+        PK.players.forEach(function(p){ p.bet = 0; });
         if (early) logMsg("Everyone else folded — the pot goes to " + esc(winners[0].name) + ".");
         PK.pot = 0;
         renderChips(); renderPoker();
         gameControls.innerHTML = '<button class="cbtn cbtn-gold" data-act="pk-next">▶ NEXT HAND</button>';
       }
+      function heroStrengthLabel(human){
+        var hn = (!human.folded) ? currentHandName(human) : "";
+        if (hn) return hn;
+        if (human.folded) return "Folded";
+        if ((PK.variant === "holdem" || PK.variant === "omaha") && PK.board.length === 0 && human.hole.length) {
+          var rs = human.hole.map(function(c){ return c.r; });
+          var cnt = {}; rs.forEach(function(r){ cnt[r] = (cnt[r] || 0) + 1; });
+          var pairR = 0; for (var k in cnt) if (cnt[k] >= 2) pairR = Math.max(pairR, +k);
+          if (pairR) return "Pocket " + RANKS[pairR] + "s";
+          var suited = human.hole.every(function(c){ return c.s === human.hole[0].s; });
+          return RANKS[Math.max.apply(null, rs)] + " high" + (suited ? " · suited" : "");
+        }
+        if (PK.variant === "stud" && human.hole.length) return human.hole.length + " cards dealt";
+        return "Hole cards";
+      }
       function renderPoker(){
         if (!PK) return;
         renderSeats();
+        gameBoard.classList.add("poker-board");
         var human = pkHuman();
+        var isShow = PK.showdown || PK.over;
+        /* Clean state text: never a stale BET TO MATCH once we're at
+           showdown or the hand is over. */
+        var status = esc(PK.phase);
+        if (!isShow && PK.currentBet > 0) status += ' &nbsp;·&nbsp; BET TO MATCH: ' + fmt(PK.currentBet);
+        if (PK.inDraw) status = "THE DRAW — TAP CARDS TO TRADE THEM";
         var board = "";
         if (PK.variant === "holdem" || PK.variant === "omaha") {
           board = PK.board.length
-            ? PK.board.map(function(c){ return cardHTMLbig(c); }).join("")
-            : '<span style="color:#bfe9cf;font-weight:700;">The board is still to come…</span>';
+            ? '<div class="pk-board-cards">' + PK.board.map(function(c){ return cardHTMLbig(c); }).join("") + '</div>'
+            : '<p class="pk-board-note">The board is still to come…</p>';
         } else if (PK.variant === "stud") {
-          board = '<span style="color:#bfe9cf;font-weight:700;">Watch the face-up cards around the table — half the story is showing.</span>';
+          board = '<p class="pk-board-note">Watch the face-up cards around the table — half the story is showing.</p>';
         } else {
-          board = '<span style="color:#bfe9cf;font-weight:700;">No board in draw poker — it\'s all in the five cards you hold.</span>';
+          board = '<p class="pk-board-note">No board in draw poker — it\'s all in the five cards you hold.</p>';
         }
-        var hn = (!human.folded) ? currentHandName(human) : "";
+        if (isShow && (PK.variant === "stud" || PK.variant === "draw")) board = "";
+        var displayPot = (PK.over && PK.lastPot) ? PK.lastPot : PK.pot;
+        var banner = "";
+        if (PK.over && PK.winInfo && PK.winInfo.length) {
+          banner = '<div class="pk-banner">' + PK.winInfo.map(function(w){
+            return '★ ' + esc(w.name).toUpperCase() + ' WINS ' + fmt(w.amt) + (PK.winBest ? ' — ' + esc(HANDNAMES[PK.winBest[0]]).toUpperCase() : '');
+          }).join('<br/>') + '</div>';
+          board = (PK.variant === "holdem" || PK.variant === "omaha") ? board : "";
+        }
         var myCards = human.hole.map(function(c, i){
           var extra = "";
           if (PK.inDraw) extra = "pickable" + (PK.discardSel[i] ? " sel" : "");
@@ -2814,13 +3075,22 @@
           var attrs = PK.inDraw ? ' data-act="pk-card" data-i="' + i + '"' : "";
           return '<span' + attrs + ' style="display:inline-block;">' + cardHTMLbig(c, extra) + '</span>';
         }).join("");
+        var dealerBadge = (PK.dealer === 0) ? ' &nbsp;<span class="pk-dealer" style="position:static;display:inline-block;vertical-align:1px;" title="Dealer button">D</span>' : "";
         gameBoard.innerHTML =
-          '<p class="board-status">' + esc(PK.phase) + (PK.currentBet > 0 ? ' · BET TO MATCH: ' + fmt(PK.currentBet) : "") + '</p>' +
-          '<div class="board-cards">' + board + '</div>' +
-          '<p class="pot-line">POT&nbsp;&nbsp;' + fmt(PK.pot) + ' CHIPS</p>' +
-          '<p class="hand-label">YOUR CARDS' + (PK.variant === "stud" ? " (first two and last are face-down to the table)" : "") + '</p>' +
-          '<div class="board-cards">' + myCards + '</div>' +
-          (human.folded ? '<p class="hand-label">You folded this hand.</p>' : (hn ? '<p class="hand-label">Your hand: ' + hn + '</p>' : ""));
+          '<p class="pk-status">' + status + '</p>' +
+          banner +
+          board +
+          '<p class="pk-pot">POT&nbsp; <b>' + fmt(displayPot) + '</b></p>' +
+          '<div class="pk-hero">' +
+            '<div class="pk-hero-cards">' + myCards + '</div>' +
+            '<div class="pk-lowerthird">' +
+              '<div class="pk-lt-main"><div class="pk-lt-name">' + esc(human.name) + dealerBadge + '</div>' +
+              '<div class="pk-lt-sub">' + fmt(human.stack) + ' CHIPS' + (human.bet > 0 ? ' · BET ' + fmt(human.bet) : '') + (human.allin ? ' · ALL-IN' : '') + '</div></div>' +
+              '<div class="pk-lt-hand' + (human.folded ? ' folded' : '') + '">' + esc(heroStrengthLabel(human)) + '</div>' +
+            '</div>' +
+            (PK.variant === "stud" ? '<p class="pk-hero-note">Your first two cards and your last are face-down to the table.</p>' : "") +
+            (PK.inDraw ? '<p class="pk-hero-note">Tap the cards you want to trade, then hit DRAW below.</p>' : "") +
+          '</div>';
       }
     </script>
 
