@@ -2348,7 +2348,11 @@
       }
 
       /* ---------- QR codes ---------- */
-      function qrText(code){ return "ANGELES CASINO - JOIN CODE: " + code; }
+      /* The QR encodes a real URL — this page's own address with the join
+         code in it — so a phone camera opens the arcade instead of treating
+         the code as a search query. */
+      function joinUrl(code){ return window.location.origin + window.location.pathname + "?join=" + encodeURIComponent(code); }
+      function qrText(code){ return joinUrl(code); }
       function makeQR(code){
         try {
           if (typeof qrcode === "undefined") throw new Error("no qr lib");
@@ -2485,6 +2489,15 @@
       document.getElementById("casinoBackBtn").addEventListener("click", function(){ showViewEl(lobbyView); });
 
       /* ---------- QR scanner ---------- */
+      /* Accepts the URL format the table QRs now encode (…?join=CODE),
+         the old plain-text format, and a bare 4-character code. */
+      function extractJoinCode(text){
+        var t = (text || "").toUpperCase();
+        var jm = t.match(/[?&]JOIN=([A-Z0-9]{4})/);
+        if (jm) return jm[1];
+        var m = t.match(/[A-Z0-9]{4}\s*$/);
+        return m ? m[0].replace(/\s/g, "") : "";
+      }
       var scanStream = null, scanRAF = 0;
       function stopScan(){
         if (scanRAF) cancelAnimationFrame(scanRAF); scanRAF = 0;
@@ -2515,8 +2528,7 @@
               var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
               var found = jsQR(img.data, img.width, img.height);
               if (found && found.data) {
-                var m = found.data.toUpperCase().match(/[A-Z0-9]{4}\s*$/);
-                var code = m ? m[0].replace(/\s/g, "") : "";
+                var code = extractJoinCode(found.data);
                 var L = code ? findLobby(code) : null;
                 stopScan();
                 if (L) { setJoinMsg("QR scanned — welcome to " + L.name + "!", true); enterTable(L, false); }
@@ -4056,6 +4068,26 @@
       buildCasinoStage();
       buildCreatePick();
       renderChips();
+
+      /* ---------- Deep link: ?join=CODE (arriving from a scanned table QR) ---------- */
+      (function(){
+        var code = "";
+        try { code = new URLSearchParams(window.location.search).get("join") || ""; } catch (e) { code = ""; }
+        code = (code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (!code) return;
+        openCasino();
+        var L = findLobby(code);
+        if (L) {
+          joinLobby(L);
+        } else {
+          document.getElementById("joinCodeInput").value = code;
+          setJoinMsg("Couldn't find a table with code " + code + " — it may have closed. Pick any open table from the list below, or check the code and try again.", false);
+          later(function(){
+            var el = document.getElementById("joinCodeInput");
+            if (el && el.scrollIntoView) el.scrollIntoView({ block:"center" });
+          }, 60);
+        }
+      })();
     </script>
     <script>
       /* ================= GRIEVANCE FORM ================= */
