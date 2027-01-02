@@ -84,11 +84,11 @@ kbd{font:900 .85em Nunito,sans-serif;background:linear-gradient(#2c3a38,#1a2322)
 /* select */
 #select{justify-content:flex-start}
 .selwrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:max(10px,2cqw);width:100%;flex:1;min-height:0}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:max(5px,1.1cqh);align-content:start}
-.card{position:relative;background:linear-gradient(180deg,#1c2426,#0e1213);border:2px solid rgba(255,255,255,.08);border-radius:max(8px,1.4cqh);padding:2px 2px max(4px,.8cqh);cursor:pointer;text-align:center;color:#e6efed;font:800 max(9px,1.7cqh)/1.1 Nunito,sans-serif;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:max(5px,1.1cqh);align-content:start;grid-auto-rows:min-content}
+.card{position:relative;background:linear-gradient(180deg,#1c2426,#0e1213);border:2px solid rgba(255,255,255,.08);border-radius:max(8px,1.4cqh);padding:2px 2px max(4px,.8cqh);cursor:pointer;text-align:center;color:#e6efed;font:800 max(11px,2cqh)/1.1 Nunito,sans-serif;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
 .card::before{content:'';position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(0deg,var(--k,#1f7a74),transparent);opacity:.5}
 .card canvas{position:relative;width:100%;aspect-ratio:1;display:block}
-.card span{position:relative;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.card span{position:relative;display:block;white-space:normal;overflow:visible;padding:0 2px;line-height:1.15}
 .card:hover{transform:translateY(-3px);border-color:rgba(231,185,74,.5)}
 .card[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 2px rgba(231,185,74,.4),0 0 3cqh rgba(231,185,74,.4);transform:translateY(-3px)}
 .det{position:relative;background:linear-gradient(180deg,rgba(22,30,31,.94),rgba(8,12,12,.97));border:2px solid rgba(231,185,74,.4);border-radius:max(12px,2cqh);padding:max(8px,1.8cqh);display:flex;flex-direction:column;gap:max(4px,1cqh);overflow:hidden}
@@ -102,6 +102,12 @@ kbd{font:900 .85em Nunito,sans-serif;background:linear-gradient(#2c3a38,#1a2322)
 .bar{position:relative;height:max(8px,1.6cqh);background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1f7a74,#2fb3a8 45%,#ffd977);box-shadow:0 0 1.2cqh rgba(255,217,119,.45);transition:width .35s cubic-bezier(.2,.8,.2,1)}
 .bar::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(0,0,0,.6) calc(10% - 2px) 10%)}
+/* roomier screens: clamp the select row so the driver grid scrolls inside its own column and
+   the detail panel stays put beside it (short landscape screens keep the old whole-screen scroll) */
+@media(min-width:641px) and (min-height:560px){
+ .selwrap{grid-template-rows:minmax(0,1fr)}
+ #cgrid{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
 /* tracks */
 .tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:max(8px,1.6cqw);width:100%;counter-reset:t}
 .tcard{position:relative;counter-increment:t;background:linear-gradient(180deg,#1c2426,#0e1213);border:2px solid rgba(255,255,255,.08);border-radius:max(12px,1.8cqh);padding:max(6px,1.2cqh);cursor:pointer;color:#cfdcda;text-align:left;font:700 max(11px,1.85cqh)/1.35 Nunito,sans-serif;transition:transform .15s,border-color .15s,box-shadow .15s}
@@ -273,6 +279,21 @@ body.touch #spd{right:auto;left:50%;transform:translateX(-50%);bottom:2cqh}
  #select .det{position:static}
  #select .det .row{position:absolute;left:0;right:0;bottom:0;margin:0!important;z-index:20;flex-wrap:nowrap;padding:10px max(12px,3.5cqw) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(22,30,31,.97),rgba(8,12,12,.99));border-top:2px solid rgba(231,185,74,.4)}
  #select .det .row .btn{flex:1}
+}
+/* bigger driver tiles + real scrolling (owner order 2027-01-01): on phones the 7-across grid made
+   every guard tiny with cut-off names. Tiles now go 3-across with full wrapping names, the detail
+   panel docks at the top of the select screen (portrait left, name/quote/stats right) and the
+   driver grid scrolls vertically underneath it; the pinned Back / Let's ride bar above stays put. */
+@media(max-width:640px){
+ #select .selwrap{display:flex;flex-direction:column}
+ #select .det{flex:none;display:grid;grid-template-columns:27cqw minmax(0,1fr);grid-template-areas:'stage name' 'stage quote' 'stage bars';column-gap:3cqw;row-gap:2px;align-items:center}
+ #select .det .stagebox{grid-area:stage;width:100%;height:auto;aspect-ratio:1}
+ #select .det .stagebox canvas{width:100%;height:100%}
+ #select .det h3{grid-area:name;align-self:end}
+ #select .det q{grid-area:quote}
+ #select .det .bars{grid-area:bars;align-self:start}
+ #cgrid{order:1;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 2px 8px;scrollbar-width:thin}
+ #select .card{font-size:max(12px,2.2cqh);padding:4px 4px 6px;border-radius:12px}
 }
 @media(prefers-reduced-motion:reduce){#game.shake,#speedfx.on,.logo h1,.stagebox canvas,#intro .tap{animation:none}#intro *{animation-duration:.01s!important;animation-delay:0s!important}.scr.on,#msg.on{animation:none}}
 </style></head><body>
@@ -1785,7 +1806,7 @@ addEventListener('keydown',e=>{
  keys[e.code]=1;
  if(state!=='menu'&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
  if((e.code==='KeyP'||e.code==='Escape')&&state!=='menu'&&state!=='attract')togglePause();
- if($('#select').classList.contains('on')){const cols=7;let p=pick;if(e.code==='ArrowRight')p++;else if(e.code==='ArrowLeft')p--;else if(e.code==='ArrowDown')p+=cols;else if(e.code==='ArrowUp')p-=cols;else if(e.code==='Enter'&&document.activeElement?.classList.contains('card')){$('#bGo').click();return}else if(e.code==='Escape'){toTitle();return}else return;
+ if($('#select').classList.contains('on')){const cols=(getComputedStyle($('#cgrid')).gridTemplateColumns.split(' ').filter(Boolean).length)||7;let p=pick;if(e.code==='ArrowRight')p++;else if(e.code==='ArrowLeft')p--;else if(e.code==='ArrowDown')p+=cols;else if(e.code==='ArrowUp')p-=cols;else if(e.code==='Enter'&&document.activeElement?.classList.contains('card')){$('#bGo').click();return}else if(e.code==='Escape'){toTitle();return}else return;
   e.preventDefault();pick=clamp(p,0,CREW.length-1);store.set('kmcKartPick',pick);renderSel();document.querySelector(`.card[data-i="${pick}"]`).focus();sfx('tick')}});
 addEventListener('keyup',e=>{keys[e.code]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
