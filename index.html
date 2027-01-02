@@ -1007,7 +1007,29 @@
          winner banner, hero lower-third) is composited OVER the painting
          at measured % positions, like the cabinet screens on their art. */
       .table-stage{ position:relative; }
-      .table-stage.poker-stage{ margin-top:16px; margin-bottom:196px; }
+      /* Poker runs slim on top: the sticky bar already names the game, so
+         the duplicate giant title and the host/fun-chips line are dropped
+         and YOUR CHIPS + the table CODE fold into one compact row — the
+         saved height goes to the table itself. */
+      #view-table.poker-mode .table-head{ padding:6px 0 0; }
+      #view-table.poker-mode .table-title,
+      #view-table.poker-mode .table-sub{ display:none; }
+      #view-table.poker-mode .chips-bar{ margin:4px auto 0; gap:8px; flex-wrap:nowrap; }
+      #view-table.poker-mode .chip-balance{ padding:4px 13px 4px 6px; font-size:13.5px; gap:7px; }
+      #view-table.poker-mode .chip-disc{ width:22px; height:22px; font-size:10px; border-width:2px; }
+      #view-table.poker-mode .code-chip{ font-size:11.5px; padding:4px 8px; }
+      #view-table.poker-mode .table-controls{ padding-top:12px; }
+      /* The stage height is capped by the viewport — its width is derived
+         from the height budget — so the table, the hero cards over the
+         near rail, the lower-third AND the action buttons all fit on
+         screen at once, laptop and phone, with no scrolling. The hero
+         bundle now lives INSIDE the stage over the near rail instead of
+         hanging below it. */
+      .table-stage.poker-stage{
+        margin:8px auto 0; margin-bottom:10px;
+        width:min(100%, max(320px, calc((100vh - 296px) * 1.6)), 1020px);
+        width:min(100%, max(320px, calc((100dvh - 296px) * 1.6)), 1020px);
+      }
       .table-stage.poker-stage .table-art{
         margin-top:0; aspect-ratio:16/10; object-fit:cover; object-position:50% 88%;
         border-radius:22px;
@@ -1018,11 +1040,11 @@
       }
       .pk-seat{
         position:absolute; transform:translate(-50%,-50%);
-        width:19.5%; min-width:0; text-align:center; pointer-events:none;
+        width:16.5%; max-width:168px; min-width:0; text-align:center; pointer-events:none;
       }
       .pk-seat.folded{ opacity:.45; }
       .pk-avatar{
-        position:relative; width:46px; height:46px; margin:0 auto; border-radius:50%;
+        position:relative; z-index:2; width:46px; height:46px; margin:0 auto -13px; border-radius:50%;
         display:flex; align-items:center; justify-content:center;
         font-weight:900; font-size:16px; color:#fff; text-shadow:1px 1px 0 rgba(0,0,0,.55);
         border:3px solid #e9d9a0; box-shadow:0 4px 10px rgba(0,0,0,.6), 0 0 0 2px rgba(0,0,0,.45);
@@ -1035,8 +1057,8 @@
         border:2px solid #8a6d1f; box-shadow:0 2px 5px rgba(0,0,0,.55); text-align:center;
       }
       .pk-plate{
-        margin-top:4px; background:rgba(8,3,18,.88); border:1.5px solid rgba(212,175,55,.85);
-        border-radius:9px; padding:3px 5px 4px; box-shadow:0 4px 9px rgba(0,0,0,.55);
+        margin-top:0; background:rgba(8,3,18,.88); border:1.5px solid rgba(212,175,55,.85);
+        border-radius:9px; padding:15px 5px 4px; box-shadow:0 4px 9px rgba(0,0,0,.55);
       }
       .pk-seat-name{ font-weight:800; font-size:12.5px; line-height:1.15; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .pk-seat-stack{ font-family:ui-monospace,"Courier New",monospace; color:#ffe45e; font-weight:800; font-size:11.5px; line-height:1.25; }
@@ -1085,18 +1107,25 @@
         border:3px solid #8a6d1f; border-radius:12px; padding:10px 18px;
         box-shadow:0 0 0 3px rgba(8,3,18,.65), 0 10px 26px rgba(0,0,0,.65), 0 0 30px rgba(255,211,25,.5);
       }
+      /* Board cards and the POT pill travel as one stack, centered on the
+         felt: the pill always lands directly under the community-card row
+         and clear of the emblem ring painted below it. */
+      .pk-center{
+        position:absolute; top:44%; left:50%; transform:translate(-50%,-50%); z-index:4;
+        display:flex; flex-direction:column; align-items:center; gap:8px;
+        width:max-content; max-width:96%; pointer-events:none;
+      }
       .pk-board-cards{
-        position:absolute; top:43%; left:50%; transform:translate(-50%,-50%);
         display:flex; gap:7px; justify-content:center; align-items:center; flex-wrap:nowrap;
       }
       .pk-board-cards .pcard{ box-shadow:0 6px 14px rgba(0,0,0,.55); }
       .pk-board-note{
-        position:absolute; top:43%; left:50%; transform:translate(-50%,-50%); width:max-content; max-width:92%;
+        width:max-content; max-width:92%; margin:0;
         color:#eafff2; font-weight:700; font-size:14.5px; text-align:center;
         background:rgba(8,3,18,.72); border-radius:999px; padding:6px 16px; text-shadow:0 1px 4px rgba(0,0,0,.8);
       }
       .pk-pot{
-        position:absolute; top:60%; left:50%; transform:translateX(-50%);
+        margin:0;
         font-family:ui-monospace,"Courier New",monospace; font-weight:900;
         font-size:clamp(19px,4.6vw,30px); letter-spacing:.06em; color:#fff; white-space:nowrap;
         background:rgba(8,3,18,.85); border:2px solid #d4af37; border-radius:999px; padding:5px 20px 7px;
@@ -1104,14 +1133,14 @@
       }
       .pk-pot b{ color:#ffe45e; }
       .pk-hero{
-        position:absolute; left:50%; bottom:0; transform:translate(-50%, 88%);
-        width:min(560px, 97%); text-align:center; pointer-events:auto;
+        position:absolute; left:50%; bottom:1%; transform:translateX(-50%);
+        width:min(540px, 96%); text-align:center; pointer-events:auto;
       }
       .pk-hero-cards{ display:flex; gap:7px; justify-content:center; flex-wrap:nowrap; }
       .pk-hero-cards .pcard{ width:58px; height:80px; font-size:21px; box-shadow:0 8px 16px rgba(0,0,0,.6); }
       .pk-hero-cards .pcard .suit{ font-size:23px; }
       .pk-lowerthird{
-        margin-top:9px; display:flex; align-items:center; gap:10px; text-align:left;
+        margin-top:7px; display:flex; align-items:center; gap:10px; text-align:left;
         background:linear-gradient(90deg, rgba(8,3,18,.96), rgba(28,10,52,.94));
         border:2px solid #d4af37; border-left:10px solid #d21f3c; border-radius:10px;
         padding:8px 14px 9px; box-shadow:0 10px 22px rgba(0,0,0,.65);
@@ -1123,21 +1152,20 @@
       .pk-lt-hand.folded{ background:#3c2272; color:#ff8fa3; }
       .pk-hero-note{ color:#d9f5e3; font-weight:700; font-size:13px; margin:7px 0 0; text-shadow:0 1px 5px rgba(0,0,0,.9); }
       @media (max-width:560px){
-        .table-stage.poker-stage{ margin-bottom:178px; }
         .table-stage.poker-stage .table-art{ aspect-ratio:16/10.5; }
         .seats-row.poker-seats{ aspect-ratio:16/10.5; }
         .felt-board.poker-board{ aspect-ratio:16/10.5; }
-        .pk-avatar{ width:30px; height:30px; font-size:11px; border-width:2px; }
+        .pk-avatar{ width:30px; height:30px; font-size:11px; border-width:2px; margin-bottom:-10px; }
         .pk-dealer{ width:16px; height:16px; line-height:16px; font-size:9px; right:-6px; }
-        .pk-seat{ width:19.5%; }
-        .pk-plate{ padding:2px 3px 3px; border-radius:7px; }
+        .pk-seat{ width:17.5%; }
+        .pk-plate{ padding:11px 3px 3px; border-radius:7px; }
         .pk-seat-name{ font-size:10px; }
         .pk-seat-stack{ font-size:9.5px; }
         .pk-seat-cards{ margin-top:3px; }
         .pk-seat-cards .pcard.small{ width:14px; height:20px; font-size:7.5px; border-radius:3px; }
         .pk-seat-cards .pcard.small + .pcard.small{ margin-left:-5px; }
         .pk-seat-cards .pcard.small .suit{ font-size:8px; }
-        .pk-board-cards{ top:57%; } .pk-pot{ top:72%; } .pk-banner{ top:28%; font-size:10px; padding:8px 12px; } .pk-board-note{ top:56%; }
+        .pk-center{ top:41%; gap:6px; } .pk-banner{ top:28%; font-size:10px; padding:8px 12px; }
         .pk-handlabel{ font-size:8.5px; padding:1px 6px; }
         .pk-status{ font-size:8.5px; padding:6px 11px; }
         .pk-board-cards{ gap:4px; }
@@ -1145,7 +1173,7 @@
         .pk-board-cards .pcard .suit{ font-size:16px; }
         .pk-board-note{ font-size:11.5px; padding:5px 11px; }
         .pk-pot{ padding:4px 14px 5px; }
-        .pk-hero{ transform:translate(-50%, 92%); }
+        .pk-hero{ bottom:.5%; }
         .pk-hero-cards{ gap:4px; }
         .pk-hero-cards .pcard{ width:42px; height:58px; font-size:15px; }
         .pk-hero-cards .pcard .suit{ font-size:16px; }
@@ -2513,6 +2541,7 @@
         gameBoard.classList.remove("poker-board");
         var stageEl = document.getElementById("tableStage");
         var isPk = GAMES[L.game].type === "poker";
+        document.getElementById("view-table").classList.toggle("poker-mode", isPk);
         stageEl.className = "table-stage" + (isPk ? " poker-stage pk-" + L.game : "");
         seatsRow.className = "seats-row";
         var poEl = document.getElementById("unoPauseOverlay");
@@ -2527,7 +2556,7 @@
         currentTable = { lobby:L, game:L.game, players:players, hostName: L.host, started:false, namePool: names.slice(ni) };
         document.getElementById("tableBarTitle").textContent = GAMES[L.game].name;
         document.getElementById("tableArtImg").src = "assets/" + ((isPk && POKER_ART[L.game]) ? POKER_ART[L.game] : (TABLE_ART[L.game] || "casino-table-poker")) + ".webp";
-        document.getElementById("tableArtImg").alt = isPk ? "Painted WSOP-style oval poker table with " + (L.game === "omaha" ? "royal blue" : L.game === "draw" ? "burgundy" : L.game === "stud" ? "charcoal-purple" : "green") + " felt and the Angeles Productions emblem in the center" : "Painted casino table";
+        document.getElementById("tableArtImg").alt = isPk ? "Painted televised-tournament oval poker table with " + (L.game === "omaha" ? "royal blue" : L.game === "draw" ? "burgundy" : L.game === "stud" ? "charcoal-purple" : "green") + " felt and the Angeles Productions emblem in the center" : "Painted casino table";
         document.getElementById("tableTitle").textContent = GAMES[L.game].name;
         document.getElementById("tableSub").textContent = L.name + " · Host: " + L.host + " · fun chips only";
         document.getElementById("tableCodeChip").textContent = "CODE " + L.code;
@@ -2548,6 +2577,7 @@
         currentTable = null; PK = null; UN = null; RT = null; CR = null;
         gameBoard.classList.remove("uno-board");
         gameBoard.classList.remove("poker-board");
+        document.getElementById("view-table").classList.remove("poker-mode");
         document.getElementById("tableStage").className = "table-stage";
         seatsRow.className = "seats-row";
         var poEl2 = document.getElementById("unoPauseOverlay");
@@ -2586,8 +2616,11 @@
         return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
       }
       function pkSeatPos(order, count){
-        var x = count === 1 ? 50 : 10.5 + (79 * order / (count - 1));
-        var y = 26 + Math.pow((x - 50) / 42, 2) * 8;
+        /* Seats hug the far rail's arc, pulled in from the stage edges so
+           each medallion + plate group sits at a chair ON the rail instead
+           of floating wide over the painting. */
+        var x = count === 1 ? 50 : 13.5 + (73 * order / (count - 1));
+        var y = 29.5 + Math.pow((x - 50) / 40, 2) * 9.5;
         return { x:x, y:y };
       }
       function pkSeatHTML(p, i, pos, isHeroSeat){
@@ -2613,19 +2646,19 @@
         var bots = [], hero = null;
         currentTable.players.forEach(function(p, i){ if (i === 0) hero = { p:p, i:i }; else bots.push({ p:p, i:i }); });
         var html = "";
-        if (!PK && hero) html += pkSeatHTML(hero.p, 0, { x:50, y:93 }, true);
+        if (!PK && hero) html += pkSeatHTML(hero.p, 0, { x:50, y:87 }, true);
         bots.forEach(function(b, order){
           var pos = pkSeatPos(order, bots.length);
           html += pkSeatHTML(b.p, b.i, pos, false);
           if (PK && b.p.bet > 0 && !b.p.folded) {
-            var bx = pos.x + (50 - pos.x) * 0.44, by = pos.y + (56 - pos.y) * 0.44;
+            var bx = pos.x + (50 - pos.x) * 0.44, by = pos.y + (48 - pos.y) * 0.5;
             html += '<div class="pk-betstack" style="left:' + bx + '%;top:' + by + '%;">' +
               '<div class="pk-chips" aria-hidden="true"><i></i><i></i><i></i></div>' +
               '<span class="pk-bet-amt">' + fmt(b.p.bet) + '</span></div>';
           }
         });
         if (PK && hero && hero.p.bet > 0 && !hero.p.folded) {
-          html += '<div class="pk-betstack" style="left:78%;top:77%;">' +
+          html += '<div class="pk-betstack" style="left:67%;top:69%;">' +
             '<div class="pk-chips" aria-hidden="true"><i></i><i></i><i></i></div>' +
             '<span class="pk-bet-amt">' + fmt(hero.p.bet) + '</span></div>';
         }
@@ -3079,8 +3112,8 @@
         gameBoard.innerHTML =
           '<p class="pk-status">' + status + '</p>' +
           banner +
-          board +
-          '<p class="pk-pot">POT&nbsp; <b>' + fmt(displayPot) + '</b></p>' +
+          '<div class="pk-center">' + board +
+          '<p class="pk-pot">POT&nbsp; <b>' + fmt(displayPot) + '</b></p></div>' +
           '<div class="pk-hero">' +
             '<div class="pk-hero-cards">' + myCards + '</div>' +
             '<div class="pk-lowerthird">' +
