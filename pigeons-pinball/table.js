@@ -26,7 +26,7 @@ const u=(x,z)=>[CX+x,z],mirror=f=>{f(1);f(-1)};
 }
 { // half-pipe housing, the lane posts under the Civic, the back of the arcade hole
  const c=[];for(let i=0;i<=8;i++){const a=PI-i/8*PI;c.push(u(-.35+.72*cos(a),-15.1-.72*sin(a)));}wall([u(-1.07,-13.7),...c,u(.37,-13.7)],{c:'teal'});
- for(const x of[-2.25,-.75,.75,2.25])wall([u(x,-19.2),u(x,-18.35)],{c:'gold',e:.3});
+ for(const x of[-2.25,-.75,.75,2.25])wall([u(x+.13,-19.24),u(x,-18.35)],{c:'gold',e:.3}); // tops lean a hair, so a ball can't balance on a post
  const k=[];for(let i=0;i<=6;i++){const a=PI*1.02-i/6*PI*.86;k.push(u(-2.95+.66*cos(a),-15.3-.66*sin(a)));}wall(k,{c:'pink',e:.1});
 }
 const bumpers=[{x:CX-2.5,z:-6.9,r:.72},{x:CX-1.3,z:-7.9,r:.72},{x:CX-1.45,z:-5.6,r:.72},{x:CX+1.2,z:-16.0,r:.66},{x:CX+2.62,z:-15.7,r:.66},{x:CX+1.95,z:-14.3,r:.66}].map((b,i)=>({...b,i,hit:0,k:13}));
@@ -52,7 +52,7 @@ const SID=Object.keys(SHOT);SHOT.hp={n:'HALF-PIPE',x:-.35,z:-12.2,c:'#2ad8ff'};S
 /* ---------- events go out to the drawing, the dots and the band ---------- */
 const listeners=[];const emit=(k,...a)=>{for(const f of listeners)f(k,...a)};
 let balls=[],donuts=[],runner=null,T=0;
-const newBall=(x=4.65,z=8.9,vx=0,vz=0)=>({x,z,y:R,vx,vz,lane:x>4.3&&z>UP-5,rail:null,still:0,spin:[0,0],gold:0});
+const newBall=(x=4.65,z=8.9,vx=0,vz=0)=>({x,z,y:R,vx,vz,lane:x>4.3&&z>UP-5,rail:null,wd:0,wx:x,wz:z,wn:0,fx:x,fz:z,spin:[0,0],gold:0});
 const inLane=()=>balls.find(b=>b.lane&&b.z>7.6&&hypot(b.vx,b.vz)<1.2);
 
 /* ---------- physics ---------- */
@@ -97,9 +97,40 @@ function moveBall(b,h){
  // letters under the Civic
  if((oz<-18.75)!==(b.z<-18.75))for(const l of lanes)if(abs(b.x-l.x)<.72)onLane(l,b);
  for(const c of holes)if(!c.ball&&c.cool<=0&&hypot(b.x-c.x,b.z-c.z)<(c===arcade?.56:.38)&&hypot(b.vx,b.vz)<(c===arcade?22:b.vz>0?27:15)){c.ball=b;c.t=.9;b.hold=1;b.x=c.x;b.z=c.z;b.y=.06;b.vx=b.vz=0;onShot(c.id,b);break;}
- b.still=hypot(b.vx,b.vz)<.5&&!b.lane?b.still+h:0;if(b.still>1.4){b.vx=(random()-.5)*9;b.vz=-5-random()*4;b.still=0;}
 }
 const grab=(b,k,t,x,z,y,vx,vz)=>{b.hold=1;b.mag=t;b.mg={k,x,z,y,vx,vz};b.vx=b.vz=0;b.nos=0;emit('mag',b,k);};
+/* ---------- ball search: a real table hunts for a lost ball, so does this one ----------
+   A ball counts as lost when it stays within a ball's width of one spot (jitter included).
+   Not lost: waiting in the plunger lane, held by a hole or the magnet, or cradled on a
+   raised flipper. Stage one pops the coils and jolts it, stage two shakes harder (a ball
+   stuck on a wireform gets backed out the way it came in), stage three calls it lost and
+   serves a fresh ball to the plunger lane — never a drain, score and ball count untouched. */
+function ballSearch(dt){
+ if(S.state!=='play')return;
+ for(let i=balls.length-1;i>=0;i--){const b=balls[i];
+  const cradled=!b.rail&&flips.some(f=>f.on&&hypot(b.x-f.x,b.z-f.z)<2);
+  if(b.lane||b.hold||cradled){b.wd=0;b.wn=0;b.wx=b.x;b.wz=b.z;continue;}
+  if(b.wn&&hypot(b.x-b.fx,b.z-b.fz)>2.2){b.wn=0;b.wd=0;} // knocked well clear of the spot: back in play, stand down
+  if(hypot(b.x-b.wx,b.z-b.wz)>.45){b.wx=b.x;b.wz=b.z;b.wd=0;continue;} // moved on: re-anchor, but the stage stands — a slow creep can't shake the search off
+  b.wd+=dt;if(b.wd<(b.wn?2.5:3))continue;
+  b.wd=0;b.wn++;if(b.wn===1){b.fx=b.x;b.fz=b.z;}
+  if(b.wn===1){
+   say('BALL SEARCH','POPPING THE COILS',{t:1.8});emit('nudge');
+   for(const c of bumpers)if(hypot(b.x-c.x,b.z-c.z)<2.6)emit('bumper',c,b);
+   emit('sling',b.x<CX?'slL':'slR',b);
+   if(b.rail)b.rail.v=max(b.rail.v,9);
+   else{b.vx+=(random()-.5)*6;b.vz-=5.5+random()*3;}
+  }else if(b.wn===2){
+   say('BALL SEARCH','STILL LOOKING',{t:1.8});emit('nudge');
+   if(b.rail)b.rail.v=-11;
+   else{b.vx+=(random()<.5?-1:1)*7;b.vz-=10;}
+  }else{
+   say('BALL SEARCH','FRESH BALL. ON THE HOUSE',{t:2.2});emit('nudge');
+   balls.splice(i,1);
+   if(!balls.length){balls.push(newBall());emit('serve');}
+  }
+ }
+}
 let acc=0;const H=1/480;
 function physics(dt){
  acc+=min(dt,.05);while(acc>=H){acc-=H;
@@ -111,6 +142,7 @@ function physics(dt){
  }
  for(let i=balls.length;i--;)if(balls[i].z>10.4&&!balls[i].lane){const b=balls[i];balls.splice(i,1);onDrain(b);}
  for(const b of balls)if(!(abs(b.x)<6&&b.z>UP-11)){Object.assign(b,newBall(0,-7));b.lane=false;}
+ ballSearch(dt);
 }
 
 /* ---------- rules ---------- */
